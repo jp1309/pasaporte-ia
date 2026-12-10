@@ -1,6 +1,6 @@
 # Guía para el profesor · Clase 1: Máquinas que calculan
 
-**Duración:** 60 minutos · **Alumnos:** 10 años (🧭 Explorador) y 15 años (🔬 Investigador)
+**Duración:** 60 minutos · **Alumnos:** 10 y 15 años, con el mismo contenido para los dos. Donde dice **«Si a alguno le cuesta»** hay una explicación más simple para acompañar al menor.
 **Página:** https://jp1309.github.io/pasaporte-ia/clase-1.html (abrir en Chrome)
 
 ## Objetivos
@@ -12,14 +12,14 @@ Al terminar la clase, los chicos podrán:
 3. Contar en binario y explicar qué son un **bit**, un **byte** y las unidades **KB, MB, GB y TB**.
 4. Nombrar cinco o seis momentos clave entre el ábaco y ChatGPT, y ordenarlos.
 5. Decir qué podía hacer la IA **antes** del 30 de noviembre de 2022 y qué no.
-6. 🔬 Explicar las tres causas del despegue de la IA: **datos, chips e ideas**, y usar un bucle para ahorrar instrucciones.
+6. Explicar las tres causas del despegue de la IA: **datos, chips e ideas**, y usar un bucle para ahorrar instrucciones.
 
 ## Antes de la clase (10 minutos)
 
 - Abre la página en Chrome y deja la pestaña lista. Si quieres empezar de cero, usa «Borrar mi progreso» en la portada.
-- Si los dos usan **una sola computadora**, deja el nivel en 🧭 Explorador y cambia a 🔬 Investigador en los momentos marcados. Si usan **dos computadoras**, cada uno elige su nivel.
+- Pueden trabajar en **una sola computadora** (turnándose el mouse) o en **dos**. El contenido es el mismo.
 - Ten a mano: papel y lápices, y un celular con *Ajustes → Almacenamiento* para mostrar cuántos GB tiene.
-- Revisa el **📖 Diccionario** al final de la página (enlace arriba a la derecha). Las palabras subrayadas con puntos abren su definición: úsalas cada vez que aparezca una palabra nueva. El de 15 ve además una explicación más técnica.
+- Revisa el **📖 Diccionario** al final de la página (enlace arriba a la derecha). Las palabras subrayadas con puntos abren su definición: úsalas cada vez que aparezca una palabra nueva. Cada definición tiene una parte sencilla y otra «Más a fondo».
 
 ## Plan de la hora
 
@@ -69,7 +69,7 @@ No hace falta leer todas las tarjetas; detente en estas y toca las palabras subr
 ### 0:13 – 0:17 · Misión 1 · Ordena la historia
 
 Que lo intenten sin ayuda y revisen. Las tarjetas rojas están fuera de lugar.
-- 🔬 La versión Investigador suma cuatro tarjetas. La trampa: ENIAC (1946) va **antes** que el transistor (1947), y Turing (1936) va antes que los dos.
+- Son doce tarjetas. La trampa: ENIAC (1946) va **antes** que el transistor (1947), y Turing (1936) va antes que los dos.
 
 ### 0:17 – 0:21 · Una computadora es como una cocina (Paso 3)
 
@@ -91,8 +91,8 @@ Pregunta rápida (respuesta en la página): el celular se pone lento con veinte 
 
 Bit debe llegar a la batería sin chocar con las rocas. Arman la lista de flechas y presionan ▶️.
 - **Deja que se equivoquen.** Cuando Bit choque, aparece la palabra *bug*. Pregunta: «¿De quién es el error, de Bit o del programa?» (Del programa: Bit hace exactamente lo que se le dice.)
-- 🧭 Tres tableros de 5 × 5. Los caminos más cortos tienen 8, 9 y 10 flechas.
-- 🔬 Tres tableros de 6 × 6 con **límite de bloques** (6, 7 y 10). Sin el botón **×3** no alcanzan: es la idea de **bucle**. Pista si se traban: «¿Hay tramos donde vas tres veces seguidas en la misma dirección?»
+- Son cuatro tableros, cada uno con un **límite de bloques**. El primero (5 × 5, hasta 10 bloques) es de calentamiento y se resuelve con flechas sueltas.
+- Los otros tres (6 × 6, límites de 6, 7 y 10) no se resuelven sin el botón **×3**: es la idea de **bucle**. Pista si se traban: «¿Hay tramos donde vas tres veces seguidas en la misma dirección?»
 - Cuenta la historia del primer *bug* (la polilla de 1947, en el recuadro azul).
 
 ### 0:28 – 0:35 · Misión 3 · Habla en binario
@@ -102,10 +102,10 @@ Antes de la pantalla, hagan esto con las manos:
 > **Di:** «Cada dedo es un foco. Dedo levantado = 1, dedo bajado = 0. El meñique vale 1, el anular 2, el del medio 4, el índice 8 y el pulgar 16. ¿Cómo muestro el 5?» (Respuesta: el del medio y el meñique, 4 + 1.)
 
 Luego hagan las metas en la página.
-- 🧭 Metas: 5 = `00101`, 12 = `01100`, 26 = `11010`. Truco: empezar por el foco más grande que quepa.
-- 🔬 Metas: 42 = `00101010`, 100 = `01100100`, 255 = `11111111`.
-- Pregunta para el de 15: «¿Por qué el máximo con 8 focos es 255?» (Porque 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255, o sea 2⁸ − 1. Con el cero son 256 combinaciones.)
-- Que escriban su nombre en binario. 🔬 En ASCII, la A mayúscula es 65 = `01000001`.
+- Metas: 42 = `00101010`, 100 = `01100100`, 255 = `11111111`. Truco: empezar por el foco más grande que quepa (42 → 32, quedan 10 → 8, quedan 2 → 2).
+- **Si a alguno le cuesta:** antes de las metas, practiquen con números chicos usando solo los focos de la derecha: 5 = 4 + 1, 12 = 8 + 4.
+- Pregunta: «¿Por qué el máximo con 8 focos es 255?» (Porque 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255, o sea 2⁸ − 1. Con el cero son 256 combinaciones.)
+- Que escriban su nombre en binario. En ASCII, la A mayúscula es 65 = `01000001`.
 
 > **Puente al paso siguiente:** «Cada foco es un **bit**. Para una letra usaste 8 focos: eso es un **byte**.»
 
@@ -127,7 +127,7 @@ Es el tema que más cuesta. Hazlo despacio y con objetos concretos:
 | 1 TB | ≈ 1.000 GB | ≈ 250 películas |
 
 4. En la calculadora, elige la capacidad del celular de la casa. Luego muestra un celular real en *Ajustes → Almacenamiento*: «¿Cuántos GB tiene? ¿Cuántos usa?»
-- 🔬 Explica por qué un disco de 1 TB aparece con 931 GB: el fabricante cuenta 1.000 y Windows 1.024 (2¹⁰).
+- Explica por qué un disco de 1 TB aparece con 931 GB: el fabricante cuenta 1.000 y Windows 1.024 (2¹⁰).
 
 ### 0:40 – 0:44 · Misión 4 · ¿Cuánto ocupa?
 
@@ -141,14 +141,15 @@ Pueden equivocarse y volver a intentar: el botón rojo marca el error.
 | Una canción de 4 minutos | MB | ≈ 4 MB |
 | Una película HD de 2 horas | GB | ≈ 4 GB |
 | Un videojuego grande | GB | 50–100 GB |
-| 🔬 Un emoji | bytes | 4 bytes |
-| 🔬 El texto de Wikipedia en inglés | GB | decenas de GB, comprimido |
+| Un emoji | bytes | 4 bytes |
+| El texto de Wikipedia en inglés | GB | decenas de GB, comprimido |
 
 ### 0:44 – 0:47 · Misión 5 · Apollo contra tu celular
 
 Ahora sí entienden las unidades. Que discutan antes de elegir. La correcta es «unos 2 millones de veces».
-- 🧭 De KB a GB hay dos peldaños: × 1.000 × 1.000 = un millón; y 8 GB contra 4 KB es el doble de eso. La imagen del arroz: un grano contra más de 50 kilos.
-- 🔬 Que hagan la división en una calculadora: 8 GB ÷ 4 KB = 8 × 1.024³ ÷ (4 × 1.024) = 2.097.152.
+- De KB a GB hay dos peldaños: × 1.000 × 1.000 = un millón; y 8 GB contra 4 KB es el doble de eso (la pista está en la página).
+- **Si a alguno le cuesta:** si la memoria del Apollo fuera un grano de arroz, la del celular serían unos 2 millones de granos: más de 50 kilos de arroz.
+- Que hagan la división en una calculadora: 8 GB ÷ 4 KB = 8 × 1.024³ ÷ (4 × 1.024) = 2.097.152.
 
 ### 0:47 – 0:50 · La IA antes de ChatGPT (Paso 5)
 
@@ -175,18 +176,18 @@ Elige dos preguntas de la página. Respuestas orientativas:
 
 - **¿Deep Blue era inteligente?** No hay una respuesta única. Era muy bueno en una tarea, pero no entendía lo que hacía ni podía hacer otra cosa. Abre la puerta a la clase 2: ¿qué significa que una máquina «aprenda»?
 - **¿De quién era el error cuando Bit chocó?** Del programa. Bit (como toda computadora) obedece al pie de la letra. En la clase 2 verán máquinas que, en vez de recibir todas las instrucciones, **aprenden de ejemplos**.
-- **🔬 ¿Por qué la IA despegó después de 2012?** Por las tres causas: muchos **datos** (internet y celulares), **chips** potentes (tarjetas gráficas) e **ideas** nuevas (redes neuronales profundas y el Transformer).
+- **¿Por qué la IA despegó después de 2012?** Por las tres causas: muchos **datos** (internet y celulares), **chips** potentes (tarjetas gráficas) e **ideas** nuevas (redes neuronales profundas y el Transformer).
 - Vuelve a las palabras del inicio: «¿Cambiarían alguna?»
 
 ### 0:58 – 1:00 · Reto de la semana y sello (Paso 7)
 
-- Lee el reto de cada nivel y fijen el día de la entrevista con el abuelo o el adulto mayor. Los dos tienen además un desafío con *Ajustes → Almacenamiento*.
+- Lee el reto y fijen el día de la entrevista con el abuelo o el adulto mayor. Incluye además un desafío con *Ajustes → Almacenamiento*.
 - Con las **seis** misiones logradas se activa **«Sellar mi pasaporte»**. Que cada uno lo pulse.
 - **Adelanto de la clase 2:** «Hoy vimos máquinas que siguen instrucciones. La próxima vez veremos máquinas que **aprenden** con ejemplos, y ustedes van a entrenar una.»
 
-**Respuesta del desafío de Moore (🔬):** 2.300 × 2ⁿ > 10.000.000.000 exige 2ⁿ > 4.347.826. Con n = 22 se llega a 4.194.304, que no alcanza; con n = **23**, a 8.388.608, que sí. Son 23 duplicaciones × 2 años = 46 años → **1971 + 46 = 2017**. (En la realidad, los chips más grandes superaron esa cifra por esos años.)
+**Respuesta del desafío de Moore:** 2.300 × 2ⁿ > 10.000.000.000 exige 2ⁿ > 4.347.826. Con n = 22 se llega a 4.194.304, que no alcanza; con n = **23**, a 8.388.608, que sí. Son 23 duplicaciones × 2 años = 46 años → **1971 + 46 = 2017**. (En la realidad, los chips más grandes superaron esa cifra por esos años.)
 
-**Desafío de bytes (🔬):** si el celular muestra, por ejemplo, 1.200 fotos que ocupan 4,2 GB, cada foto ocupa en promedio 4.200 MB ÷ 1.200 = 3,5 MB.
+**Desafío de bytes:** si el celular muestra, por ejemplo, 1.200 fotos que ocupan 4,2 GB, cada foto ocupa en promedio 4.200 MB ÷ 1.200 = 3,5 MB.
 
 ## Preguntas que pueden hacer
 

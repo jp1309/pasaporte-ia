@@ -170,10 +170,6 @@
     <span style="color:var(--suave)">› Clase 1</span>
     <div class="espaciador"></div>
     <a href="#diccionario" style="font-weight:700;text-decoration:none">📖 Diccionario</a>
-    <div class="nivel" role="group" aria-label="Nivel">
-      <button data-nivel="explorador">🧭 Explorador</button>
-      <button data-nivel="investigador">🔬 Investigador</button>
-    </div>
   </div>
 </header>
 
@@ -237,7 +233,7 @@
       <span class="estado-mision">Misión 1</span>
       <h2>📜 Ordena la historia <span class="tiempo">4 min</span></h2>
       <p>Arrastra las tarjetas (o usa las flechas) para ponerlas de la más antigua a la más moderna.
-        <span class="solo-investigador">Ojo: hay inventos muy cercanos en el tiempo.</span></p>
+        <span>Ojo: hay inventos muy cercanos en el tiempo.</span></p>
       <ol class="lista-orden" id="listaOrden"></ol>
       <button class="btn naranja" id="revisarOrden">Revisar mi orden</button>
       <button class="btn sec" id="mezclar">Mezclar otra vez</button>
@@ -263,7 +259,7 @@
       <div class="tarjeta"><div class="grande">📺</div><h3>Salida</h3><p class="analogia">El plato servido</p>
         <p>Pantalla, parlantes, impresora.</p></div>
     </div>
-    <p class="aviso info solo-investigador">🔬 La [[RAM|ram]] olvida todo al apagarse porque guarda cada bit como una carga eléctrica diminuta que hay que renovar todo el tiempo.
+    <p class="aviso info">🔬 Dato curioso: la [[RAM|ram]] olvida todo al apagarse porque guarda cada bit como una carga eléctrica diminuta que hay que renovar todo el tiempo.
       El [[almacenamiento]] (disco o memoria flash) atrapa las cargas de forma duradera, pero es más lento.</p>
     <div class="tarjeta" style="box-shadow:none">
       <strong>🤔 Pregunta rápida:</strong> ¿por qué el celular se pone lento si abres veinte apps a la vez?
@@ -280,7 +276,7 @@
       <h2>🤖 Programa a Bit <span class="tiempo">7 min</span></h2>
       <p>Bit quiere llegar a la batería 🔋 sin chocar con las rocas 🪨. Arma su [[programa]]: una lista de flechas, en orden.
         Al presionar ▶️, Bit la sigue <strong>al pie de la letra</strong>, sin adivinar nada. Así trabajaban Ada Lovelace y las programadoras del ENIAC.</p>
-      <p class="solo-investigador">Reto de investigador: tienes un número máximo de bloques. Usa el botón <strong>×3</strong>, que hace que la siguiente flecha se repita tres veces.
+      <p>Reto: tienes un número máximo de bloques. Usa el botón <strong>×3</strong>, que hace que la siguiente flecha se repita tres veces.
         Eso es un [[bucle]], una de las ideas más poderosas de la programación.</p>
       <p class="meta" id="metaBit"></p>
       <div class="juego-bit">
@@ -291,7 +287,7 @@
             <button type="button" data-d="abajo" aria-label="Abajo">⬇️</button>
             <button type="button" data-d="izq" aria-label="Izquierda">⬅️</button>
             <button type="button" data-d="der" aria-label="Derecha">➡️</button>
-            <button type="button" id="por3" class="solo-investigador" aria-pressed="false" style="font-size:18px;font-weight:800">×3</button>
+            <button type="button" id="por3" aria-pressed="false" style="font-size:18px;font-weight:800">×3</button>
           </div>
           <p style="margin:4px 0">Programa: <strong id="cuentaBloques">0</strong> bloques</p>
           <div class="programa" id="programa"></div>
@@ -316,16 +312,14 @@
       <p>Por dentro, una computadora está hecha de [[transistores|transistor]], interruptores diminutos que solo pueden estar
         <strong>encendidos (1)</strong> o <strong>apagados (0)</strong>. Por eso las computadoras cuentan en [[binario]].
         Cada foco de abajo es un [[bit]] y vale un número. Enciende focos para formar el número de la meta.</p>
-      <p class="solo-explorador">Truco: cada foco vale el doble que el de su derecha (1, 2, 4, 8, 16). Para formar un número, empieza por el foco más grande que quepa.</p>
-      <p class="solo-investigador">Cada foco vale el doble que el de su derecha: son potencias de 2. Con 8 focos (8 bits, un [[byte]]) se llega hasta 255, es decir, 256 combinaciones contando el cero.</p>
+      <p>Cada foco vale el doble que el de su derecha: son potencias de 2. Con 8 focos (8 bits, un [[byte]]) se llega hasta 255, es decir, 256 combinaciones contando el cero. Truco: empieza por el foco más grande que quepa.</p>
       <p class="meta" id="meta"></p>
       <div class="focos" id="focos"></div>
       <p class="marcador">Número: <strong id="valor">0</strong> · <span id="bits" style="font-family:ui-monospace,Consolas,monospace"></span></p>
       <div id="resBinario"></div>
 
       <h3 style="margin-top:24px">✍️ Escribe tu nombre en binario</h3>
-      <p class="solo-explorador">Usamos un código secreto: A = 1, B = 2, C = 3… hasta Z = 26. (La ñ y las tildes se simplifican.)</p>
-      <p class="solo-investigador">Las computadoras usan el código [[ASCII|ascii]]: la A mayúscula es el 65. Cada letra ocupa 8 bits, un byte.</p>
+      <p>Las computadoras usan el código [[ASCII|ascii]]: la A mayúscula es el 65. Cada letra ocupa 8 bits, un byte. (La ñ y las tildes se simplifican.)</p>
       <input type="text" id="nombre" placeholder="Tu nombre" maxlength="16" autocomplete="off">
       <div class="codigo-nombre" id="codigoNombre"></div>
     </div>
@@ -342,7 +336,7 @@
     <button class="btn sec" id="bajarTodo">Empezar de nuevo</button>
     <p class="aviso info" style="margin-top:16px">💡 <strong>Truco para recordar:</strong> <em>kilo</em> significa mil, como en kilogramo (1.000 gramos) o kilómetro (1.000 metros).
       <em>Mega</em> significa un millón, <em>giga</em> mil millones y <em>tera</em> un millón de millones.</p>
-    <p class="aviso info solo-investigador">🔬 Dato fino: como las computadoras cuentan en potencias de 2, a veces 1 KB se toma como 1.024 bytes (2<sup>10</sup>) y no como 1.000.
+    <p class="aviso info">🔬 Dato fino: como las computadoras cuentan en potencias de 2, a veces 1 KB se toma como 1.024 bytes (2<sup>10</sup>) y no como 1.000.
       Los fabricantes de discos usan 1.000 y Windows usa 1.024. Por eso un disco de «1 TB» aparece en la computadora con unos 931 GB.</p>
 
     <div class="tarjeta" style="box-shadow:none;margin-top:16px">
@@ -375,7 +369,7 @@
       <h2>🚀 Apollo 11 contra tu celular <span class="tiempo">3 min</span></h2>
       <p>En 1969, una computadora del tamaño de una maleta ayudó a llevar personas a la Luna. Tenía unos 4 [[KB|kb]] de memoria de trabajo (su «mesa»).
         Un celular típico de 2022 tiene 8 [[GB|gb]]. <strong>¿Cuántas veces más memoria de trabajo ([[RAM|ram]]) tiene el celular?</strong></p>
-      <p class="solo-explorador" style="color:var(--suave)">Pista: de KB a GB hay que subir dos peldaños de la escalera, y cada peldaño es ×1.000.</p>
+      <p style="color:var(--suave)">Pista: de KB a GB hay que subir dos peldaños de la escalera, y cada peldaño es ×1.000.</p>
       <div class="opciones" id="opcApollo">
         <button class="btn sec" data-v="100">100 veces</button>
         <button class="btn sec" data-v="10000">10.000 veces</button>
@@ -389,12 +383,10 @@
           <tbody>
             <tr><td>Memoria de trabajo (RAM)</td><td>unos 4 KB</td><td>8 GB</td><td class="n">≈ 2 millones</td></tr>
             <tr><td>Memoria permanente</td><td>unos 72 KB</td><td>128 GB</td><td class="n">≈ 1,8 millones</td></tr>
-            <tr class="solo-investigador"><td>Reloj del [[procesador]] ([[MHz|mhz]])</td><td>≈ 1 MHz</td><td>≈ 3.000 MHz, con varios núcleos</td><td class="n">más de 3.000</td></tr>
+            <tr><td>Reloj del [[procesador]] ([[MHz|mhz]])</td><td>≈ 1 MHz</td><td>≈ 3.000 MHz, con varios núcleos</td><td class="n">más de 3.000</td></tr>
           </tbody>
         </table>
-        <p class="aviso info solo-explorador" style="margin-top:14px">🍚 Si la memoria del Apollo fuera <strong>un grano de arroz</strong>, la de tu celular serían
-          <strong>unos 2 millones de granos</strong>: ¡más de 50 kilos de arroz, más de lo que pesa un niño de 10 años!</p>
-        <p class="aviso info solo-investigador" style="margin-top:14px">🧮 Cálculo: 8 GB = 8 × 1.024 × 1.024 × 1.024 bytes; 4 KB = 4 × 1.024 bytes.
+        <p class="aviso info" style="margin-top:14px">🧮 Cálculo: 8 GB = 8 × 1.024 × 1.024 × 1.024 bytes; 4 KB = 4 × 1.024 bytes.
           Divide y obtienes 2.097.152. Cifras aproximadas: el celular de referencia es un modelo de gama media-alta de 2022.</p>
       </div>
     </div>
@@ -409,7 +401,7 @@
         <h3>Era una IA «especialista»</h3>
         <p>Antes de 2022 ya había mucha [[IA|ia]], pero cada una sabía hacer <strong>una sola cosa</strong>: reconocer caras,
           recomendar videos, traducir o jugar ajedrez. Como un pez campeón de natación que no sabe trepar árboles.</p>
-        <p class="solo-investigador">A esto se le llama [[IA estrecha|iaestrecha]]: un sistema entrenado para una tarea concreta. Lo que sorprendió de ChatGPT es que un mismo sistema podía conversar sobre casi cualquier tema.</p>
+        <p>A esto se le llama [[IA estrecha|iaestrecha]]: un sistema entrenado para una tarea concreta. Lo que sorprendió de ChatGPT es que un mismo sistema podía conversar sobre casi cualquier tema.</p>
       </div>
       <div class="tarjeta">
         <h3>Las tres cosas que la hicieron crecer</h3>
@@ -443,8 +435,7 @@
         <li>Deep Blue le ganó al campeón de ajedrez siguiendo reglas que escribieron personas. ¿Era inteligente?</li>
         <li>¿Qué haces hoy con la tecnología que tus abuelos no podían hacer a tu edad?</li>
         <li>Cuando Bit chocó con una roca, ¿de quién era el error: de Bit o del programa? ¿Por qué?</li>
-        <li class="solo-explorador">Si una computadora de 1969 llegó a la Luna, ¿qué inventarías tú con la de tu bolsillo?</li>
-        <li class="solo-investigador">¿Por qué crees que la IA despegó recién después de 2012 si la idea existía desde los años 50?</li>
+        <li>¿Por qué crees que la IA despegó recién después de 2012 si la idea existía desde los años 50?</li>
       </ol>
     </div>
   </section>
@@ -454,23 +445,15 @@
     <span class="paso">Paso 7 · Para la semana</span><span class="tiempo">2 min</span>
     <h2>🎯 Reto de la semana</h2>
     <div class="rejilla dos">
-      <div class="tarjeta solo-explorador">
-        <span class="etiqueta-nivel exp">🧭 Explorador</span>
-        <h3>Detective del pasado</h3>
+      <div class="tarjeta">
+        <h3>Detective del pasado + desafíos</h3>
         <p>Entrevista a un abuelo o a un adulto mayor con estas preguntas:</p>
         <ol class="lista-limpia">
           <li>¿Qué aparato tecnológico usabas cuando tenías mi edad?</li>
           <li>¿Cómo buscabas información sin internet?</li>
           <li>¿Qué invento de hoy te parece más mágico?</li>
         </ol>
-        <p>Después, <strong>dibuja</strong> el aparato más raro que te contó y tráelo a la próxima clase.</p>
-        <p><strong>Bonus:</strong> con un adulto, abre <em>Ajustes → Almacenamiento</em> en un celular. ¿Cuántos GB tiene? ¿Cuántos están ocupados? ¿Qué ocupa más: fotos, apps o videos?</p>
-      </div>
-      <div class="tarjeta solo-investigador">
-        <span class="etiqueta-nivel inv">🔬 Investigador</span>
-        <h3>Detective del pasado + desafío de Moore</h3>
-        <p>Haz la misma entrevista a un adulto mayor (¿qué tecnología usaba a tu edad?, ¿cómo buscaba información?, ¿qué le parece más mágico hoy?).</p>
-        <p><strong>Desafío:</strong> el primer [[microprocesador|procesador]] (1971) tenía unos 2.300 [[transistores|transistor]]. Si la cantidad se duplica cada 2 años,
+        <p><strong>Desafío de Moore:</strong> el primer [[microprocesador|procesador]] (1971) tenía unos 2.300 [[transistores|transistor]]. Si la cantidad se duplica cada 2 años,
           ¿en qué año un chip superaría los 10.000 millones de transistores? Muestra tu cálculo.</p>
         <p><strong>Desafío de bytes:</strong> abre <em>Ajustes → Almacenamiento</em> en tu celular. ¿Cuántas fotos tienes y cuánto ocupan?
           Calcula cuántos MB ocupa en promedio cada foto.</p>
@@ -496,7 +479,7 @@
 
 <dialog class="defin" id="defin">
   <div class="cab"><span class="ico" id="definIco"></span><h3 id="definTitulo"></h3></div>
-  <div class="cuerpo"><p id="definExp"></p><p class="solo-investigador" id="definInv" style="color:var(--suave)"></p></div>
+  <div class="cuerpo"><p id="definExp"></p><p id="definInv" style="color:var(--suave)"></p></div>
   <div class="pie"><button class="btn" id="definCerrar">Entendido</button></div>
 </dialog>
 
@@ -563,7 +546,7 @@ function abrirTermino(k) {
   document.getElementById("definIco").textContent = d.ico;
   document.getElementById("definTitulo").textContent = d.t;
   document.getElementById("definExp").textContent = d.e;
-  document.getElementById("definInv").textContent = "🔬 " + d.i;
+  document.getElementById("definInv").textContent = "🔬 Más a fondo: " + d.i;
   defin.showModal();
 }
 document.addEventListener("click", (e) => {
@@ -580,67 +563,46 @@ Object.keys(DICC).forEach(k => {
 /* ---------- Datos de la línea del tiempo ---------- */
 const HITOS = [
   { anio: "Hace miles de años", corto: "Antigüedad", ico: "🧮", titulo: "El ábaco",
-    exp: "Cuentas que se deslizan por varillas para sumar y restar. La primera «calculadora» era de madera, ¡y funcionaba con tus dedos!",
     inv: "Se usó en Mesopotamia, China y Roma. No calcula solo: la persona hace el trabajo y el ábaco guarda los números. Guardar y manipular números es la idea central de toda computadora." },
   { anio: "1642", ico: "➕", titulo: "La Pascalina",
-    exp: "Blaise Pascal, un joven francés, inventó una máquina de ruedas dentadas para ayudar a su papá a sumar impuestos.",
     inv: "Fue una de las primeras calculadoras mecánicas: cuando una rueda pasaba del 9, la siguiente avanzaba un paso. El «me llevo uno» se hacía solo." },
   { anio: "1843", ico: "👩‍💻", titulo: "Ada Lovelace",
-    exp: "Ada escribió un [[programa]] para una máquina que todavía no existía. Por eso se la considera la primera programadora.",
     inv: "Charles Babbage diseñó la Máquina Analítica, que nunca se terminó. En sus notas, Ada describió un [[algoritmo]] para calcular números de Bernoulli e intuyó que esas máquinas podrían manejar símbolos, como la música, y no solo números." },
   { anio: "1936", ico: "🧠", titulo: "Alan Turing",
-    exp: "Turing imaginó una máquina muy simple que, siguiendo reglas, podía hacer cualquier cálculo. ¡Inventó la idea de computadora antes de que existiera!",
     inv: "La «máquina de Turing» define qué significa computar. En la Segunda Guerra Mundial ayudó a descifrar los mensajes de Enigma, y en 1950 se preguntó si las máquinas podían pensar." },
   { anio: "1946", ico: "🏭", titulo: "ENIAC",
-    exp: "Una de las primeras computadoras electrónicas. Pesaba unas 27 toneladas, como cuatro elefantes, y ocupaba una habitación entera.",
     inv: "Usaba unas 18.000 [[válvulas de vacío|valvula]], que se quemaban a menudo. Para cambiar de programa había que reconectar cables a mano, un trabajo que hicieron sobre todo seis programadoras." },
   { anio: "1947", ico: "🔌", titulo: "El transistor",
-    exp: "Un [[interruptor diminuto|transistor]] que reemplazó a las [[válvulas|valvula]]. Es el «ladrillo» con el que se construyen todas las computadoras.",
     inv: "Se inventó en los Laboratorios Bell. Un [[transistor]] está encendido o apagado: 1 o 0, un [[bit]]. Con miles de millones de ellos se hace todo lo digital." },
   { anio: "1958", ico: "🔲", titulo: "El chip",
-    exp: "A alguien se le ocurrió poner muchos transistores juntos en una pieza pequeñita: el circuito integrado, o [[chip]].",
     inv: "Jack Kilby (1958) y Robert Noyce (1959) lo inventaron casi a la vez. En 1965 Gordon Moore notó que los transistores por chip se duplicaban con regularidad; más tarde fijó el ritmo en unos dos años. Es la [[«Ley de Moore»|moore]]." },
   { anio: "1969", ico: "🚀", titulo: "Apollo 11",
-    exp: "Una computadora pequeña ayudó a llevar personas a la Luna. ¡Tu celular es millones de veces más potente!",
     inv: "La computadora de guía del Apollo tenía unos 4 [[KB|kb]] de [[memoria de trabajo|ram]]. Fue de las primeras en usar chips, y tenía que ser liviana y no fallar." },
   { anio: "1971", ico: "⚙️", titulo: "El microprocesador",
-    exp: "Todo el «cerebro» de una computadora, el [[procesador]], cabe en un solo [[chip]].",
     inv: "El Intel 4004 tenía unos 2.300 transistores. Los chips de un celular moderno tienen más de 10.000 millones." },
   { anio: "1977–1981", corto: "1977", ico: "🖥️", titulo: "La computadora personal",
-    exp: "Las computadoras llegan a las casas y a los colegios: el Apple II (1977) y la IBM PC (1981).",
     inv: "Antes solo las tenían gobiernos, universidades y grandes empresas. Con la PC llegaron los procesadores de texto, las hojas de cálculo y los videojuegos en casa." },
   { anio: "1991", ico: "🌐", titulo: "La Web",
-    exp: "Tim Berners-Lee inventa las páginas web con enlaces. ¡Como esta página!",
     inv: "[[Internet]] ya conectaba computadoras; la Web, creada en el CERN entre 1989 y 1991, le sumó páginas, enlaces y navegadores. En 1993 se liberó para que cualquiera la usara gratis." },
   { anio: "1997", ico: "♟️", titulo: "Deep Blue",
-    exp: "Una computadora de IBM le gana un match al campeón mundial de ajedrez, Garry Kasparov.",
     inv: "Deep Blue no «entendía» el ajedrez: revisaba unos 200 millones de posiciones por segundo con reglas escritas por personas. Era [[IA|ia]], pero muy [[especializada|iaestrecha]]." },
   { anio: "1998", ico: "🔎", titulo: "Google",
-    exp: "Un buscador para encontrar cualquier cosa en la Web en segundos.",
     inv: "Su idea clave: una página es importante si muchas páginas importantes la enlazan. El [[algoritmo]] se llamó PageRank." },
   { anio: "2007", ico: "📱", titulo: "El iPhone",
-    exp: "Una computadora en el bolsillo, con pantalla táctil, cámara e internet.",
     inv: "Los smartphones juntaron cámara, GPS, sensores y apps. Eso generó montañas de datos que después sirvieron para entrenar IA." },
   { anio: "2011", ico: "🗣️", titulo: "Siri",
-    exp: "Le hablas al celular y te responde. Pero solo entendía órdenes sencillas, como «pon una alarma».",
     inv: "Ese mismo año, Watson de IBM ganó el concurso de televisión Jeopardy!. Estos sistemas resolvían tareas concretas; no conversaban libremente." },
   { anio: "2012", ico: "👁️", titulo: "Las máquinas aprenden a ver",
-    exp: "Una IA aprendió a reconocer objetos en fotos viendo más de un millón de ejemplos.",
     inv: "AlexNet ganó el concurso ImageNet con una [[red neuronal|red]] profunda entrenada en [[tarjetas gráficas|gpu]], las mismas de los videojuegos. Empieza la era del «aprendizaje profundo»." },
   { anio: "2016", ico: "⚫", titulo: "AlphaGo",
-    exp: "Una IA le gana al campeón de Go, un juego mucho más complicado que el ajedrez.",
     inv: "AlphaGo, de DeepMind, venció 4 a 1 a Lee Sedol. A diferencia de Deep Blue, aprendió de millones de partidas, y su «jugada 37» sorprendió a los expertos." },
   { anio: "2017", ico: "⚡", titulo: "El Transformer",
-    exp: "Unos investigadores inventan una forma nueva de que la IA lea un texto completo de una vez. ¡Es la «T» de ChatGPT!",
     inv: "Un artículo de Google presentó el [[Transformer|transformer]], que mira todas las palabras a la vez y decide a cuáles prestar atención. GPT significa «Generative Pre-trained Transformer»." },
   { anio: "2020", ico: "📚", titulo: "GPT-3",
-    exp: "Una IA que escribía textos sorprendentes… pero casi nadie podía usarla.",
     inv: "OpenAI entrenó GPT-3 con enormes cantidades de texto. Escribía bien, pero se usaba desde herramientas para programadores, no conversando." },
   { anio: "2022", ico: "🎨", titulo: "Imágenes con IA",
-    exp: "Escribes una frase y la IA dibuja una imagen nueva.",
     inv: "DALL·E 2, Midjourney y Stable Diffusion aparecieron entre abril y agosto de 2022. Mostraron que la IA podía crear, no solo reconocer." },
   { anio: "30 nov 2022", corto: "Nov 2022", ico: "💬", titulo: "ChatGPT",
-    exp: "Aparece una IA gratuita con la que cualquiera puede conversar. ¡El mundo cambia! Lo veremos en la clase 3.",
     inv: "Se basó en GPT-3.5 y se afinó para conversar con ayuda de evaluadores humanos. Según estimaciones de la época, llegó a unos 100 millones de usuarios en dos meses." }
 ];
 
@@ -662,8 +624,7 @@ function llenarTarjeta(i) {
     <div class="anio">${h.anio.toUpperCase()}</div>
     <div class="ico">${h.ico}</div>
     <h3>${h.titulo}</h3>
-    <p class="solo-explorador">${conTerminos(h.exp)}</p>
-    <p class="solo-investigador">${conTerminos(h.inv)}</p>
+    <p>${conTerminos(h.inv)}</p>
     <div class="nav">
       <button type="button" data-ir="-1" ${i === 0 ? "disabled" : ""}>← Anterior</button>
       <button type="button" data-ir="1" ${i === HITOS.length - 1 ? "disabled" : ""}>Siguiente →</button>
@@ -793,9 +754,7 @@ const EXTRA_ORDEN = [
 const listaOrden = document.getElementById("listaOrden");
 let arrastrado = null;
 
-function itemsNivel() {
-  return document.body.dataset.nivel === "investigador" ? BASE_ORDEN.concat(EXTRA_ORDEN) : BASE_ORDEN.slice();
-}
+function itemsNivel() { return BASE_ORDEN.concat(EXTRA_ORDEN); }
 function mezclar() {
   const items = itemsNivel();
   do { items.sort(() => Math.random() - 0.5); } while (items.every((x, i) => i === 0 || items[i - 1].n < x.n));
@@ -853,12 +812,11 @@ document.getElementById("revisarOrden").addEventListener("click", () => {
 document.getElementById("mezclar").addEventListener("click", mezclar);
 
 /* ---------- Misión 2: binario ---------- */
-const METAS = { explorador: [5, 12, 26], investigador: [42, 100, 255] };
+const METAS = [42, 100, 255];
 let focosOn = [], metaIdx = 0;
 
-function nivel() { return document.body.dataset.nivel || "explorador"; }
 function armarFocos() {
-  const n = nivel() === "investigador" ? 8 : 5;
+  const n = 8;
   focosOn = new Array(n).fill(false);
   metaIdx = 0;
   const cont = document.getElementById("focos");
@@ -885,7 +843,7 @@ function pintarFocos() {
   });
   document.getElementById("valor").textContent = total;
   document.getElementById("bits").textContent = focosOn.map(f => f ? 1 : 0).join("");
-  const metas = METAS[nivel()];
+  const metas = METAS;
   const res = document.getElementById("resBinario");
   if (metaIdx < metas.length && total === metas[metaIdx]) {
     metaIdx++;
@@ -904,8 +862,8 @@ function codificarNombre() {
   cont.innerHTML = "";
   for (const ch of texto) {
     if (ch < "A" || ch > "Z") continue;
-    const num = nivel() === "investigador" ? ch.charCodeAt(0) : ch.charCodeAt(0) - 64;
-    const bits = num.toString(2).padStart(nivel() === "investigador" ? 8 : 5, "0");
+    const num = ch.charCodeAt(0);
+    const bits = num.toString(2).padStart(8, "0");
     cont.insertAdjacentHTML("beforeend", `<div class="letra"><b>${ch}</b>${num}<br>${bits}</div>`);
   }
 }
@@ -965,23 +923,17 @@ function armarQuiz() {
 }
 
 /* ---------- Misión 2: programa a Bit ---------- */
-// S = salida, M = meta, R = roca. Con ×3, el investigador tiene un límite de bloques.
-const TABLEROS = {
-  explorador: [
-    { g: ["S....", "RR.R.", "...R.", ".RR..", "....M"] },
-    { g: ["S.R..", "..R.M", ".R..R", "...R.", "RR..."] },
-    { g: ["...RM", ".R...", ".RRR.", "...R.", "SR..."] }
-  ],
-  investigador: [
-    { g: ["S...R.", "RRR.R.", "......", ".RRRR.", "......", "R....M"], max: 6 },
-    { g: ["S..R..", "R.....", "..RRR.", "R.....", ".RR.R.", "M....."], max: 7 },
-    { g: ["S.....", "RRRR..", "......", "..RRRR", "......", "RRR..M"], max: 10 }
-  ]
-};
+// S = salida, M = meta, R = roca. Cada tablero tiene un límite de bloques: hay que usar ×3.
+const TABLEROS = [
+  { g: ["S....", "RR.R.", "...R.", ".RR..", "....M"], max: 10 },
+  { g: ["S...R.", "RRR.R.", "......", ".RRRR.", "......", "R....M"], max: 6 },
+  { g: ["S..R..", "R.....", "..RRR.", "R.....", ".RR.R.", "M....."], max: 7 },
+  { g: ["S.....", "RRRR..", "......", "..RRRR", "......", "RRR..M"], max: 10 }
+];
 const DIRS = { arriba: [-1, 0, "⬆️"], abajo: [1, 0, "⬇️"], izq: [0, -1, "⬅️"], der: [0, 1, "➡️"] };
 let tabIdx = 0, prog = [], por3 = false, corriendo = false;
 
-function tabActual() { return TABLEROS[nivel()][tabIdx]; }
+function tabActual() { return TABLEROS[tabIdx]; }
 function buscar(g, c) { for (let f = 0; f < g.length; f++) { const k = g[f].indexOf(c); if (k >= 0) return [f, k]; } }
 function dibujarTablero(pos, rastro = [], choque = false) {
   const { g } = tabActual();
@@ -1007,7 +959,7 @@ function pintarPrograma() {
 function iniciarTablero() {
   prog = []; por3 = false; corriendo = false;
   document.getElementById("por3").classList.remove("activo");
-  const t = tabActual(), total = TABLEROS[nivel()].length;
+  const t = tabActual(), total = TABLEROS.length;
   document.getElementById("metaBit").textContent = tabIdx < total
     ? `🎯 Tablero ${tabIdx + 1} de ${total}` + (t.max ? ` · usa como máximo ${t.max} bloques` : "")
     : "";
@@ -1053,9 +1005,9 @@ document.getElementById("ejecutar").addEventListener("click", async () => {
   corriendo = false;
   if (resultado === "meta") {
     tabIdx++;
-    if (tabIdx >= TABLEROS[nivel()].length) {
+    if (tabIdx >= TABLEROS.length) {
       res.innerHTML = `<p class="aviso ok">🏆 ¡Bit cargó su batería en todos los tableros! Ya sabes programar paso a paso.</p>`;
-      tabIdx = TABLEROS[nivel()].length - 1;
+      tabIdx = TABLEROS.length - 1;
       lograr("programa");
     } else {
       res.innerHTML = `<p class="aviso ok">🔋 ¡Bit llegó! Pasa al siguiente tablero.</p>`;
@@ -1128,7 +1080,7 @@ const OCUPA_INV = [
 let okOcupa = {};
 function armarOcupa() {
   okOcupa = {};
-  const items = nivel() === "investigador" ? OCUPA.concat(OCUPA_INV) : OCUPA;
+  const items = OCUPA.concat(OCUPA_INV);
   const cont = document.getElementById("itemsOcupa");
   document.getElementById("resOcupa").innerHTML = "";
   cont.innerHTML = items.map((it, i) => `<div class="item-ocupa" data-i="${i}">
@@ -1155,11 +1107,10 @@ function armarOcupa() {
 }
 
 /* ---------- Inicio ---------- */
-document.addEventListener("nivelcambiado", () => { mezclar(); armarFocos(); tabIdx = 0; iniciarTablero(); armarOcupa(); });
+
 armarQuiz();
 actualizarMisiones();
-// El selector de nivel se inicia en DOMContentLoaded; si ya ocurrió, armamos aquí
-if (document.body.dataset.nivel) { mezclar(); armarFocos(); iniciarTablero(); armarOcupa(); }
+mezclar(); armarFocos(); iniciarTablero(); armarOcupa();
 </script>
 </body>
 </html>

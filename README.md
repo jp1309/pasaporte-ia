@@ -1,8 +1,7 @@
 # Pasaporte de IA
 
 Curso familiar de inteligencia artificial en seis clases de una hora, para chicos de 10 y 15 años.
-Cada clase tiene un video introductorio, una página interactiva con misiones en dos niveles
-(🧭 Explorador e 🔬 Investigador) y una guía para quien la dicta.
+Cada clase tiene un video introductorio, una página interactiva con misiones y una guía para quien la dicta.
 
 **Ver el curso:** https://jp1309.github.io/pasaporte-ia/
 
@@ -21,7 +20,7 @@ Cada clase tiene un video introductorio, una página interactiva con misiones en
 - `clase-N.html`: página interactiva de cada clase.
 - `guia-docente-clase-N.md`: guion minuto a minuto para el profesor.
 - `videos/`: videos introductorios.
-- `comun/`: estilos y lógica compartida (nivel y sellos, guardados en el navegador).
+- `comun/`: estilos y lógica compartida (misiones y sellos, guardados en el navegador).
 
 Funciona sin librerías externas. La tarjeta de la línea del tiempo usa la API HTML-in-Canvas
 de Chrome o Edge 157 o superior; en otros navegadores se muestra como HTML normal.

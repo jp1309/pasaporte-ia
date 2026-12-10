@@ -1,4 +1,4 @@
-// ===== Lógica común: nivel (Explorador/Investigador) y sellos del pasaporte =====
+// ===== Lógica común: sellos y misiones del pasaporte =====
 // Todo se guarda en el navegador (localStorage). Si no está disponible, funciona sin guardar.
 
 const Pasaporte = (() => {
@@ -12,22 +12,6 @@ const Pasaporte = (() => {
     try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch { /* sin guardado */ }
   }
 
-  // Nivel actual y botones del selector
-  function aplicarNivel(nivel) {
-    document.body.dataset.nivel = nivel;
-    document.querySelectorAll(".nivel button").forEach(b => {
-      b.setAttribute("aria-pressed", String(b.dataset.nivel === nivel));
-    });
-    const d = leer(); d.nivel = nivel; guardar(d);
-    document.dispatchEvent(new CustomEvent("nivelcambiado", { detail: nivel }));
-  }
-  function iniciarNivel() {
-    aplicarNivel(leer().nivel || "explorador");
-    document.querySelectorAll(".nivel button").forEach(b => {
-      b.addEventListener("click", () => aplicarNivel(b.dataset.nivel));
-    });
-  }
-
   // Misiones y sellos
   function misionLograda(clase, mision) {
     const d = leer();
@@ -39,12 +23,10 @@ const Pasaporte = (() => {
   function misiones(clase) { return (leer().misiones || {})[clase] || {}; }
   function sellar(clase) { const d = leer(); d.sellos = d.sellos || {}; d.sellos[clase] = new Date().toISOString(); guardar(d); }
   function tieneSello(clase) { return Boolean((leer().sellos || {})[clase]); }
-  function reiniciar() { guardar({ nivel: leer().nivel }); }
+  function reiniciar() { guardar({}); }
 
-  return { iniciarNivel, misionLograda, misiones, sellar, tieneSello, reiniciar };
+  return { misionLograda, misiones, sellar, tieneSello, reiniciar };
 })();
-
-document.addEventListener("DOMContentLoaded", Pasaporte.iniciarNivel);
 
 // Detección de HTML-in-Canvas (método documentado por Chrome)
 function admiteHtmlEnCanvas() {
