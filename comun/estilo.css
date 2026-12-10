@@ -1,0 +1,121 @@
+/* ===== Estilos comunes del curso «Pasaporte de IA» ===== */
+:root {
+  --papel: #fbf7f0;
+  --tinta: #1f2340;
+  --suave: #5b6080;
+  --linea: #e4ddd0;
+  --blanco: #ffffff;
+  --azul: #3a5bd9;
+  --azul-claro: #e8edff;
+  --naranja: #ef7d1a;
+  --naranja-claro: #fff0e0;
+  --verde: #1f9d6b;
+  --verde-claro: #e2f6ec;
+  --rojo: #d64545;
+  --rojo-claro: #fde8e8;
+  --morado: #7a4fd1;
+  --radio: 16px;
+  --sombra: 0 2px 0 rgba(31,35,64,.06), 0 8px 24px rgba(31,35,64,.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font: 17px/1.6 system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--tinta);
+  background: var(--papel);
+}
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(28px, 4vw, 42px); }
+h2 { font-size: clamp(22px, 3vw, 30px); }
+h3 { font-size: 20px; }
+p { margin: 0 0 1em; }
+a { color: var(--azul); }
+code { font-size: .92em; }
+
+.contenedor { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Barra superior */
+.barra {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(251,247,240,.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linea);
+}
+.barra .contenedor { display: flex; align-items: center; gap: 16px; min-height: 60px; flex-wrap: wrap; }
+.marca { font-weight: 800; text-decoration: none; color: var(--tinta); font-size: 18px; }
+.marca span { color: var(--naranja); }
+.espaciador { flex: 1; }
+
+/* Selector de nivel */
+.nivel { display: inline-flex; background: var(--blanco); border: 1px solid var(--linea); border-radius: 999px; padding: 3px; }
+.nivel button {
+  border: 0; background: transparent; padding: 6px 14px; border-radius: 999px;
+  font: inherit; font-size: 15px; cursor: pointer; color: var(--suave);
+}
+.nivel button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+
+/* Contenido por nivel */
+body[data-nivel="explorador"] .solo-investigador { display: none !important; }
+body[data-nivel="investigador"] .solo-explorador { display: none !important; }
+.etiqueta-nivel {
+  display: inline-block; font-size: 13px; font-weight: 700; padding: 2px 10px;
+  border-radius: 999px; margin-bottom: 6px;
+}
+.etiqueta-nivel.exp { background: var(--verde-claro); color: var(--verde); }
+.etiqueta-nivel.inv { background: var(--azul-claro); color: var(--azul); }
+
+/* Secciones y tarjetas */
+section.bloque { padding: 48px 0; border-bottom: 1px dashed var(--linea); }
+.paso { display: inline-block; font-size: 14px; font-weight: 700; color: var(--naranja); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
+.tarjeta {
+  background: var(--blanco); border: 1px solid var(--linea); border-radius: var(--radio);
+  box-shadow: var(--sombra); padding: 22px 24px;
+}
+.rejilla { display: grid; gap: 16px; }
+.rejilla.dos { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.rejilla.tres { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.intro { font-size: 19px; color: var(--suave); max-width: 760px; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 0; border-radius: 12px; padding: 10px 18px;
+  font: inherit; font-weight: 700; cursor: pointer;
+  background: var(--tinta); color: #fff; text-decoration: none;
+  box-shadow: 0 3px 0 rgba(0,0,0,.25);
+}
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.btn.sec { background: var(--blanco); color: var(--tinta); border: 1px solid var(--linea); box-shadow: 0 3px 0 var(--linea); }
+.btn.naranja { background: var(--naranja); }
+.btn.verde { background: var(--verde); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+/* Misiones */
+.mision { border-left: 6px solid var(--naranja); }
+.mision.lograda { border-left-color: var(--verde); }
+.estado-mision { font-size: 14px; font-weight: 700; color: var(--naranja); }
+.mision.lograda .estado-mision { color: var(--verde); }
+
+/* Mensajes */
+.aviso { padding: 12px 16px; border-radius: 12px; margin: 12px 0; }
+.aviso.ok { background: var(--verde-claro); color: #0f5c3e; }
+.aviso.mal { background: var(--rojo-claro); color: #8d2323; }
+.aviso.info { background: var(--azul-claro); color: #233a8f; }
+
+/* Pasaporte: sellos */
+.sellos { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; }
+.sello {
+  aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  border: 3px dashed var(--linea); color: var(--suave); font-size: 13px; font-weight: 700; padding: 10px;
+}
+.sello .ico { font-size: 34px; display: block; }
+.sello.puesto { border: 4px double var(--rojo); color: var(--rojo); transform: rotate(-8deg); background: #fff8f6; }
+
+/* Pie */
+footer { padding: 32px 0 48px; color: var(--suave); font-size: 14px; }
+
+@media print {
+  .barra, .nivel, .btn { display: none !important; }
+  body { background: #fff; }
+}

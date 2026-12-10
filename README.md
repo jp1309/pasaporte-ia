@@ -1,0 +1,27 @@
+# Pasaporte de IA
+
+Curso familiar de inteligencia artificial en seis clases de una hora, para chicos de 10 y 15 años.
+Cada clase tiene un video introductorio, una página interactiva con misiones en dos niveles
+(🧭 Explorador e 🔬 Investigador) y una guía para quien la dicta.
+
+**Ver el curso:** https://jp1309.github.io/pasaporte-ia/
+
+| Clase | Tema | Estado |
+|---|---|---|
+| 1 | Máquinas que calculan: de los ábacos a 2022 | Lista |
+| 2 | ¿Qué es la IA? Máquinas que aprenden | Pendiente |
+| 3 | ¿Cómo «piensa» ChatGPT? | Pendiente |
+| 4 | IA que crea: imágenes, voz y música | Pendiente |
+| 5 | La IA como superpoder | Pendiente |
+| 6 | IA con cabeza: ética, seguridad y futuro | Pendiente |
+
+## Estructura
+
+- `index.html`: portada con las seis puertas y el pasaporte de sellos.
+- `clase-N.html`: página interactiva de cada clase.
+- `guia-docente-clase-N.md`: guion minuto a minuto para el profesor.
+- `videos/`: videos introductorios.
+- `comun/`: estilos y lógica compartida (nivel y sellos, guardados en el navegador).
+
+Funciona sin librerías externas. La tarjeta de la línea del tiempo usa la API HTML-in-Canvas
+de Chrome o Edge 157 o superior; en otros navegadores se muestra como HTML normal.

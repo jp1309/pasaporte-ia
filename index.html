@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pasaporte de IA</title>
+<link rel="stylesheet" href="comun/estilo.css">
+<style>
+  .portada { padding: 56px 0 32px; }
+  .portada h1 span { color: var(--naranja); }
+  .puertas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 28px; }
+  .puerta { position: relative; display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit; transition: transform .15s; }
+  a.puerta:hover { transform: translateY(-3px); }
+  .puerta .num { font-size: 14px; font-weight: 800; color: var(--naranja); letter-spacing: .05em; }
+  .puerta .ico { font-size: 40px; }
+  .puerta h3 { margin: 0; }
+  .puerta p { margin: 0; color: var(--suave); font-size: 15px; }
+  .puerta.cerrada { opacity: .6; }
+  .puerta .estado { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 700; }
+  .puerta.cerrada .estado { color: var(--suave); }
+  .puerta.abierta .estado { color: var(--azul); }
+  .puerta.sellada .estado { color: var(--rojo); }
+  .niveles { margin-top: 16px; }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="index.html">🛂 Pasaporte de <span>IA</span></a>
+    <div class="espaciador"></div>
+    <div class="nivel" role="group" aria-label="Nivel">
+      <button data-nivel="explorador">🧭 Explorador</button>
+      <button data-nivel="investigador">🔬 Investigador</button>
+    </div>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="portada">
+    <h1>Seis puertas para entender la <span>inteligencia artificial</span></h1>
+    <p class="intro">Cada clase abre una puerta. Mira el video, resuelve las misiones y gana un sello en tu pasaporte.
+      Con los seis sellos te gradúas.</p>
+    <div class="rejilla dos niveles">
+      <div class="tarjeta"><span class="etiqueta-nivel exp">🧭 Explorador</span>
+        <p style="margin:0">Misiones para descubrir jugando. Ideal si tienes unos 10 años.</p></div>
+      <div class="tarjeta"><span class="etiqueta-nivel inv">🔬 Investigador</span>
+        <p style="margin:0">Las mismas misiones con más datos, más números y preguntas más difíciles.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Las puertas</h2>
+    <div class="puertas" id="puertas"></div>
+  </section>
+
+  <section class="bloque">
+    <h2>Mi pasaporte</h2>
+    <div class="sellos" id="sellos"></div>
+    <p style="margin-top:18px"><button class="btn sec" id="reiniciar">Borrar mi progreso</button></p>
+  </section>
+</main>
+
+<footer class="contenedor">Curso familiar de IA · Hecho en casa.</footer>
+
+<script src="comun/pasaporte.js"></script>
+<script>
+// Lista de clases: solo las que tienen página están abiertas
+const CLASES = [
+  { id: "clase-1", ico: "🧮", titulo: "Máquinas que calculan", texto: "De los ábacos a 2022: cómo llegamos hasta aquí.", pagina: "clase-1.html" },
+  { id: "clase-2", ico: "🍎", titulo: "Máquinas que aprenden", texto: "¿Qué es la IA? Enseñarle con ejemplos." },
+  { id: "clase-3", ico: "💬", titulo: "¿Cómo «piensa» ChatGPT?", texto: "El juego de adivinar la siguiente palabra." },
+  { id: "clase-4", ico: "🎨", titulo: "IA que crea", texto: "Imágenes, voz y música. ¿Real o IA?" },
+  { id: "clase-5", ico: "🦸", titulo: "La IA como superpoder", texto: "Estudiar, crear y ayudar sin hacer trampa." },
+  { id: "clase-6", ico: "🧭", titulo: "IA con cabeza", texto: "Ética, seguridad, futuro y proyecto final." }
+];
+
+function pintar() {
+  const puertas = document.getElementById("puertas");
+  const sellos = document.getElementById("sellos");
+  puertas.innerHTML = ""; sellos.innerHTML = "";
+  CLASES.forEach((c, i) => {
+    const sellada = Pasaporte.tieneSello(c.id);
+    const el = document.createElement(c.pagina ? "a" : "div");
+    el.className = "tarjeta puerta " + (sellada ? "sellada" : c.pagina ? "abierta" : "cerrada");
+    if (c.pagina) el.href = c.pagina;
+    el.innerHTML = `<span class="num">CLASE ${i + 1}</span><span class="ico">${c.ico}</span>
+      <h3>${c.titulo}</h3><p>${c.texto}</p>
+      <span class="estado">${sellada ? "✅ Sello conseguido" : c.pagina ? "Entrar →" : "🔒 Próximamente"}</span>`;
+    puertas.appendChild(el);
+
+    const s = document.createElement("div");
+    s.className = "sello" + (sellada ? " puesto" : "");
+    s.innerHTML = `<div><span class="ico">${sellada ? c.ico : "·"}</span>Clase ${i + 1}</div>`;
+    sellos.appendChild(s);
+  });
+}
+
+document.getElementById("reiniciar").addEventListener("click", () => {
+  if (confirm("¿Seguro que quieres borrar todos los sellos y misiones?")) { Pasaporte.reiniciar(); pintar(); }
+});
+pintar();
+</script>
+</body>
+</html>
