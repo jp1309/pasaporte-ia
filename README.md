@@ -8,7 +8,7 @@ Cada clase tiene un video introductorio, una página interactiva con misiones y 
 | Clase | Tema | Estado |
 |---|---|---|
 | 1 | Máquinas que calculan: de los ábacos a 2022 | Lista |
-| 2 | ¿Qué es la IA? Máquinas que aprenden | Pendiente |
+| 2 | ¿Qué es la IA? Máquinas que aprenden | Página lista; video en preparación |
 | 3 | ¿Cómo «piensa» ChatGPT? | Pendiente |
 | 4 | IA que crea: imágenes, voz y música | Pendiente |
 | 5 | La IA como superpoder | Pendiente |
@@ -20,7 +20,7 @@ Cada clase tiene un video introductorio, una página interactiva con misiones y 
 - `clase-N.html`: página interactiva de cada clase.
 - `guia-docente-clase-N.md`: guion minuto a minuto para el profesor.
 - `videos/`: videos introductorios.
-- `comun/`: estilos y lógica compartida (misiones y sellos, guardados en el navegador).
+- `comun/`: estilos y lógica compartida: `pasaporte.js` (misiones y sellos, guardados en el navegador) y `clase.js` (diccionario, chips de misiones y sello).
 
 Funciona sin librerías externas. La tarjeta de la línea del tiempo usa la API HTML-in-Canvas
 de Chrome o Edge 157 o superior; en otros navegadores se muestra como HTML normal.

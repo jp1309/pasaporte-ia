@@ -6,18 +6,6 @@
 <title>Clase 1 · Máquinas que calculan</title>
 <link rel="stylesheet" href="comun/estilo.css">
 <style>
-  .hero { padding: 48px 0 24px; }
-  .hero .num { font-weight: 800; color: var(--naranja); letter-spacing: .06em; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .chip { background: var(--blanco); border: 1px solid var(--linea); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
-  .chip.ok { background: var(--verde-claro); border-color: #b7e4cf; color: var(--verde); font-weight: 700; }
-
-  /* Video */
-  .video { position: relative; aspect-ratio: 16/9; background: #1f2340; border-radius: var(--radio); overflow: hidden; }
-  .video video { width: 100%; height: 100%; display: block; }
-  .video .sin-video { position: absolute; inset: 0; display: none; place-items: center; text-align: center; color: #dfe3ff; padding: 24px; }
-  .video.vacio .sin-video { display: grid; }
-  .video.vacio video { display: none; }
 
   /* Línea del tiempo */
   .pista { display: flex; gap: 8px; overflow-x: auto; padding: 8px 2px 14px; scroll-snap-type: x mandatory; }
@@ -80,33 +68,10 @@
   input[type=text] { font: inherit; padding: 8px 12px; border: 1px solid var(--linea); border-radius: 10px; width: 100%; max-width: 360px; }
 
   /* Apollo */
-  .opciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
   .comparacion { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 16px; }
   .comparacion th, .comparacion td { border-bottom: 1px solid var(--linea); padding: 8px 6px; text-align: left; }
   .comparacion td.n { text-align: right; font-variant-numeric: tabular-nums; }
-  .oculto { display: none; }
 
-  /* Quiz */
-  .pregunta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--linea); }
-  .pregunta .txt { flex: 1 1 360px; }
-  .pregunta .exp { flex-basis: 100%; font-size: 15px; }
-
-  /* Palabras del diccionario */
-  .term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help;
-    border-bottom: 2px dotted var(--azul); text-decoration: none; }
-  .term:hover { background: var(--azul-claro); }
-  dialog.defin { border: 0; border-radius: 20px; padding: 0; max-width: 520px; width: calc(100% - 32px); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
-  dialog.defin::backdrop { background: rgba(31,35,64,.45); }
-  dialog.defin .cab { background: var(--tinta); color: #fff; padding: 18px 22px; display: flex; align-items: center; gap: 12px; }
-  dialog.defin .cab .ico { font-size: 34px; }
-  dialog.defin .cab h3 { margin: 0; font-size: 24px; }
-  dialog.defin .cuerpo { padding: 18px 22px 8px; }
-  dialog.defin .pie { padding: 0 22px 18px; text-align: right; }
-  .diccionario { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
-  .diccionario button { text-align: left; font: inherit; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; padding: 12px 14px; cursor: pointer; }
-  .diccionario button:hover { border-color: var(--azul); }
-  .diccionario .ico { font-size: 24px; margin-right: 6px; }
-  .tiempo { display: inline-block; margin-left: 8px; font-size: 13px; font-weight: 700; color: var(--suave); background: var(--blanco); border: 1px solid var(--linea); border-radius: 999px; padding: 1px 10px; }
 
   /* Escalera de los bytes */
   .escalera { display: grid; gap: 10px; margin: 16px 0; }
@@ -133,13 +98,6 @@
   .calc .fila { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; padding: 8px 12px; background: var(--papel); border-radius: 12px; }
   .calc .fila .e { font-size: 26px; }
   .calc .cuenta { font-weight: 800; font-size: 22px; color: var(--azul); text-align: right; font-variant-numeric: tabular-nums; }
-  select { font: inherit; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 10px; background: var(--blanco); }
-  .plan-hora { margin-top: 16px; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; padding: 10px 16px; }
-  .plan-hora summary { cursor: pointer; font-weight: 700; }
-  .plan-hora ol { margin: 10px 0 4px; padding-left: 1.3em; columns: 2 300px; }
-  .plan-hora li { margin-bottom: 4px; break-inside: avoid; }
-  details.pista-resp { margin-top: 10px; }
-  details.pista-resp summary { cursor: pointer; font-weight: 700; color: var(--azul); }
   .programa span small { font-size: 11px; font-weight: 800; margin-left: 1px; }
   .comandos button.activo { background: #ffd23f; }
 
@@ -156,11 +114,6 @@
   .programa span { width: 40px; height: 40px; display: grid; place-items: center; background: var(--blanco); border: 1px solid var(--linea); border-radius: 8px; font-size: 20px; }
   .programa span.activo { background: #ffd23f; }
 
-  .narrow { max-width: 760px; }
-  .lista-limpia { padding-left: 1.2em; }
-  .lista-limpia li { margin-bottom: 8px; }
-  .grande-sello { display: grid; place-items: center; gap: 12px; text-align: center; }
-  .grande-sello .sello { width: 160px; }
 </style>
 </head>
 <body>
@@ -477,15 +430,11 @@
   </section>
 </main>
 
-<dialog class="defin" id="defin">
-  <div class="cab"><span class="ico" id="definIco"></span><h3 id="definTitulo"></h3></div>
-  <div class="cuerpo"><p id="definExp"></p><p id="definInv" style="color:var(--suave)"></p></div>
-  <div class="pie"><button class="btn" id="definCerrar">Entendido</button></div>
-</dialog>
 
 <footer class="contenedor">Clase 1 · Curso familiar de IA. Cifras históricas redondeadas para fines educativos.</footer>
 
 <script src="comun/pasaporte.js"></script>
+<script src="comun/clase.js"></script>
 <script>
 const CLASE = "clase-1";
 
@@ -520,45 +469,18 @@ const DICC = {
   transformer: { ico: "⚡", t: "Transformer", e: "Un tipo de red neuronal, inventado en 2017, que lee todas las palabras de un texto a la vez y decide a cuáles prestar atención. Es la «T» de ChatGPT.", i: "Lo veremos en la clase 3. GPT significa «Generative Pre-trained Transformer»." }
 };
 
-/* Convierte [[texto|clave]] o [[clave]] en una palabra que se puede tocar */
-function conTerminos(txt) {
-  return txt.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, texto, clave) => {
-    const k = (clave || texto).toLowerCase();
-    return DICC[k] ? `<button type="button" class="term" data-t="${k}">${texto}</button>` : texto;
-  });
-}
-// Recorre los textos de la página y reemplaza las marcas [[…]]
-(function marcarTerminos() {
-  const nodos = [];
-  const w = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
-  while (w.nextNode()) if (w.currentNode.nodeValue.includes("[[")) nodos.push(w.currentNode);
-  nodos.forEach(n => {
-    const tmp = document.createElement("template");
-    tmp.innerHTML = conTerminos(n.nodeValue.replace(/&/g, "&amp;").replace(/</g, "&lt;"));
-    n.replaceWith(tmp.content);
-  });
-})();
 
-const defin = document.getElementById("defin");
-function abrirTermino(k) {
-  const d = DICC[k];
-  if (!d) return;
-  document.getElementById("definIco").textContent = d.ico;
-  document.getElementById("definTitulo").textContent = d.t;
-  document.getElementById("definExp").textContent = d.e;
-  document.getElementById("definInv").textContent = "🔬 Más a fondo: " + d.i;
-  defin.showModal();
-}
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-t]");
-  if (b) abrirTermino(b.dataset.t);
-});
-document.getElementById("definCerrar").addEventListener("click", () => defin.close());
-defin.addEventListener("click", (e) => { if (e.target === defin) defin.close(); });
-Object.keys(DICC).forEach(k => {
-  document.getElementById("listaDicc").insertAdjacentHTML("beforeend",
-    `<button type="button" data-t="${k}"><span class="ico">${DICC[k].ico}</span><strong>${DICC[k].t}</strong></button>`);
-});
+/* ---------- Misiones: estado y chips ---------- */
+const MISIONES = [
+  { id: "orden", nombre: "Ordena la historia", caja: "mOrden" },
+  { id: "programa", nombre: "Programa a Bit", caja: "mPrograma" },
+  { id: "binario", nombre: "Habla en binario", caja: "mBinario" },
+  { id: "ocupa", nombre: "¿Cuánto ocupa?", caja: "mOcupa" },
+  { id: "apollo", nombre: "Apollo vs. celular", caja: "mApollo" },
+  { id: "quiz", nombre: "¿Podía hacerlo la IA?", caja: "mQuiz" }
+];
+const lograr = Clase.lograr;
+Clase.iniciar({ clase: CLASE, icono: "🧮", misiones: MISIONES, diccionario: DICC });
 
 /* ---------- Datos de la línea del tiempo ---------- */
 const HITOS = [
@@ -606,9 +528,6 @@ const HITOS = [
     inv: "Se basó en GPT-3.5 y se afinó para conversar con ayuda de evaluadores humanos. Según estimaciones de la época, llegó a unos 100 millones de usuarios en dos meses." }
 ];
 
-/* ---------- Video: si no existe el archivo, se muestra un aviso ---------- */
-const cajaVideo = document.getElementById("cajaVideo");
-cajaVideo.querySelector("video").addEventListener("error", () => cajaVideo.classList.add("vacio"));
 
 /* ---------- Visor de la línea del tiempo (HTML-in-Canvas con respaldo) ---------- */
 const visor = document.getElementById("visor");
@@ -624,7 +543,7 @@ function llenarTarjeta(i) {
     <div class="anio">${h.anio.toUpperCase()}</div>
     <div class="ico">${h.ico}</div>
     <h3>${h.titulo}</h3>
-    <p>${conTerminos(h.inv)}</p>
+    <p>${Clase.conTerminos(h.inv)}</p>
     <div class="nav">
       <button type="button" data-ir="-1" ${i === 0 ? "disabled" : ""}>← Anterior</button>
       <button type="button" data-ir="1" ${i === HITOS.length - 1 ? "disabled" : ""}>Siguiente →</button>
@@ -699,40 +618,6 @@ if (soporte) {
 }
 llenarTarjeta(0);
 
-/* ---------- Misiones: estado y chips ---------- */
-const MISIONES = [
-  { id: "orden", nombre: "Ordena la historia", caja: "mOrden" },
-  { id: "programa", nombre: "Programa a Bit", caja: "mPrograma" },
-  { id: "binario", nombre: "Habla en binario", caja: "mBinario" },
-  { id: "ocupa", nombre: "¿Cuánto ocupa?", caja: "mOcupa" },
-  { id: "apollo", nombre: "Apollo vs. celular", caja: "mApollo" },
-  { id: "quiz", nombre: "¿Podía hacerlo la IA?", caja: "mQuiz" }
-];
-function lograr(id) { Pasaporte.misionLograda(CLASE, id); actualizarMisiones(); }
-function actualizarMisiones() {
-  const hechas = Pasaporte.misiones(CLASE);
-  const chips = document.getElementById("chips");
-  chips.innerHTML = "";
-  MISIONES.forEach((m, i) => {
-    const ok = Boolean(hechas[m.id]);
-    chips.insertAdjacentHTML("beforeend", `<span class="chip ${ok ? "ok" : ""}">${ok ? "✅" : "⬜"} Misión ${i + 1}: ${m.nombre}</span>`);
-    const caja = document.getElementById(m.caja);
-    caja.classList.toggle("lograda", ok);
-    caja.querySelector(".estado-mision").textContent = `Misión ${i + 1}${ok ? " · ¡Lograda!" : ""}`;
-  });
-  const total = MISIONES.filter(m => hechas[m.id]).length;
-  const sellada = Pasaporte.tieneSello(CLASE);
-  const boton = document.getElementById("botonSello");
-  const sello = document.getElementById("selloClase");
-  sello.classList.toggle("puesto", sellada);
-  sello.querySelector(".ico").textContent = sellada ? "🧮" : "·";
-  boton.disabled = sellada || total < MISIONES.length;
-  boton.textContent = sellada ? "¡Pasaporte sellado!" : "Sellar mi pasaporte";
-  document.getElementById("textoSello").textContent = sellada
-    ? "¡Felicitaciones! Ya tienes el sello de la clase 1."
-    : `Misiones logradas: ${total} de ${MISIONES.length}.`;
-}
-document.getElementById("botonSello").addEventListener("click", () => { Pasaporte.sellar(CLASE); actualizarMisiones(); });
 
 /* ---------- Misión 1: ordenar la historia ---------- */
 const BASE_ORDEN = [
@@ -1014,7 +899,7 @@ document.getElementById("ejecutar").addEventListener("click", async () => {
       setTimeout(iniciarTablero, 1200);
     }
   } else if (resultado === "choque") {
-    res.innerHTML = conTerminos(`<p class="aviso mal">💥 ¡Bit chocó! El programa tiene un [[bug]]. Corrígelo y vuelve a intentar.</p>`);
+    res.innerHTML = Clase.conTerminos(`<p class="aviso mal">💥 ¡Bit chocó! El programa tiene un [[bug]]. Corrígelo y vuelve a intentar.</p>`);
   } else {
     res.innerHTML = `<p class="aviso mal">Bit siguió todas las instrucciones, pero no llegó a la batería. Le faltan pasos.</p>`;
   }
@@ -1107,9 +992,7 @@ function armarOcupa() {
 }
 
 /* ---------- Inicio ---------- */
-
 armarQuiz();
-actualizarMisiones();
 mezclar(); armarFocos(); iniciarTablero(); armarOcupa();
 </script>
 </body>

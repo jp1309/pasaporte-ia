@@ -98,6 +98,55 @@ section.bloque { padding: 48px 0; border-bottom: 1px dashed var(--linea); }
 /* Pie */
 footer { padding: 32px 0 48px; color: var(--suave); font-size: 14px; }
 
+/* ===== Páginas de clase ===== */
+.hero { padding: 48px 0 24px; }
+.hero .num { font-weight: 800; color: var(--naranja); letter-spacing: .06em; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { background: var(--blanco); border: 1px solid var(--linea); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.chip.ok { background: var(--verde-claro); border-color: #b7e4cf; color: var(--verde); font-weight: 700; }
+
+/* Video */
+.video { position: relative; aspect-ratio: 16/9; background: #1f2340; border-radius: var(--radio); overflow: hidden; }
+.video video { width: 100%; height: 100%; display: block; }
+.video .sin-video { position: absolute; inset: 0; display: none; place-items: center; text-align: center; color: #dfe3ff; padding: 24px; }
+.video.vacio .sin-video { display: grid; }
+.video.vacio video { display: none; }
+.opciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.oculto { display: none; }
+select { font: inherit; padding: 6px 10px; border: 1px solid var(--linea); border-radius: 10px; background: var(--blanco); }
+/* Quiz */
+.pregunta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+.pregunta .txt { flex: 1 1 360px; }
+.pregunta .exp { flex-basis: 100%; font-size: 15px; }
+
+/* Palabras del diccionario */
+.term { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: help;
+  border-bottom: 2px dotted var(--azul); text-decoration: none; }
+.term:hover { background: var(--azul-claro); }
+dialog.defin { border: 0; border-radius: 20px; padding: 0; max-width: 520px; width: calc(100% - 32px); box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+dialog.defin::backdrop { background: rgba(31,35,64,.45); }
+dialog.defin .cab { background: var(--tinta); color: #fff; padding: 18px 22px; display: flex; align-items: center; gap: 12px; }
+dialog.defin .cab .ico { font-size: 34px; }
+dialog.defin .cab h3 { margin: 0; font-size: 24px; }
+dialog.defin .cuerpo { padding: 18px 22px 8px; }
+dialog.defin .pie { padding: 0 22px 18px; text-align: right; }
+.diccionario { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.diccionario button { text-align: left; font: inherit; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; padding: 12px 14px; cursor: pointer; }
+.diccionario button:hover { border-color: var(--azul); }
+.diccionario .ico { font-size: 24px; margin-right: 6px; }
+.tiempo { display: inline-block; margin-left: 8px; font-size: 13px; font-weight: 700; color: var(--suave); background: var(--blanco); border: 1px solid var(--linea); border-radius: 999px; padding: 1px 10px; }
+.plan-hora { margin-top: 16px; background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; padding: 10px 16px; }
+.plan-hora summary { cursor: pointer; font-weight: 700; }
+.plan-hora ol { margin: 10px 0 4px; padding-left: 1.3em; columns: 2 300px; }
+.plan-hora li { margin-bottom: 4px; break-inside: avoid; }
+details.pista-resp { margin-top: 10px; }
+details.pista-resp summary { cursor: pointer; font-weight: 700; color: var(--azul); }
+.narrow { max-width: 760px; }
+.lista-limpia { padding-left: 1.2em; }
+.lista-limpia li { margin-bottom: 8px; }
+.grande-sello { display: grid; place-items: center; gap: 12px; text-align: center; }
+.grande-sello .sello { width: 160px; }
+
 @media print {
   .barra, .btn { display: none !important; }
   body { background: #fff; }

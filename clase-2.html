@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 2 · Máquinas que aprenden</title>
+<link rel="stylesheet" href="comun/estilo.css">
+<style>
+  /* Dos maneras */
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: stretch; }
+  .vs .o { align-self: center; font-weight: 800; font-size: 22px; color: var(--suave); }
+  @media (max-width: 700px) { .vs { grid-template-columns: 1fr; } .vs .o { text-align: center; } }
+  .vs .grande { font-size: 44px; line-height: 1; }
+
+  /* Misión 1: reglas */
+  .reglas { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .reglas label { display: inline-flex; align-items: center; gap: 6px; background: var(--papel); border: 1px solid var(--linea); border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .reglas input { width: 18px; height: 18px; }
+  .animales { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-top: 14px; }
+  .animal { border: 2px solid var(--linea); border-radius: 14px; padding: 10px 12px; background: var(--blanco); }
+  .animal .e { font-size: 30px; }
+  .animal .n { font-weight: 700; }
+  .animal .d { font-size: 13px; color: var(--suave); }
+  .animal .r { font-size: 14px; font-weight: 700; margin-top: 4px; }
+  .animal.bien { border-color: var(--verde); background: var(--verde-claro); }
+  .animal.mal { border-color: var(--rojo); background: var(--rojo-claro); }
+
+  /* Píxeles */
+  .pixeles { display: grid; grid-template-columns: repeat(10, 34px); gap: 2px; width: max-content; background: var(--linea); padding: 2px; border-radius: 8px; }
+  .pixeles div { width: 34px; height: 34px; display: grid; place-items: center; font: 700 11px ui-monospace, Consolas, monospace; }
+  .lado-a-lado { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+  .mezclador { display: grid; gap: 8px; min-width: 260px; }
+  .mezclador label { display: grid; grid-template-columns: 70px 1fr 40px; align-items: center; gap: 8px; font-weight: 700; }
+  .muestra { width: 120px; height: 120px; border-radius: 16px; border: 2px solid var(--tinta); }
+
+  /* Flujo de aprendizaje */
+  .flujo { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; counter-reset: f; }
+  .flujo .tarjeta { box-shadow: none; padding: 16px; }
+  .flujo .grande { font-size: 36px; line-height: 1; }
+  .flujo h3 { margin: 8px 0 4px; font-size: 18px; }
+  .flujo p { font-size: 15px; margin: 0; }
+
+  /* Entrenador de frutas */
+  .entrenador { display: grid; grid-template-columns: minmax(0, 460px) 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 800px) { .entrenador { grid-template-columns: 1fr; } }
+  .entrenador canvas { width: 100%; aspect-ratio: 1; border-radius: 14px; border: 2px solid var(--tinta); cursor: crosshair; touch-action: manipulation; background: #fff; }
+  .elegir { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .elegir button { font: inherit; font-weight: 700; padding: 8px 14px; border-radius: 12px; border: 2px solid var(--linea); background: var(--blanco); cursor: pointer; }
+  .elegir button[aria-pressed="true"] { border-color: var(--tinta); background: #ffd23f; }
+  .resultados { display: grid; gap: 6px; margin-top: 10px; }
+  .resultados div { padding: 6px 10px; border-radius: 10px; font-size: 15px; }
+  .resultados .si { background: var(--verde-claro); }
+  .resultados .no { background: var(--rojo-claro); }
+
+  /* Neurona */
+  .neurona { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .neurona { grid-template-columns: 1fr; } }
+  .entrada { display: grid; grid-template-columns: 34px 1fr 150px 30px; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .entrada .e { font-size: 26px; }
+  .entrada output, .umbral output { font-weight: 800; font-size: 20px; text-align: center; }
+  .nucleo { margin: 14px 0; padding: 14px; border-radius: 16px; background: var(--tinta); color: #fff; text-align: center; }
+  .nucleo .suma { font-size: 22px; font-weight: 800; }
+  .dias { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .dias th, .dias td { padding: 6px 4px; border-bottom: 1px solid var(--linea); text-align: center; }
+  .dias tr { cursor: pointer; }
+  .dias tr.sel td { background: #fff6d6; }
+  .dias td.bien { color: var(--verde); font-weight: 800; }
+  .dias td.mal { color: var(--rojo); font-weight: 800; }
+  .registro { font-family: ui-monospace, Consolas, monospace; font-size: 14px; background: var(--papel); border-radius: 10px; padding: 8px 12px; max-height: 150px; overflow: auto; }
+  input[type=range] { width: 100%; }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="index.html">🛂 Pasaporte de <span>IA</span></a>
+    <span style="color:var(--suave)">› Clase 2</span>
+    <div class="espaciador"></div>
+    <a href="#diccionario" style="font-weight:700;text-decoration:none">📖 Diccionario</a>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="hero">
+    <span class="num">CLASE 2 DE 6</span>
+    <h1>🍎 Máquinas que aprenden</h1>
+    <p class="intro">En la clase 1, Bit hacía exactamente lo que le decía su programa. Hoy veremos otra forma de crear programas:
+      en vez de escribirles reglas, les mostramos <strong>ejemplos</strong> y ellos encuentran el patrón. Eso es la inteligencia artificial moderna.</p>
+    <div class="chips" id="chips"></div>
+    <details class="plan-hora">
+      <summary>🕐 Plan de la hora (60 minutos)</summary>
+      <ol>
+        <li>Pregunta de entrada · 2 min</li>
+        <li>Video de Bit · 5 min</li>
+        <li>Dos maneras de enseñarle a una computadora · 3 min</li>
+        <li>Misión 1: el reto de las reglas · 6 min</li>
+        <li>Para una computadora, una foto son números · 3 min</li>
+        <li>Cómo se aprende con ejemplos · 3 min</li>
+        <li>Misión 2: entrena tu propia IA · 10 min</li>
+        <li>Misión 3: la IA tramposa · 7 min</li>
+        <li>La neurona artificial · 3 min</li>
+        <li>Misión 4: entrena una neurona · 7 min</li>
+        <li>Misión 5: ¿reglas o ejemplos? · 4 min</li>
+        <li>Conversemos · 5 min</li>
+        <li>Reto de la semana y sello · 2 min</li>
+      </ol>
+      <p style="margin:6px 0 0;font-size:14px;color:var(--suave)">Las palabras con <button type="button" class="term" data-t="ejemplo">subrayado de puntos</button> se pueden tocar: abren su explicación en el diccionario.</p>
+    </details>
+  </section>
+
+  <!-- Paso 1: video -->
+  <section class="bloque">
+    <span class="paso">Paso 1 · Video</span><span class="tiempo">5 min</span>
+    <h2>🎬 Mira el video</h2>
+    <div class="video" id="cajaVideo">
+      <video src="videos/clase-2.mp4" poster="videos/clase-2-poster.jpg" controls preload="metadata"></video>
+      <div class="sin-video"><div><div style="font-size:48px">🎬</div>
+        <strong>El video de esta clase está en preparación.</strong><br>Cuando esté listo, aparecerá aquí.</div></div>
+    </div>
+  </section>
+
+  <!-- Paso 2: dos maneras -->
+  <section class="bloque">
+    <span class="paso">Paso 2 · Dos maneras</span><span class="tiempo">3 min</span>
+    <h2>🧭 Dos maneras de enseñarle a una computadora</h2>
+    <div class="vs">
+      <div class="tarjeta"><div class="grande">📏</div><h3>Con reglas</h3>
+        <p>Una persona escribe cada paso: «si pasa esto, haz aquello». Así programaste a Bit en la clase 1.</p>
+        <p style="margin:0"><strong>Bueno para:</strong> sumar, ordenar, poner una alarma. Cosas exactas.</p></div>
+      <div class="o">o</div>
+      <div class="tarjeta"><div class="grande">📚</div><h3>Con ejemplos</h3>
+        <p>Le mostramos muchos casos con su respuesta («esto es un gato», «esto no») y la computadora busca el [[patrón|patron]] sola.
+          Esto se llama [[aprendizaje automático|aprendizaje]].</p>
+        <p style="margin:0"><strong>Bueno para:</strong> reconocer caras, entender la voz, traducir. Cosas difíciles de explicar con reglas.</p></div>
+    </div>
+    <p class="aviso info">🤔 Piensa: ¿cómo aprendiste tú a reconocer a un perro? ¿Alguien te dio una lista de reglas, o viste muchos perros?</p>
+  </section>
+
+  <!-- Misión 1: reglas -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mReglas">
+      <span class="estado-mision">Misión 1</span>
+      <h2>🐱 El reto de las reglas <span class="tiempo">6 min</span></h2>
+      <p>Imagina que programas una cámara para que diga si en la foto hay un <strong>gato</strong>. La cámara no oye maullidos: solo ve la imagen.
+        Elige las [[reglas|regla]]: el programa dirá «gato» solo si el animal cumple <strong>todas</strong> las que marques.</p>
+      <div class="reglas" id="reglas"></div>
+      <button class="btn naranja" id="probarReglas">Probar mis reglas</button>
+      <p id="puntajeReglas" class="meta" style="margin-top:12px"></p>
+      <div class="animales" id="animales"></div>
+      <div id="resReglas"></div>
+    </div>
+  </section>
+
+  <!-- Paso 3: píxeles -->
+  <section class="bloque">
+    <span class="paso">Paso 3 · ¿Cómo ve una computadora?</span><span class="tiempo">3 min</span>
+    <h2>🔢 Para una computadora, una foto son números</h2>
+    <p class="intro">Una imagen está hecha de cuadraditos llamados [[píxeles|pixel]]. La computadora no ve una manzana: ve una tabla de números.
+      Cada número dice qué tan claro es ese cuadradito: 0 es negro y 255 es blanco (¿recuerdas? 255 es lo máximo que cabe en un [[byte]]).</p>
+    <div class="lado-a-lado">
+      <div>
+        <div class="pixeles" id="pixeles"></div>
+        <p style="margin-top:10px"><button class="btn sec" id="verNumeros">👀 Ver como la ve la computadora</button></p>
+      </div>
+      <div class="tarjeta" style="box-shadow:none;max-width:420px">
+        <h3 style="margin-top:0">🎨 ¿Y los colores?</h3>
+        <p>En una foto a color, cada píxel lleva <strong>tres números</strong>: cuánto rojo, cuánto verde y cuánto azul. Se llama [[RGB|rgb]]. Mézclalos:</p>
+        <div class="lado-a-lado" style="gap:16px">
+          <div class="mezclador">
+            <label style="color:#c62828">Rojo <input type="range" id="cR" min="0" max="255" value="220"><output id="oR">220</output></label>
+            <label style="color:#2e7d32">Verde <input type="range" id="cG" min="0" max="255" value="40"><output id="oG">40</output></label>
+            <label style="color:#1565c0">Azul <input type="range" id="cB" min="0" max="255" value="40"><output id="oB">40</output></label>
+          </div>
+          <div class="muestra" id="muestra"></div>
+        </div>
+        <p style="margin:10px 0 0;font-size:15px">Reto: forma el amarillo de un plátano. (Pista: mucho rojo, mucho verde y casi nada de azul.)</p>
+      </div>
+    </div>
+    <p class="aviso info">📸 Una foto de celular de 12 megapíxeles tiene 12 millones de píxeles, y cada uno lleva 3 números: ¡36 millones de números!
+      Una IA que «mira» fotos en realidad busca patrones en esos números.</p>
+  </section>
+
+  <!-- Paso 4: cómo se aprende -->
+  <section class="bloque">
+    <span class="paso">Paso 4 · Cómo se aprende con ejemplos</span><span class="tiempo">3 min</span>
+    <h2>🏋️ Los cuatro pasos para entrenar una IA</h2>
+    <div class="flujo">
+      <div class="tarjeta"><div class="grande">🗃️</div><h3>1. Datos con etiqueta</h3>
+        <p>Muchos [[ejemplos|ejemplo]], cada uno con su respuesta correcta: su [[etiqueta]]. «Esta foto: gato. Esta: perro.»</p></div>
+      <div class="tarjeta"><div class="grande">🏋️</div><h3>2. Entrenamiento</h3>
+        <p>La IA intenta adivinar, compara con la etiqueta y se corrige. Repite miles de veces. Eso es el [[entrenamiento]].</p></div>
+      <div class="tarjeta"><div class="grande">🧩</div><h3>3. Modelo</h3>
+        <p>Lo que queda al final es un [[modelo]]: el «cerebro» ya entrenado, listo para responder.</p></div>
+      <div class="tarjeta"><div class="grande">🧪</div><h3>4. Prueba</h3>
+        <p>Se le muestran casos <strong>que nunca vio</strong>. Si acierta, aprendió de verdad: sabe [[generalizar]].</p></div>
+    </div>
+    <p class="aviso info">📝 Es como estudiar para un examen: practicas con ejercicios resueltos (entrenamiento) y el examen trae preguntas nuevas (prueba).
+      Si solo memorizaste las respuestas de la práctica, el examen te va mal. A eso se le llama [[memorizar en vez de aprender|sobreajuste]].</p>
+  </section>
+
+  <!-- Misión 2: entrena tu IA -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mEntrena">
+      <span class="estado-mision">Misión 2</span>
+      <h2>🍎🍌 Entrena tu propia IA <span class="tiempo">10 min</span></h2>
+      <p>Esta IA separa manzanas de plátanos mirando dos [[características|caracteristica]]: la <strong>forma</strong> (de redonda a alargada, de izquierda a derecha)
+        y el <strong>color</strong> (de rojo abajo a amarillo arriba). Cada fruta es un punto en el cuadro.</p>
+      <p>Elige una fruta y <strong>toca el cuadro</strong> para darle ejemplos. La IA usa el método del [[vecino más cercano|vecino]]: para cada lugar del cuadro,
+        mira el ejemplo más parecido y copia su respuesta. Los colores de fondo muestran lo que respondería en cada zona: esa es su [[frontera de decisión|frontera]].</p>
+      <div class="entrenador">
+        <canvas id="lienzoEntrena" width="920" height="920" aria-label="Cuadro de entrenamiento: forma en horizontal, color en vertical"></canvas>
+        <div>
+          <p style="margin:0 0 6px;font-size:15px"><span style="background:#ffd9d6;padding:1px 8px;border-radius:6px">zona rosada</span>: la IA diría manzana ·
+            <span style="background:#fff1b8;padding:1px 8px;border-radius:6px">zona amarilla</span>: diría plátano. Las frutas de prueba aparecen con borde punteado.</p>
+          <div class="elegir" id="elegirEntrena">
+            <button type="button" data-f="m" aria-pressed="true">🍎 Agregar manzana</button>
+            <button type="button" data-f="p" aria-pressed="false">🍌 Agregar plátano</button>
+          </div>
+          <p id="cuentaEntrena" style="margin:6px 0"></p>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button class="btn sec" id="deshacerEntrena">↩️ Deshacer</button>
+            <button class="btn sec" id="borrarEntrena">🗑️ Borrar todo</button>
+          </div>
+          <label style="display:block;margin:12px 0"><input type="checkbox" id="k3"> Mirar a los 3 vecinos más parecidos y votar</label>
+          <button class="btn naranja" id="probarEntrena">🧪 Poner a prueba con 10 frutas nuevas</button>
+          <div id="resEntrena"></div>
+          <div class="resultados" id="listaEntrena"></div>
+        </div>
+      </div>
+      <details class="pista-resp"><summary>¿Se equivoca mucho? Ver una pista</summary>
+        <p style="margin:8px 0 0">Las frutas de verdad vienen de muchos colores: hay manzanas verdes y amarillas, plátanos verdes y hasta plátanos rojos.
+          Si solo le das ejemplos de un color, la IA aprende que el color es lo importante. Dale ejemplos variados.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Misión 3: IA tramposa -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mTramposa">
+      <span class="estado-mision">Misión 3</span>
+      <h2>🕵️ La IA tramposa <span class="tiempo">7 min</span></h2>
+      <p>Otra persona entrenó esta IA solo con <strong>manzanas rojas</strong> y <strong>plátanos amarillos</strong>. En sus pruebas acertaba siempre.
+        Pero hoy llegó una fruta que nunca había visto: una <strong>manzana amarilla</strong>.</p>
+      <div class="entrenador">
+        <canvas id="lienzoTramposa" width="920" height="920" aria-label="Cuadro de la IA tramposa"></canvas>
+        <div>
+          <p style="margin:0 0 10px;font-size:15px"><span style="background:#ffd9d6;padding:1px 8px;border-radius:6px">zona rosada</span>: diría manzana ·
+            <span style="background:#fff1b8;padding:1px 8px;border-radius:6px">zona amarilla</span>: diría plátano.</p>
+          <button class="btn naranja" id="probarTramposa">🍏 Mostrarle la manzana amarilla</button>
+          <div id="resTramposa"></div>
+          <div id="preguntaTramposa" class="oculto">
+            <p><strong>¿Por qué se equivocó?</strong></p>
+            <div class="opciones" id="opcTramposa" style="flex-direction:column;align-items:flex-start">
+              <button class="btn sec" data-ok="1">Aprendió que «amarillo» significa plátano</button>
+              <button class="btn sec">Las IA no saben nada de frutas</button>
+              <button class="btn sec">La manzana estaba mal dibujada</button>
+            </div>
+            <div id="resOpcTramposa"></div>
+          </div>
+          <div id="arreglarTramposa" class="oculto">
+            <p><strong>Ahora arréglala:</strong> elige una fruta, toca el cuadro para agregar ejemplos que le falten y vuelve a mostrarle la manzana amarilla.</p>
+            <div class="elegir" id="elegirTramposa">
+              <button type="button" data-f="m" aria-pressed="true">🍎 Agregar manzana</button>
+              <button type="button" data-f="p" aria-pressed="false">🍌 Agregar plátano</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="aviso info">⚖️ Cuando una IA aprende una idea torcida porque sus ejemplos no representaban bien el mundo, se dice que tiene un [[sesgo]].
+        Pasa en la vida real: en 2018, un estudio encontró que algunos sistemas comerciales de reconocimiento de caras se equivocaban mucho más
+        con mujeres de piel oscura que con hombres de piel clara, en parte porque habían visto menos ejemplos de ellas.</p>
+    </div>
+  </section>
+
+  <!-- Paso 5: neurona -->
+  <section class="bloque">
+    <span class="paso">Paso 5 · La neurona artificial</span><span class="tiempo">3 min</span>
+    <h2>🔵 La pieza con la que se construye la IA</h2>
+    <p class="intro">Las IA más poderosas, como ChatGPT, están hechas de millones de piezas muy simples llamadas [[neuronas artificiales|neurona]].
+      Cada neurona hace solo esto:</p>
+    <ol class="lista-limpia narrow">
+      <li>Recibe varias entradas (sí = 1, no = 0).</li>
+      <li>Multiplica cada entrada por su [[peso]]: un número que dice cuánto le importa.</li>
+      <li>Suma todo. Si la suma llega al [[umbral]], se enciende (responde «sí»).</li>
+    </ol>
+    <p class="aviso info">🧠 Se inspira, muy de lejos, en las neuronas del cerebro. La idea es de 1943, y en 1958 Frank Rosenblatt construyó el «perceptrón»,
+      una neurona que aprendía sola ajustando sus pesos. Juntando muchas en capas se forma una [[red neuronal|red]]. GPT-3 tenía 175.000 millones de pesos.</p>
+  </section>
+
+  <!-- Misión 4: neurona -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mNeurona">
+      <span class="estado-mision">Misión 4</span>
+      <h2>🎚️ Entrena una neurona <span class="tiempo">7 min</span></h2>
+      <p>Esta neurona debe adivinar si Bit <strong>sale a jugar</strong>. La tabla muestra lo que Bit decidió en 8 días distintos: son los datos de entrenamiento.
+        Mueve los pesos y el umbral hasta que la neurona acierte los <strong>8 días</strong>. Toca un día para ver la cuenta.</p>
+      <div class="neurona">
+        <div>
+          <div class="entrada"><span class="e">☀️</span><span>¿Hace sol?</span><input type="range" min="0" max="4" step="1" value="1" id="wS"><output id="oS">1</output></div>
+          <div class="entrada"><span class="e">📚</span><span>¿Terminó la tarea?</span><input type="range" min="0" max="4" step="1" value="1" id="wT"><output id="oT">1</output></div>
+          <div class="entrada"><span class="e">👫</span><span>¿Hay amigos afuera?</span><input type="range" min="0" max="4" step="1" value="1" id="wA"><output id="oA">1</output></div>
+          <div class="entrada umbral"><span class="e">🚧</span><span><strong>Umbral</strong></span><input type="range" min="0" max="6" step="1" value="1" id="uN"><output id="oU">1</output></div>
+          <div class="nucleo" id="nucleo"></div>
+          <p class="meta" id="aciertosN"></p>
+          <button class="btn sec" id="autoN">🤖 Que aprenda sola</button>
+          <div class="registro oculto" id="registroN"></div>
+        </div>
+        <div>
+          <table class="dias">
+            <thead><tr><th>Día</th><th>☀️</th><th>📚</th><th>👫</th><th>Bit decidió</th><th>La neurona dice</th><th></th></tr></thead>
+            <tbody id="tablaDias"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="resNeurona"></div>
+    </div>
+  </section>
+
+  <!-- Misión 5: reglas o ejemplos -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mQuiz">
+      <span class="estado-mision">Misión 5</span>
+      <h2>🔍 ¿Reglas o ejemplos? <span class="tiempo">4 min</span></h2>
+      <p>Ya usas IA todos los días, muchas veces sin darte cuenta. Para cada cosa, decide si funciona con <strong>reglas escritas por personas</strong>
+        o si <strong>aprendió de ejemplos</strong>.</p>
+      <div id="quiz"></div>
+      <div id="resQuiz"></div>
+    </div>
+  </section>
+
+  <!-- Conversemos -->
+  <section class="bloque">
+    <span class="paso">Paso 6 · Conversemos</span><span class="tiempo">5 min</span>
+    <h2>🗣️ Conversemos</h2>
+    <div class="tarjeta narrow">
+      <ol class="lista-limpia">
+        <li>¿Cómo aprendiste tú a reconocer un perro? ¿Con reglas o con ejemplos?</li>
+        <li>En el reto de las reglas, ¿por qué fue tan difícil escribir reglas perfectas para un gato?</li>
+        <li>Si una IA aprende de ejemplos y los ejemplos tienen errores, ¿qué pasa con la IA?</li>
+        <li>¿Se te ocurre un caso en que el sesgo de una IA podría ser injusto con alguien?</li>
+        <li>La neurona acertó los 8 días. ¿Entiende por qué Bit sale a jugar, o solo encontró números que funcionan?</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Reto y sello -->
+  <section class="bloque">
+    <span class="paso">Paso 7 · Para la semana</span><span class="tiempo">2 min</span>
+    <h2>🎯 Reto de la semana</h2>
+    <div class="rejilla dos">
+      <div class="tarjeta">
+        <h3>Cazador de IA + entrena a un humano</h3>
+        <p><strong>1. Cazador de IA:</strong> encuentra tres IA que tu familia usa sin darse cuenta (pistas: el correo, el teclado del celular, la galería de fotos,
+          los mapas, las series recomendadas). Para cada una, anota qué ejemplos crees que usó para aprender.</p>
+        <p><strong>2. Entrena a un humano:</strong> inventa una regla secreta (por ejemplo, «palabras que tienen la letra o»). Dile a alguien ejemplos
+          que sí cumplen y que no cumplen, sin decirle la regla. ¿Cuántos ejemplos necesita para adivinarla? ¡Así aprende una IA!</p>
+        <p><strong>Extra, con un adulto:</strong> entra a <em>Teachable Machine</em> de Google (teachablemachine.withgoogle.com) y entrena con la cámara
+          una IA que reconozca dos gestos de tu mano. Muéstrala en la próxima clase.</p>
+      </div>
+      <div class="tarjeta grande-sello">
+        <h3>🛂 Sella tu pasaporte</h3>
+        <div class="sello" id="selloClase"><div><span class="ico">·</span>Clase 2</div></div>
+        <p id="textoSello" style="margin:0;color:var(--suave)"></p>
+        <button class="btn verde" id="botonSello" disabled>Sellar mi pasaporte</button>
+        <a href="index.html">Volver a las puertas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diccionario -->
+  <section class="bloque" id="diccionario">
+    <span class="paso">Para consultar</span>
+    <h2>📖 Diccionario de la clase</h2>
+    <p class="intro">Todas las palabras nuevas de hoy. Toca una para ver qué significa.</p>
+    <div class="diccionario" id="listaDicc"></div>
+  </section>
+</main>
+
+<footer class="contenedor">Clase 2 · Curso familiar de IA. Cifras redondeadas para fines educativos.</footer>
+
+<script src="comun/pasaporte.js"></script>
+<script src="comun/clase.js"></script>
+<script>
+const CLASE = "clase-2";
+
+/* ---------- Diccionario ---------- */
+const DICC = {
+  ia: { ico: "🤖", t: "Inteligencia artificial (IA)", e: "Programas que hacen tareas que antes solo podía hacer una persona, como reconocer caras, entender la voz o conversar.", i: "Hoy casi toda la IA usa aprendizaje automático: aprende de ejemplos en vez de seguir reglas escritas a mano." },
+  aprendizaje: { ico: "📚", t: "Aprendizaje automático", e: "La forma de crear programas mostrándoles muchos ejemplos en vez de escribirles reglas. La computadora encuentra el patrón sola.", i: "En inglés se dice machine learning. La persona programa cómo aprender, no qué responder." },
+  regla: { ico: "📏", t: "Regla", e: "Una instrucción del tipo «si pasa esto, haz aquello», escrita por una persona.", i: "Los programas con reglas son exactos y fáciles de revisar, pero fallan cuando el mundo es demasiado variado para escribir todas las reglas." },
+  datos: { ico: "🗃️", t: "Datos", e: "Información guardada en la computadora: números, textos, fotos o sonidos. Para la IA, los datos son la comida con la que aprende.", i: "Si los datos son malos, la IA sale mala. Los programadores lo resumen así: «basura entra, basura sale»." },
+  ejemplo: { ico: "🧾", t: "Ejemplo", e: "Un caso concreto que se le muestra a la IA para que aprenda, como la foto de un gato.", i: "Los conjuntos de entrenamiento reales tienen miles o millones de ejemplos. ImageNet, con el que se entrenó AlexNet en 2012, tenía más de un millón de fotos." },
+  etiqueta: { ico: "🏷️", t: "Etiqueta", e: "La respuesta correcta de cada ejemplo, como «esto es un gato». Normalmente la ponen personas.", i: "Etiquetar datos es un trabajo enorme. Cuando marcas un correo como spam, le estás poniendo una etiqueta." },
+  caracteristica: { ico: "📐", t: "Característica", e: "Algo que describe a un objeto y se puede medir con un número, como el color o qué tan alargada es una fruta.", i: "Las IA antiguas necesitaban que una persona eligiera las características. Las redes neuronales modernas descubren solas cuáles mirar." },
+  patron: { ico: "🔁", t: "Patrón", e: "Algo que se repite y permite adivinar, como «las frutas alargadas suelen ser plátanos».", i: "Un patrón no es una regla segura sino una tendencia. Por eso la IA puede equivocarse." },
+  modelo: { ico: "🧩", t: "Modelo", e: "Lo que queda después de entrenar: el «cerebro» que ya aprendió y puede responder sobre casos nuevos.", i: "Por dentro, un modelo es un programa con muchos números ajustados, sus pesos. ChatGPT funciona con un modelo." },
+  entrenamiento: { ico: "🏋️", t: "Entrenamiento", e: "Mostrarle ejemplos a la IA y corregirla una y otra vez hasta que se equivoque poco.", i: "Entrenar los modelos más grandes toma semanas, usa miles de chips a la vez y gasta mucha electricidad." },
+  prueba: { ico: "🧪", t: "Prueba", e: "Revisar a la IA con ejemplos que nunca vio, para saber si de verdad aprendió.", i: "Los ejemplos de prueba se guardan aparte. Si la IA los ve durante el entrenamiento, la prueba es trampa." },
+  acierto: { ico: "🎯", t: "Porcentaje de aciertos", e: "De cada 10 casos nuevos, cuántos acierta la IA. 9 de 10 es un 90 %.", i: "Ninguna IA acierta siempre. Por eso importa tanto saber qué pasa cuando se equivoca." },
+  generalizar: { ico: "🌍", t: "Generalizar", e: "Acertar con casos nuevos, distintos de los que vio al entrenar. Es la señal de que aprendió de verdad.", i: "Una IA que generaliza bien encontró el patrón de fondo, no los detalles de sus ejemplos." },
+  sobreajuste: { ico: "🦜", t: "Memorizar sin aprender (sobreajuste)", e: "Cuando la IA se aprende de memoria sus ejemplos pero falla con casos nuevos, como quien memoriza respuestas sin entender.", i: "En inglés se llama overfitting. Se detecta porque acierta casi todo en el entrenamiento y mucho menos en la prueba." },
+  sesgo: { ico: "⚖️", t: "Sesgo", e: "Cuando la IA aprende una idea torcida porque sus ejemplos no representaban bien el mundo.", i: "En 2018, un estudio mostró que algunos sistemas comerciales de reconocimiento de caras se equivocaban mucho más con mujeres de piel oscura que con hombres de piel clara." },
+  pixel: { ico: "🟥", t: "Píxel", e: "Cada cuadradito de una imagen digital. La computadora guarda cada píxel como números.", i: "Una foto de 12 megapíxeles tiene 12 millones de píxeles." },
+  rgb: { ico: "🎨", t: "RGB", e: "La forma de guardar un color con tres números: cuánto rojo (R), cuánto verde (G) y cuánto azul (B). Cada uno va de 0 a 255.", i: "Cada número ocupa un byte, así que un píxel de color ocupa 3 bytes. Hay 256 × 256 × 256 combinaciones: más de 16 millones de colores." },
+  vecino: { ico: "👯", t: "Vecino más cercano", e: "Un método de IA muy simple: para un caso nuevo, busca el ejemplo más parecido y copia su respuesta.", i: "Con k vecinos, mira los k ejemplos más parecidos y elige lo que diga la mayoría. Así se equivoca menos por culpa de un solo ejemplo raro." },
+  frontera: { ico: "🗺️", t: "Frontera de decisión", e: "La línea invisible que separa las zonas donde la IA responde una cosa o la otra.", i: "Entrenar es, en el fondo, mover esa frontera hasta que separe bien los ejemplos." },
+  neurona: { ico: "🔵", t: "Neurona artificial", e: "Una pieza muy simple: suma sus entradas, cada una multiplicada por su peso, y se enciende si la suma llega al umbral.", i: "La idea es de 1943 (McCulloch y Pitts). En 1958, Frank Rosenblatt construyó el perceptrón, una neurona que aprendía sola ajustando sus pesos." },
+  peso: { ico: "🎚️", t: "Peso", e: "Un número que dice cuánto le importa a la neurona cada entrada. Entrenar es ajustar los pesos.", i: "Cuando la neurona se equivoca, sube los pesos de las entradas que debieron importar más y baja los de las que la confundieron." },
+  umbral: { ico: "🚧", t: "Umbral", e: "La cantidad mínima que tiene que sumar la neurona para encenderse y responder «sí».", i: "Un umbral alto hace a la neurona exigente; uno bajo, la hace decir «sí» con facilidad." },
+  red: { ico: "🕸️", t: "Red neuronal", e: "Muchas neuronas artificiales conectadas en capas, donde lo que sale de unas entra en las siguientes.", i: "En una red que mira fotos, las primeras capas detectan bordes, las siguientes formas, y las últimas, objetos completos." },
+  parametro: { ico: "🔢", t: "Parámetro", e: "Otro nombre para los pesos de una red neuronal.", i: "GPT-3, de 2020, tenía 175.000 millones de parámetros." },
+  spam: { ico: "📧", t: "Spam", e: "Correo basura que nadie pidió, como publicidad o engaños.", i: "Los filtros de spam aprenden de millones de correos que las personas marcaron como spam o como correo normal." },
+  algoritmo: { ico: "🪜", t: "Algoritmo", e: "Los pasos para resolver un problema, como una receta.", i: "El vecino más cercano y el perceptrón son algoritmos de aprendizaje: pasos para aprender de ejemplos." }
+};
+
+const MISIONES = [
+  { id: "reglas", nombre: "El reto de las reglas", caja: "mReglas" },
+  { id: "entrena", nombre: "Entrena tu propia IA", caja: "mEntrena" },
+  { id: "tramposa", nombre: "La IA tramposa", caja: "mTramposa" },
+  { id: "neurona", nombre: "Entrena una neurona", caja: "mNeurona" },
+  { id: "quiz", nombre: "¿Reglas o ejemplos?", caja: "mQuiz" }
+];
+const lograr = Clase.lograr;
+Clase.iniciar({ clase: CLASE, icono: "🍎", misiones: MISIONES, diccionario: DICC });
+
+/* ---------- Misión 1: el reto de las reglas ---------- */
+const RASGOS = [
+  { k: "orejas", t: "Orejas puntiagudas" }, { k: "bigotes", t: "Bigotes largos" }, { k: "hocico", t: "Hocico corto" },
+  { k: "cola", t: "Cola larga" }, { k: "pelo", t: "Cuerpo con pelo" }, { k: "chico", t: "Cabe en tus brazos" }
+];
+// 1 = tiene el rasgo. Los cuatro primeros son gatos.
+const ANIMALES = [
+  { e: "🐱", n: "Gato atigrado", d: "El gato de siempre", gato: true, r: { orejas: 1, bigotes: 1, hocico: 1, cola: 1, pelo: 1, chico: 1 } },
+  { e: "🐈", n: "Gato esfinge", d: "Una raza de gato sin pelo", gato: true, r: { orejas: 1, bigotes: 1, hocico: 1, cola: 1, pelo: 0, chico: 1 } },
+  { e: "🐱", n: "Gato fold escocés", d: "Gato con orejas dobladas", gato: true, r: { orejas: 0, bigotes: 1, hocico: 1, cola: 1, pelo: 1, chico: 1 } },
+  { e: "🐈", n: "Gato manx", d: "Una raza de gato sin cola", gato: true, r: { orejas: 1, bigotes: 1, hocico: 1, cola: 0, pelo: 1, chico: 1 } },
+  { e: "🦊", n: "Zorro", d: "Hocico largo y fino", gato: false, r: { orejas: 1, bigotes: 1, hocico: 0, cola: 1, pelo: 1, chico: 1 } },
+  { e: "🐶", n: "Chihuahua", d: "Perro pequeñito de orejas grandes", gato: false, r: { orejas: 1, bigotes: 0, hocico: 1, cola: 1, pelo: 1, chico: 1 } },
+  { e: "🦁", n: "León", d: "Un felino enorme", gato: false, r: { orejas: 0, bigotes: 1, hocico: 1, cola: 1, pelo: 1, chico: 0 } },
+  { e: "🐰", n: "Conejo", d: "Orejas largas y cola corta", gato: false, r: { orejas: 1, bigotes: 1, hocico: 1, cola: 0, pelo: 1, chico: 1 } },
+  { e: "🐭", n: "Ratón", d: "Orejas redondas y hocico puntiagudo", gato: false, r: { orejas: 0, bigotes: 1, hocico: 0, cola: 1, pelo: 1, chico: 1 } }
+];
+let intentosReglas = 0;
+document.getElementById("reglas").innerHTML = RASGOS.map(r => `<label><input type="checkbox" value="${r.k}"> ${r.t}</label>`).join("");
+function pintarAnimales(elegidas) {
+  document.getElementById("animales").innerHTML = ANIMALES.map(a => {
+    let clase = "", res = "";
+    if (elegidas) {
+      const dice = elegidas.every(k => a.r[k]);
+      const ok = dice === a.gato;
+      clase = ok ? "bien" : "mal";
+      res = `<div class="r">El programa dice: ${dice ? "gato" : "no es gato"} ${ok ? "✓" : "✗"}</div>`;
+    }
+    return `<div class="animal ${clase}"><span class="e">${a.e}</span> <span class="n">${a.n}</span>
+      <div class="d">${a.d} · ${a.gato ? "<strong>es gato</strong>" : "no es gato"}</div>${res}</div>`;
+  }).join("");
+}
+pintarAnimales(null);
+document.getElementById("probarReglas").addEventListener("click", () => {
+  const elegidas = [...document.querySelectorAll("#reglas input:checked")].map(i => i.value);
+  pintarAnimales(elegidas);
+  const aciertos = ANIMALES.filter(a => elegidas.every(k => a.r[k]) === a.gato).length;
+  intentosReglas++;
+  document.getElementById("puntajeReglas").textContent = `Tus reglas acertaron ${aciertos} de ${ANIMALES.length} animales (intento ${intentosReglas}).`;
+  const res = document.getElementById("resReglas");
+  if (aciertos >= 8 || intentosReglas >= 4) {
+    res.innerHTML = `<p class="aviso ok">${aciertos >= 8 ? "🎉 ¡Muy bien! Llegaste a 8 de 9, lo máximo posible." : "Buen intento."}
+      Fíjate: <strong>no existe una combinación que acierte los 9</strong>. Siempre aparece un gato raro o un animal parecido que rompe las reglas.
+      Por eso, para reconocer imágenes, la IA moderna no usa reglas escritas a mano: aprende de miles de ejemplos.</p>`;
+    lograr("reglas");
+  } else {
+    res.innerHTML = `<p class="aviso info">Cambia las reglas y prueba otra vez. ¿Puedes acertar más?</p>`;
+  }
+});
+
+/* ---------- Paso 3: píxeles y colores ---------- */
+const MANZANA = ["....s.l...", "....sll...", "..######..", ".##o#####.", ".#o######.", ".########.", ".########.", ".########.", "..######..", "...#..#..."];
+const GRIS = { ".": 255, "#": 70, "o": 170, "s": 30, "l": 120 };
+let verNumeros = false;
+function pintarPixeles() {
+  document.getElementById("pixeles").innerHTML = MANZANA.join("").split("").map(c => {
+    const v = GRIS[c];
+    return `<div style="background:rgb(${v},${v},${v});color:${v > 128 ? "#1f2340" : "#fff"}">${verNumeros ? v : ""}</div>`;
+  }).join("");
+  document.getElementById("verNumeros").textContent = verNumeros ? "🍎 Ver la imagen" : "👀 Ver como la ve la computadora";
+}
+document.getElementById("verNumeros").addEventListener("click", () => { verNumeros = !verNumeros; pintarPixeles(); });
+pintarPixeles();
+function mezclar() {
+  const [r, g, b] = ["R", "G", "B"].map(k => document.getElementById("c" + k).value);
+  ["R", "G", "B"].forEach((k, i) => document.getElementById("o" + k).textContent = [r, g, b][i]);
+  document.getElementById("muestra").style.background = `rgb(${r},${g},${b})`;
+}
+["cR", "cG", "cB"].forEach(id => document.getElementById(id).addEventListener("input", mezclar));
+mezclar();
+
+/* ---------- Entrenador de frutas (misiones 2 y 3) ---------- */
+// x: 0 = redonda, 1 = alargada · y: 0 = roja, 1 = amarilla
+class Entrenador {
+  constructor(lienzo, ejemplos = []) {
+    this.c = lienzo; this.ctx = lienzo.getContext("2d");
+    this.ej = ejemplos.slice(); this.k = 1; this.fruta = "m"; this.editable = true; this.pruebas = [];
+    lienzo.addEventListener("click", (e) => {
+      if (!this.editable) return;
+      const r = lienzo.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = 1 - (e.clientY - r.top) / r.height;
+      this.ej.push({ x, y, f: this.fruta });
+      this.pruebas = [];
+      this.dibujar();
+      this.alCambiar?.();
+    });
+  }
+  predecir(x, y) {
+    if (!this.ej.some(e => e.f === "m") || !this.ej.some(e => e.f === "p")) return null;
+    const cerca = this.ej.map(e => ({ f: e.f, d: (e.x - x) ** 2 + (e.y - y) ** 2 })).sort((a, b) => a.d - b.d).slice(0, this.k);
+    return cerca.filter(e => e.f === "m").length * 2 > cerca.length ? "m" : "p";
+  }
+  dibujar() {
+    const { ctx } = this, W = this.c.width, N = 92, t = W / N;
+    // Fondo: la respuesta de la IA en cada zona
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const p = this.predecir((i + .5) / N, 1 - (j + .5) / N);
+      ctx.fillStyle = p === "m" ? "#ffd9d6" : p === "p" ? "#fff1b8" : "#ffffff";
+      ctx.fillRect(i * t, j * t, t + 1, t + 1);
+    }
+    // Ejes
+    ctx.fillStyle = "#5b6080"; ctx.font = "600 26px system-ui, sans-serif";
+    ctx.textAlign = "left"; ctx.fillText("↑ más amarilla", 14, 34);
+    ctx.fillText("roja · redonda", 14, W - 16);
+    ctx.textAlign = "right"; ctx.fillText("más alargada →", W - 14, W - 16);
+    // Ejemplos
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "44px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif";
+    this.ej.forEach(e => ctx.fillText(e.f === "m" ? "🍎" : "🍌", e.x * W, (1 - e.y) * W));
+    // Frutas de prueba
+    this.pruebas.forEach(p => {
+      const x = p.x * W, y = (1 - p.y) * W, col = p.ok ? "#1f9d6b" : "#d64545";
+      ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.beginPath(); ctx.arc(x, y, 32, 0, 6.283); ctx.fill();
+      ctx.lineWidth = 6; ctx.strokeStyle = col; ctx.setLineDash([10, 7]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.font = "34px 'Segoe UI Emoji', 'Apple Color Emoji', sans-serif"; ctx.fillText([...p.n][0], x, y + 2);
+      ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x + 28, y - 28, 17, 0, 6.283); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "800 22px system-ui, sans-serif"; ctx.fillText(p.ok ? "✓" : "✗", x + 28, y - 27);
+    });
+    ctx.textBaseline = "alphabetic";
+  }
+}
+
+const FRUTAS_PRUEBA = [
+  { n: "🍎 Manzana roja", x: .15, y: .12, f: "m" }, { n: "🍎 Manzana roja grande", x: .24, y: .2, f: "m" },
+  { n: "🍏 Manzana verde", x: .2, y: .55, f: "m" }, { n: "🍏 Manzana amarilla", x: .18, y: .82, f: "m" },
+  { n: "🍎 Manzana pequeña", x: .08, y: .3, f: "m" }, { n: "🍌 Plátano maduro", x: .88, y: .9, f: "p" },
+  { n: "🍌 Plátano verde", x: .86, y: .55, f: "p" }, { n: "🍌 Plátano con manchas", x: .8, y: .72, f: "p" },
+  { n: "🍌 Plátano rojo (sí existe)", x: .83, y: .18, f: "p" }, { n: "🍌 Orito, un plátano pequeño", x: .62, y: .86, f: "p" }
+];
+function botonesFruta(idCont, ent) {
+  document.getElementById(idCont).addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-f]");
+    if (!b) return;
+    ent.fruta = b.dataset.f;
+    document.querySelectorAll(`#${idCont} button`).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  });
+}
+
+// Misión 2
+const ent = new Entrenador(document.getElementById("lienzoEntrena"));
+botonesFruta("elegirEntrena", ent);
+function contarEntrena() {
+  const m = ent.ej.filter(e => e.f === "m").length, p = ent.ej.length - m;
+  document.getElementById("cuentaEntrena").textContent = `Ejemplos: ${m} manzanas y ${p} plátanos.`;
+}
+ent.alCambiar = () => { contarEntrena(); document.getElementById("listaEntrena").innerHTML = ""; document.getElementById("resEntrena").innerHTML = ""; };
+document.getElementById("deshacerEntrena").addEventListener("click", () => { ent.ej.pop(); ent.pruebas = []; ent.dibujar(); ent.alCambiar(); });
+document.getElementById("borrarEntrena").addEventListener("click", () => { ent.ej = []; ent.pruebas = []; ent.dibujar(); ent.alCambiar(); });
+document.getElementById("k3").addEventListener("change", (e) => { ent.k = e.target.checked ? 3 : 1; ent.pruebas = []; ent.dibujar(); ent.alCambiar(); });
+document.getElementById("probarEntrena").addEventListener("click", () => {
+  const res = document.getElementById("resEntrena");
+  if (!ent.predecir(.5, .5) || ent.ej.length < 4) {
+    res.innerHTML = `<p class="aviso mal">Primero dale al menos 4 ejemplos, con manzanas y plátanos.</p>`;
+    return;
+  }
+  ent.pruebas = FRUTAS_PRUEBA.map(f => ({ ...f, dice: ent.predecir(f.x, f.y) })).map(f => ({ ...f, ok: f.dice === f.f }));
+  ent.dibujar();
+  const bien = ent.pruebas.filter(p => p.ok).length;
+  document.getElementById("listaEntrena").innerHTML = ent.pruebas.map(p =>
+    `<div class="${p.ok ? "si" : "no"}">${p.n} → la IA dice ${p.dice === "m" ? "manzana" : "plátano"} ${p.ok ? "✓" : "✗"}</div>`).join("");
+  if (bien === 10) {
+    res.innerHTML = `<p class="aviso ok">🎉 ¡Tu IA acertó las 10 frutas que nunca había visto (100 %)! Aprendió a generalizar.</p>`;
+    lograr("entrena");
+  } else {
+    res.innerHTML = `<p class="aviso mal">Tu IA acertó ${bien} de 10 (${bien * 10} %). Mira los círculos rojos en el cuadro:
+      ¿qué ejemplos le faltaron? Agrégalos y vuelve a probar hasta acertar las 10.</p>`;
+  }
+});
+contarEntrena();
+ent.dibujar();
+
+// Misión 3
+const EJ_TRAMPOSA = [
+  { x: .12, y: .08, f: "m" }, { x: .22, y: .14, f: "m" }, { x: .16, y: .24, f: "m" }, { x: .28, y: .06, f: "m" }, { x: .08, y: .16, f: "m" },
+  { x: .78, y: .88, f: "p" }, { x: .88, y: .94, f: "p" }, { x: .84, y: .8, f: "p" }, { x: .93, y: .86, f: "p" }, { x: .72, y: .93, f: "p" }
+];
+const MANZANA_AMARILLA = { n: "🍏 Manzana amarilla", x: .17, y: .85, f: "m" };
+const tram = new Entrenador(document.getElementById("lienzoTramposa"), EJ_TRAMPOSA);
+tram.editable = false;
+botonesFruta("elegirTramposa", tram);
+let etapaTram = 0; // 0: sin probar, 1: falló y pregunta, 2: arreglando
+tram.alCambiar = () => { document.getElementById("resTramposa").innerHTML = ""; };
+document.getElementById("probarTramposa").addEventListener("click", () => {
+  const dice = tram.predecir(MANZANA_AMARILLA.x, MANZANA_AMARILLA.y);
+  const ok = dice === "m";
+  tram.pruebas = [{ ...MANZANA_AMARILLA, ok }];
+  tram.dibujar();
+  const res = document.getElementById("resTramposa");
+  if (!ok) {
+    res.innerHTML = `<p class="aviso mal">🤖 La IA dice: <strong>plátano</strong>. ✗ ¡Se equivocó!</p>`;
+    if (etapaTram === 0) { etapaTram = 1; document.getElementById("preguntaTramposa").classList.remove("oculto"); }
+    if (etapaTram === 2) res.insertAdjacentHTML("beforeend", `<p class="aviso info">Todavía no. Agrega más ejemplos de manzanas que no sean rojas.</p>`);
+  } else {
+    res.innerHTML = `<p class="aviso ok">🤖 La IA dice: <strong>manzana</strong>. ✓ ¡La arreglaste! Con ejemplos más variados, aprendió que la forma importa más que el color.</p>`;
+    if (etapaTram === 2) lograr("tramposa");
+  }
+});
+document.getElementById("opcTramposa").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const r = document.getElementById("resOpcTramposa");
+  if (b.dataset.ok) {
+    r.innerHTML = `<p class="aviso ok">¡Exacto! En sus ejemplos, todo lo amarillo era plátano. La IA no sabe qué es una fruta:
+      solo encontró el patrón más fácil, y ese patrón era el color.</p>`;
+    etapaTram = 2; tram.editable = true;
+    document.getElementById("arreglarTramposa").classList.remove("oculto");
+  } else {
+    r.innerHTML = `<p class="aviso mal">Mmm, no. Mira dónde quedó la manzana amarilla en el cuadro y qué ejemplos tiene cerca.</p>`;
+  }
+});
+tram.dibujar();
+
+/* ---------- Misión 4: la neurona ---------- */
+// Bit sale a jugar si terminó la tarea y además hace sol o hay amigos afuera
+const DIAS = [];
+for (const s of [0, 1]) for (const t of [0, 1]) for (const a of [0, 1]) DIAS.push({ s, t, a, sale: t && (s || a) ? 1 : 0 });
+let diaSel = 6, manual = true;
+const ids = { wS: "oS", wT: "oT", wA: "oA", uN: "oU" };
+const [wS, wT, wA, uN] = ["wS", "wT", "wA", "uN"].map(id => document.getElementById(id));
+function leerN() { return { s: +wS.value, t: +wT.value, a: +wA.value, u: +uN.value }; }
+function decideN(p, d) { return d.s * p.s + d.t * p.t + d.a * p.a >= p.u ? 1 : 0; }
+function pintarN() {
+  const p = leerN();
+  Object.entries(ids).forEach(([w, o]) => document.getElementById(o).textContent = document.getElementById(w).value);
+  let bien = 0;
+  document.getElementById("tablaDias").innerHTML = DIAS.map((d, i) => {
+    const dice = decideN(p, d), ok = dice === d.sale;
+    if (ok) bien++;
+    const sn = v => v ? "sí" : "no";
+    return `<tr data-i="${i}" class="${i === diaSel ? "sel" : ""}"><td>${i + 1}</td><td>${sn(d.s)}</td><td>${sn(d.t)}</td><td>${sn(d.a)}</td>
+      <td>${d.sale ? "🏃 sale" : "🏠 se queda"}</td><td>${dice ? "🏃 sale" : "🏠 se queda"}</td><td class="${ok ? "bien" : "mal"}">${ok ? "✓" : "✗"}</td></tr>`;
+  }).join("");
+  const d = DIAS[diaSel], suma = d.s * p.s + d.t * p.t + d.a * p.a;
+  document.getElementById("nucleo").innerHTML = `Día ${diaSel + 1}: ☀️ ${d.s}×${p.s} + 📚 ${d.t}×${p.t} + 👫 ${d.a}×${p.a}
+    <div class="suma">= ${suma} ${suma >= p.u ? "≥" : "<"} umbral ${p.u} → ${suma >= p.u ? "🏃 ¡Sale a jugar!" : "🏠 Se queda"}</div>`;
+  document.getElementById("aciertosN").textContent = `🎯 Aciertos: ${bien} de 8`;
+  if (bien === 8) {
+    document.getElementById("resNeurona").innerHTML = manual
+      ? `<p class="aviso ok">🎉 ¡La neurona acierta los 8 días! Acabas de entrenarla a mano: encontraste pesos que funcionan.
+          Fíjate qué entrada quedó con más peso: es la que más le importa a Bit. Ahora prueba el botón «Que aprenda sola».</p>`
+      : `<p class="aviso ok">🤖 La neurona encontró sola unos pesos que aciertan los 8 días. Así entrena una IA: se equivoca, ajusta un poco sus pesos y repite.</p>`;
+    if (manual) lograr("neurona");
+  }
+}
+document.getElementById("tablaDias").addEventListener("click", (e) => { const tr = e.target.closest("tr"); if (tr) { diaSel = +tr.dataset.i; pintarN(); } });
+Object.keys(ids).forEach(w => document.getElementById(w).addEventListener("input", () => { manual = true; pintarN(); }));
+// Aprendizaje automático: regla del perceptrón, una ronda por segundo
+document.getElementById("autoN").addEventListener("click", async () => {
+  const boton = document.getElementById("autoN"), reg = document.getElementById("registroN");
+  boton.disabled = true; manual = false;
+  wS.value = wT.value = wA.value = 0; uN.value = 1;
+  reg.classList.remove("oculto"); reg.innerHTML = "Empieza con todos los pesos en 0.<br>";
+  pintarN();
+  for (let ronda = 1; ronda <= 20; ronda++) {
+    await new Promise(r => setTimeout(r, 900));
+    let errores = 0;
+    for (const d of DIAS) {
+      const p = leerN(), dif = d.sale - decideN(p, d);
+      if (dif) {
+        errores++;
+        wS.value = p.s + dif * d.s; wT.value = p.t + dif * d.t; wA.value = p.a + dif * d.a; uN.value = Math.max(0, p.u - dif);
+      }
+    }
+    const p = leerN();
+    reg.insertAdjacentHTML("beforeend", `Ronda ${ronda}: ${errores} error${errores === 1 ? "" : "es"} → pesos ☀️${p.s} 📚${p.t} 👫${p.a}, umbral ${p.u}<br>`);
+    reg.scrollTop = reg.scrollHeight;
+    pintarN();
+    if (!errores) break;
+  }
+  boton.disabled = false;
+});
+pintarN();
+
+/* ---------- Misión 5: ¿reglas o ejemplos? ---------- */
+const QUIZ = [
+  { p: "La calculadora del celular sumando 25 + 17.", r: "reglas", e: "Reglas. Sumar es exacto: una persona puede escribir todos los pasos." },
+  { p: "El filtro que manda correos basura a la carpeta de spam.", r: "ejemplos", e: "Ejemplos. Aprendió de millones de correos que las personas marcaron como spam o como normales." },
+  { p: "El despertador que suena a las 6:30.", r: "reglas", e: "Reglas. «Cuando el reloj marque 6:30, suena.» No hay nada que aprender." },
+  { p: "El celular que se desbloquea al ver tu cara.", r: "ejemplos", e: "Ejemplos. Aprendió de muchísimas caras a reconocer rostros, y luego guarda los rasgos de la tuya." },
+  { p: "Las recomendaciones de videos de YouTube o TikTok.", r: "ejemplos", e: "Ejemplos. Aprende de lo que miras tú y lo que miran millones de personas parecidas a ti." },
+  { p: "Un semáforo que cambia de color cada 40 segundos.", r: "reglas", e: "Reglas. Sigue un temporizador fijo." },
+  { p: "El teclado que te sugiere la siguiente palabra.", r: "ejemplos", e: "Ejemplos. Aprendió de enormes cantidades de texto qué palabras suelen ir juntas. ¡Es la idea de ChatGPT, en chiquito!" },
+  { p: "Deep Blue jugando ajedrez en 1997.", r: "reglas", e: "Reglas. Revisaba millones de jugadas con criterios que escribieron expertos en ajedrez. AlphaGo, en cambio, aprendió de ejemplos." }
+];
+const respuestas = {};
+document.getElementById("quiz").innerHTML = QUIZ.map((q, i) => `<div class="pregunta" data-i="${i}"><span class="txt">${i + 1}. ${q.p}</span>
+  <button class="btn sec" data-r="reglas">📏 Reglas</button><button class="btn sec" data-r="ejemplos">📚 Ejemplos</button><span class="exp"></span></div>`).join("");
+document.getElementById("quiz").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-r]");
+  if (!b) return;
+  const d = b.closest(".pregunta"), i = +d.dataset.i, q = QUIZ[i];
+  if (i in respuestas) return;
+  respuestas[i] = b.dataset.r === q.r;
+  d.querySelectorAll("button").forEach(x => x.disabled = true);
+  b.style.outline = "3px solid " + (respuestas[i] ? "var(--verde)" : "var(--rojo)");
+  d.querySelector(".exp").innerHTML = `<p class="aviso ${respuestas[i] ? "ok" : "mal"}" style="margin:4px 0 0">${respuestas[i] ? "✅" : "❌"} ${q.e}</p>`;
+  if (Object.keys(respuestas).length === QUIZ.length) {
+    const bien = Object.values(respuestas).filter(Boolean).length;
+    document.getElementById("resQuiz").innerHTML = `<p class="aviso info">Acertaste ${bien} de ${QUIZ.length}. La idea clave: cuando algo es exacto, bastan las reglas;
+      cuando el mundo es demasiado variado para escribir todas las reglas, la IA aprende de ejemplos.</p>`;
+    lograr("quiz");
+  }
+});
+</script>
+</body>
+</html>
