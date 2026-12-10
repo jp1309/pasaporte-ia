@@ -23,9 +23,13 @@ Al terminar la clase, los chicos podrán:
 
 ### 0:00 – 0:05 · Video de introducción
 
-Pon el video (Paso 1). Mientras no exista, empieza directamente con esta pregunta:
+Antes del video, una pregunta rápida:
 
 > **Di:** «¿Qué es una computadora? Cada uno diga una palabra.» Anota las respuestas; al final de la clase volverán a ellas.
+
+Luego pon el video (Paso 1, 5 minutos). Bit, un robot pequeño, viaja hacia atrás en el tiempo para conocer a sus «antepasados», y cada época se dibuja con la tecnología de su tiempo. Al terminar:
+
+> **Di:** «¿Cuál de los antepasados de Bit te pareció más raro?»
 
 ### 0:05 – 0:15 · Explicación: el viaje en el tiempo (Paso 2)
 
