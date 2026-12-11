@@ -88,6 +88,29 @@
   .item-ocupa button.bien { background: var(--verde); color: #fff; border-color: var(--verde); }
   .item-ocupa button.mal { background: var(--rojo-claro); border-color: var(--rojo); }
   .peldano .mult { grid-column: 1 / -1; text-align: center; font-weight: 800; color: var(--naranja); margin: -6px 0; }
+  .herramientas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
+  .herramientas .tarjeta { box-shadow: none; padding: 16px; }
+  .herramientas .grande { font-size: 36px; line-height: 1; }
+  .herramientas h3 { margin: 8px 0 2px; }
+  .herramientas p { margin: 6px 0; font-size: 15px; }
+  .herramientas .marcas { color: var(--suave); font-size: 13px; font-weight: 700; margin: 0 0 6px; }
+  .herramientas .trabajo { border-top: 1px dashed var(--linea); padding-top: 6px; }
+  .tabla-scroll { overflow-x: auto; }
+  table.comparar { width: 100%; border-collapse: collapse; min-width: 560px; background: var(--blanco); border-radius: 12px; overflow: hidden; }
+  table.comparar th, table.comparar td { padding: 10px 12px; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; font-size: 15px; }
+  table.comparar thead th { background: var(--papel); font-size: 16px; }
+  table.comparar thead th span { font-weight: 400; font-size: 13px; color: var(--suave); }
+  table.comparar tbody th { width: 26%; }
+  .mini-hoja { display: grid; gap: 4px; font-family: ui-monospace, Consolas, monospace; margin: 8px 0 12px; max-width: 320px; }
+  .mini-hoja .col { font-weight: 700; color: var(--suave); padding-left: 28px; }
+  .mini-hoja label { display: flex; align-items: center; gap: 10px; color: var(--suave); }
+  .mini-hoja input { width: 120px; font: inherit; padding: 6px 8px; border: 1px solid var(--linea); border-radius: 8px; color: var(--tinta, inherit); }
+  .mini-hoja .formula code { background: var(--papel); padding: 4px 8px; border-radius: 6px; }
+  .mini-hoja .formula strong { font-size: 22px; color: var(--verde); }
+  .pedido { background: var(--papel); border-radius: 12px; padding: 10px 14px; font-style: italic; }
+  .registro { display: flex; flex-direction: column; gap: 4px; margin: 10px 0 0; }
+  .registro .nota { color: var(--suave); font-size: 14px; }
+  .unidades.herr { flex-wrap: wrap; }
   .cocina { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin: 14px 0; }
   .cocina .tarjeta { box-shadow: none; padding: 16px; }
   .cocina .grande { font-size: 40px; line-height: 1; }
@@ -139,17 +162,19 @@
       <ol>
         <li>Pregunta de entrada · 2 min</li>
         <li>Video de Bit · 5 min</li>
-        <li>Viaje en el tiempo · 6 min</li>
+        <li>Viaje en el tiempo · 5 min</li>
         <li>Misión 1: ordena la historia · 4 min</li>
         <li>¿Qué hay dentro de una computadora? · 4 min</li>
-        <li>Misión 2: programa a Bit · 7 min</li>
+        <li>Misión 2: programa a Bit · 6 min</li>
         <li>Misión 3: habla en binario · 7 min</li>
-        <li>Bits, bytes, KB, MB y GB · 5 min</li>
-        <li>Misión 4: ¿cuánto ocupa? · 4 min</li>
+        <li>Bits, bytes, KB, MB y GB · 4 min</li>
+        <li>Misión 4: ¿cuánto ocupa? · 3 min</li>
         <li>Misión 5: Apollo contra tu celular · 3 min</li>
-        <li>La IA antes de ChatGPT · 3 min</li>
-        <li>Misión 6: ¿podía hacerlo la IA? · 4 min</li>
-        <li>Conversemos · 4 min</li>
+        <li>Los programas de todos los días y la IA · 3 min</li>
+        <li>Misión 6: ¿qué herramienta usarías? · 4 min</li>
+        <li>La IA antes de ChatGPT · 2 min</li>
+        <li>Misión 7: ¿podía hacerlo la IA? · 3 min</li>
+        <li>Conversemos · 3 min</li>
         <li>Reto de la semana y sello · 2 min</li>
       </ol>
       <p style="margin:6px 0 0;font-size:14px;color:var(--suave)">Las palabras con <button type="button" class="term" data-t="bit">subrayado de puntos</button> se pueden tocar: abren su explicación en el diccionario.</p>
@@ -169,7 +194,7 @@
 
   <!-- Paso 2: viaje en el tiempo -->
   <section class="bloque">
-    <span class="paso">Paso 2 · Viaje en el tiempo</span><span class="tiempo">6 min</span>
+    <span class="paso">Paso 2 · Viaje en el tiempo</span><span class="tiempo">5 min</span>
     <h2>⏳ De los ábacos a ChatGPT</h2>
     <p class="intro">Toca un año para abrir su tarjeta. Las palabras subrayadas con puntos se pueden tocar para ver qué significan.</p>
     <div class="pista" id="pista" role="tablist" aria-label="Línea del tiempo"></div>
@@ -226,7 +251,7 @@
   <section class="bloque">
     <div class="tarjeta mision" id="mPrograma">
       <span class="estado-mision">Misión 2</span>
-      <h2>🤖 Programa a Bit <span class="tiempo">7 min</span></h2>
+      <h2>🤖 Programa a Bit <span class="tiempo">6 min</span></h2>
       <p>Bit quiere llegar a la batería 🔋 sin chocar con las rocas 🪨. Arma su [[programa]]: una lista de flechas, en orden.
         Al presionar ▶️, Bit la sigue <strong>al pie de la letra</strong>, sin adivinar nada. Así trabajaban Ada Lovelace y las programadoras del ENIAC.</p>
       <p>Reto: tienes un número máximo de bloques. Usa el botón <strong>×3</strong>, que hace que la siguiente flecha se repita tres veces.
@@ -280,7 +305,7 @@
 
   <!-- Paso 4: bytes -->
   <section class="bloque" id="bytes">
-    <span class="paso">Paso 4 · ¿Cuánto es un byte?</span><span class="tiempo">5 min</span>
+    <span class="paso">Paso 4 · ¿Cuánto es un byte?</span><span class="tiempo">4 min</span>
     <h2>📦 Bits, bytes, KB, MB y GB</h2>
     <p class="intro">Un solo foco (un bit) guarda muy poco. Para guardar una letra se necesitan 8. ¿Y una foto? ¿Y una película?
       Sube la escalera: en cada peldaño, todo se multiplica por mil.</p>
@@ -308,7 +333,7 @@
   <section class="bloque">
     <div class="tarjeta mision" id="mOcupa">
       <span class="estado-mision">Misión 4</span>
-      <h2>📏 ¿Cuánto ocupa? <span class="tiempo">4 min</span></h2>
+      <h2>📏 ¿Cuánto ocupa? <span class="tiempo">3 min</span></h2>
       <p>Elige la unidad que mejor le queda a cada cosa. Pista: mira la escalera de arriba.</p>
       <div class="items-ocupa" id="itemsOcupa"></div>
       <div id="resOcupa"></div>
@@ -345,9 +370,95 @@
     </div>
   </section>
 
+  <!-- Paso 5: los programas de todos los días -->
+  <section class="bloque" id="herramientas">
+    <span class="paso">Paso 5 · La computadora en tu día</span><span class="tiempo">3 min</span>
+    <h2>🧰 Los programas de todos los días</h2>
+    <p class="intro">Casi todo lo que hacemos con una computadora usa unos pocos tipos de [[programas|programa]], que también se llaman
+      [[aplicaciones|app]]. Se usan en el colegio, en la casa y en casi cualquier trabajo.</p>
+    <div class="herramientas">
+      <div class="tarjeta"><div class="grande">📝</div><h3>Procesador de texto</h3><p class="marcas">Word · Google Docs</p>
+        <p>Para escribir y dar formato: tareas, cartas, cuentos. Cambia la letra, pone títulos, revisa la ortografía.</p>
+        <p class="trabajo">💼 En el trabajo: informes, contratos, currículums.</p></div>
+      <div class="tarjeta"><div class="grande">📊</div><h3>Hoja de cálculo</h3><p class="marcas">Excel · Google Sheets</p>
+        <p>Una [[tabla gigante de celdas|hojacalculo]] que hace cuentas sola: tus notas, el presupuesto de la casa, una lista de compras con totales.</p>
+        <p class="trabajo">💼 En el trabajo: ventas, sueldos, inventarios, gráficos.</p></div>
+      <div class="tarjeta"><div class="grande">📽️</div><h3>Presentaciones</h3><p class="marcas">PowerPoint · Google Slides · Canva</p>
+        <p>Diapositivas con títulos, fotos y gráficos para exponer un tema frente a la clase.</p>
+        <p class="trabajo">💼 En el trabajo: mostrar un proyecto a un jefe o a clientes.</p></div>
+      <div class="tarjeta"><div class="grande">🌐</div><h3>Navegador e internet</h3><p class="marcas">Chrome · Edge · Safari</p>
+        <p>El [[navegador]] abre las páginas de la Web: buscar información, ver videos, leer noticias.</p>
+        <p class="trabajo">💼 En el trabajo: bancos, trámites, tiendas en línea.</p></div>
+      <div class="tarjeta"><div class="grande">✉️</div><h3>Correo y mensajes</h3><p class="marcas">Gmail · Outlook · WhatsApp</p>
+        <p>Enviar mensajes y archivos a otras personas, estén donde estén.</p>
+        <p class="trabajo">💼 En el trabajo: la forma formal de comunicarse.</p></div>
+      <div class="tarjeta"><div class="grande">🎥</div><h3>Videollamadas</h3><p class="marcas">Zoom · Google Meet · Teams</p>
+        <p>Verse y hablar en vivo: clases a distancia o la llamada con la abuela.</p>
+        <p class="trabajo">💼 En el trabajo: reuniones con gente de otras ciudades y países.</p></div>
+      <div class="tarjeta"><div class="grande">☁️</div><h3>La nube</h3><p class="marcas">Google Drive · OneDrive · iCloud</p>
+        <p>Guardar tus archivos en computadoras de una empresa, por internet: los abres desde cualquier aparato. Es la [[nube]].</p>
+        <p class="trabajo">💼 En el trabajo: varias personas editan el mismo archivo a la vez.</p></div>
+      <div class="tarjeta"><div class="grande">🎨</div><h3>Diseño y edición</h3><p class="marcas">Canva · editores de fotos y video</p>
+        <p>Hacer afiches, invitaciones, recortar fotos o editar un video para redes.</p>
+        <p class="trabajo">💼 En el trabajo: publicidad, redes sociales, revistas.</p></div>
+    </div>
+    <p class="aviso info">🔑 Todos son programas como los de la cocina: siguen instrucciones que escribió una persona y hacen
+      <strong>exactamente</strong> lo que tú les indicas, clic por clic. El corrector de Word, por ejemplo, compara cada palabra con un diccionario.</p>
+
+    <h3 style="margin-top:22px">🤔 ¿Y en qué se diferencian de la IA?</h3>
+    <div class="tabla-scroll">
+      <table class="comparar">
+        <thead><tr><th></th><th>📊 Programa de siempre<br><span>Word, Excel, PowerPoint…</span></th><th>🤖 Inteligencia artificial<br><span>ChatGPT, Gemini, Copilot…</span></th></tr></thead>
+        <tbody>
+          <tr><th>¿Cómo le pides algo?</th><td>Con clics, menús y fórmulas: tú decides cada paso.</td><td>Con palabras, como a una persona: ella decide los pasos.</td></tr>
+          <tr><th>¿Cómo sabe hacerlo?</th><td>Una persona escribió cada [[regla|regla]] del programa.</td><td>Aprendió de millones de ejemplos. Lo veremos en la clase 2.</td></tr>
+          <tr><th>Mismo pedido, ¿mismo resultado?</th><td>Sí, siempre. Una suma da lo mismo mil veces.</td><td>No siempre: cada vez puede responder distinto.</td></tr>
+          <tr><th>¿Se equivoca?</th><td>Solo si alguien escribió mal la fórmula o el programa.</td><td>Puede inventar datos y decirlos muy segura. Hay que revisar.</td></tr>
+          <tr><th>¿Para qué es mejor?</th><td>Cuentas exactas, guardar, ordenar, dar formato.</td><td>Ideas, borradores, explicar con otras palabras, resumir, traducir.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:22px">🔬 Pruébalo: mismo pedido, dos máquinas</h3>
+    <div class="rejilla dos">
+      <div class="tarjeta">
+        <h3 style="margin-top:0">📊 Una hoja de cálculo</h3>
+        <div class="mini-hoja">
+          <span class="col">A</span>
+          <label>1 <input type="number" id="h1" value="12"></label>
+          <label>2 <input type="number" id="h2" value="7"></label>
+          <label>3 <input type="number" id="h3" value="23"></label>
+          <label class="formula">4 <code>=SUMA(A1:A3)</code> <strong id="hTotal">42</strong></label>
+        </div>
+        <button class="btn sec" id="hOtra">Calcular otra vez</button>
+        <p class="registro" id="hReg"></p>
+      </div>
+      <div class="tarjeta">
+        <h3 style="margin-top:0">🤖 Una IA que conversa</h3>
+        <p class="pedido">«Inventa un título para un cuento sobre un perro astronauta.»</p>
+        <button class="btn sec" id="iaOtra">Pedir otra vez</button>
+        <p class="registro" id="iaReg"></p>
+        <p style="font-size:14px;color:var(--suave);margin:8px 0 0">Simulación con respuestas de ejemplo, para ver la idea.</p>
+      </div>
+    </div>
+    <p class="aviso info">🧩 Hoy se están mezclando: Word, Excel y PowerPoint ya traen asistentes de IA (como Copilot, de Microsoft, o Gemini, de Google)
+      que escriben un borrador o arman diapositivas. Pero la fórmula de Excel sigue igual: no adivina, calcula.</p>
+  </section>
+
+  <!-- Misión: elige la herramienta -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mHerramienta">
+      <span class="estado-mision">Misión</span>
+      <h2>🧰 ¿Qué herramienta usarías? <span class="tiempo">4 min</span></h2>
+      <p>Para cada tarea, elige la mejor herramienta. Ojo: la IA no siempre es la mejor opción.</p>
+      <div class="items-ocupa" id="itemsHerr"></div>
+      <div id="resHerr"></div>
+    </div>
+  </section>
+
   <!-- Antes de ChatGPT -->
   <section class="bloque">
-    <span class="paso">Paso 5 · ¿Cómo estábamos antes?</span><span class="tiempo">3 min</span>
+    <span class="paso">Paso 6 · ¿Cómo estábamos antes?</span><span class="tiempo">2 min</span>
     <h2>🤖 La IA antes del 30 de noviembre de 2022</h2>
     <div class="rejilla dos narrow" style="max-width:none">
       <div class="tarjeta">
@@ -371,7 +482,7 @@
   <section class="bloque">
     <div class="tarjeta mision" id="mQuiz">
       <span class="estado-mision">Misión 6</span>
-      <h2>🕵️ ¿Podía hacerlo la IA antes de ChatGPT? <span class="tiempo">4 min</span></h2>
+      <h2>🕵️ ¿Podía hacerlo la IA antes de ChatGPT? <span class="tiempo">3 min</span></h2>
       <p>Para cada frase, decide si en 2021 ya existía una IA que lo hiciera.</p>
       <div id="quiz"></div>
       <div id="resQuiz"></div>
@@ -380,7 +491,7 @@
 
   <!-- Conversemos -->
   <section class="bloque">
-    <span class="paso">Paso 6 · Conversemos</span><span class="tiempo">4 min</span>
+    <span class="paso">Paso 7 · Conversemos</span><span class="tiempo">3 min</span>
     <h2>🗣️ Conversemos</h2>
     <div class="tarjeta narrow">
       <ol class="lista-limpia">
@@ -395,7 +506,7 @@
 
   <!-- Reto y sello -->
   <section class="bloque">
-    <span class="paso">Paso 7 · Para la semana</span><span class="tiempo">2 min</span>
+    <span class="paso">Paso 8 · Para la semana</span><span class="tiempo">2 min</span>
     <h2>🎯 Reto de la semana</h2>
     <div class="rejilla dos">
       <div class="tarjeta">
@@ -462,6 +573,11 @@ const DICC = {
   ascii: { ico: "🔠", t: "ASCII y Unicode", e: "Códigos que le dan un número a cada letra para que la computadora pueda guardarla. En ASCII la «A» es el 65.", i: "ASCII nació en 1963 con 128 símbolos. Hoy se usa Unicode, que tiene más de 150.000, incluidos los emojis: 😀 es el 128.512." },
   moore: { ico: "📈", t: "Ley de Moore", e: "La observación de que la cantidad de transistores en un chip se duplica más o menos cada dos años.", i: "No es una ley de la naturaleza sino una tendencia que la industria cumplió por décadas. Hoy avanza más despacio." },
   internet: { ico: "🌐", t: "Internet y la Web", e: "Internet es la red de cables, antenas y satélites que conecta las computadoras. La Web son las páginas que viajan por esa red.", i: "El correo electrónico, los videojuegos en línea y las videollamadas usan internet, pero no son la Web." },
+  app: { ico: "📱", t: "Aplicación (app)", e: "Otro nombre para un programa, sobre todo en celulares y tabletas. Word, WhatsApp y un juego son aplicaciones.", i: "«App» viene del inglés «application». Las apps de celular se instalan desde una tienda, como Google Play o App Store." },
+  hojacalculo: { ico: "📊", t: "Hoja de cálculo", e: "Un programa con una tabla de celdas (columnas A, B, C… y filas 1, 2, 3…) donde cada celda guarda un número, un texto o una fórmula que hace cuentas sola.", i: "La primera fue VisiCalc, en 1979, y fue tan útil que mucha gente compró una computadora personal solo para usarla. Si cambias un número, todas las cuentas se actualizan." },
+  navegador: { ico: "🧭", t: "Navegador", e: "El programa que abre las páginas de la Web, como Chrome, Edge, Safari o Firefox.", i: "Cada página tiene una dirección (URL), como jp1309.github.io. El navegador la pide por internet y dibuja la página en tu pantalla." },
+  nube: { ico: "☁️", t: "La nube", e: "Guardar archivos o usar programas en computadoras de una empresa, a las que llegas por internet, en vez de en tu propio aparato.", i: "No es nada en el cielo: son edificios enormes llenos de computadoras, llamados centros de datos. Si pierdes el celular, tus fotos en la nube siguen ahí." },
+  regla: { ico: "📏", t: "Regla", e: "Una instrucción del tipo «si pasa esto, haz aquello», escrita por una persona dentro de un programa.", i: "Los programas de siempre funcionan con reglas. La IA moderna, en cambio, encuentra sus propias reglas a partir de ejemplos: lo veremos en la clase 2." },
   ia: { ico: "🤖", t: "Inteligencia artificial (IA)", e: "Programas que hacen tareas que antes solo podía hacer una persona, como reconocer caras, traducir o conversar.", i: "El nombre se usó por primera vez en 1956, en un encuentro de científicos en Dartmouth (EE. UU.)." },
   iaestrecha: { ico: "🎯", t: "IA estrecha", e: "Una IA especialista: muy buena en una sola tarea, como jugar ajedrez, e incapaz de hacer otra cosa.", i: "Casi toda la IA anterior a 2022 era estrecha. ChatGPT sorprendió porque un mismo sistema servía para muchas tareas de lenguaje." },
   red: { ico: "🕸️", t: "Red neuronal", e: "Un programa inspirado, muy de lejos, en las neuronas del cerebro: muchas piezas pequeñas conectadas que aprenden de ejemplos.", i: "Lo veremos a fondo en la clase 2. Una red «profunda» tiene muchas capas de piezas, una detrás de otra." },
@@ -477,6 +593,7 @@ const MISIONES = [
   { id: "binario", nombre: "Habla en binario", caja: "mBinario" },
   { id: "ocupa", nombre: "¿Cuánto ocupa?", caja: "mOcupa" },
   { id: "apollo", nombre: "Apollo vs. celular", caja: "mApollo" },
+  { id: "herramienta", nombre: "¿Qué herramienta usarías?", caja: "mHerramienta" },
   { id: "quiz", nombre: "¿Podía hacerlo la IA?", caja: "mQuiz" }
 ];
 const lograr = Clase.lograr;
@@ -991,9 +1108,64 @@ function armarOcupa() {
   };
 }
 
+/* ---------- Mismo pedido, dos máquinas ---------- */
+const TITULOS = ["Firulais y la Luna de queso", "Un ladrido entre las estrellas", "Capitán Hueso: misión Marte",
+  "El perro que dio la vuelta a la Tierra", "Huellas en el polvo de la Luna", "Toby, el primer perro en Saturno"];
+let vecesH = 0, vecesIA = 0;
+function sumaHoja() { return ["h1", "h2", "h3"].reduce((a, id) => a + (Number(document.getElementById(id).value) || 0), 0); }
+function armarDemo() {
+  const total = document.getElementById("hTotal"), regH = document.getElementById("hReg"), regIA = document.getElementById("iaReg");
+  ["h1", "h2", "h3"].forEach(id => document.getElementById(id).addEventListener("input", () => { total.textContent = sumaHoja(); vecesH = 0; regH.innerHTML = ""; }));
+  document.getElementById("hOtra").onclick = () => {
+    vecesH++; regH.innerHTML += `<span>Vez ${vecesH}: <strong>${sumaHoja()}</strong></span>`;
+    if (vecesH === 3) regH.innerHTML += `<span class="nota">Siempre lo mismo: la fórmula sigue reglas exactas.</span>`;
+  };
+  document.getElementById("iaOtra").onclick = () => {
+    regIA.innerHTML += `<span>Vez ${vecesIA + 1}: <strong>«${TITULOS[vecesIA % TITULOS.length]}»</strong></span>`;
+    vecesIA++;
+    if (vecesIA === 3) regIA.innerHTML += `<span class="nota">Cada vez algo distinto: inventa, no calcula.</span>`;
+  };
+}
+
+/* ---------- Misión 6: ¿qué herramienta usarías? ---------- */
+const HERR = [["texto", "📝 Texto"], ["hoja", "📊 Hoja de cálculo"], ["presenta", "📽️ Presentación"], ["nav", "🌐 Navegador"], ["correo", "✉️ Correo"], ["ia", "🤖 IA"]];
+const TAREAS = [
+  { ico: "✍️", p: "Escribir una carta para pedir una beca, con buen formato", r: "texto", e: "El procesador de texto es para escribir y dar formato. Una IA podría ayudarte con ideas, pero la carta final la armas tú." },
+  { ico: "🛒", p: "Llevar la cuenta de cuánto gasta la familia en comida cada mes", r: "hoja", e: "La hoja de cálculo suma sola y actualiza el total si cambias un número." },
+  { ico: "🌋", p: "Preparar las diapositivas para exponer sobre los volcanes", r: "presenta", e: "Para exponer frente a la clase se usan diapositivas." },
+  { ico: "🏛️", p: "Averiguar a qué hora abre el museo este domingo", r: "nav", e: "La página oficial del museo tiene el horario al día. Una IA podría darte un horario viejo o inventado." },
+  { ico: "📎", p: "Mandarle tu tarea a la profesora con el archivo adjunto", r: "correo", e: "El correo lleva mensajes con archivos adjuntos." },
+  { ico: "⚽", p: "Pensar 10 nombres divertidos para tu equipo de fútbol", r: "ia", e: "Inventar ideas es algo que la IA hace muy bien, y cada vez te dará otras." },
+  { ico: "🧾", p: "Sumar exactamente las ventas de 500 productos de una tienda", r: "hoja", e: "Para cuentas exactas, la hoja de cálculo. Una IA que conversa puede equivocarse en cuentas largas." },
+  { ico: "🌱", p: "Que te expliquen la fotosíntesis con un ejemplo de cocina", r: "ia", e: "Explicar con otras palabras es un buen uso de la IA. Igual, revisa lo importante en tu libro." }
+];
+let okHerr = {};
+function armarHerramientas() {
+  okHerr = {};
+  const cont = document.getElementById("itemsHerr");
+  cont.innerHTML = TAREAS.map((it, i) => `<div class="item-ocupa" data-i="${i}">
+      <span class="txt">${it.ico} ${it.p} <span class="exp" style="color:var(--verde);font-weight:700;display:block"></span></span>
+      <span class="unidades herr">${HERR.map(([k, s]) => `<button type="button" data-h="${k}">${s}</button>`).join("")}</span></div>`).join("");
+  cont.onclick = (e) => {
+    const b = e.target.closest("button[data-h]");
+    if (!b) return;
+    const fila = b.closest(".item-ocupa"), i = Number(fila.dataset.i), it = TAREAS[i];
+    if (okHerr[i]) return;
+    if (b.dataset.h === it.r) {
+      okHerr[i] = true; b.classList.add("bien");
+      fila.querySelectorAll("button").forEach(x => { if (x !== b) { x.disabled = true; x.classList.remove("mal"); } });
+      fila.querySelector(".exp").textContent = "✓ " + it.e;
+    } else b.classList.add("mal");
+    if (Object.keys(okHerr).length === TAREAS.length) {
+      document.getElementById("resHerr").innerHTML = `<p class="aviso ok">🎉 ¡Todas correctas! Cada herramienta tiene su trabajo, y la IA es una más de la caja: muy buena para unas cosas y mala para otras.</p>`;
+      lograr("herramienta");
+    }
+  };
+}
+
 /* ---------- Inicio ---------- */
 armarQuiz();
-mezclar(); armarFocos(); iniciarTablero(); armarOcupa();
+mezclar(); armarFocos(); iniciarTablero(); armarOcupa(); armarDemo(); armarHerramientas();
 </script>
 </body>
 </html>
