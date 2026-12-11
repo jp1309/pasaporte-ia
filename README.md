@@ -8,7 +8,7 @@ Cada clase tiene un video introductorio, una página interactiva con misiones y 
 | Clase | Tema | Estado |
 |---|---|---|
 | 1 | Máquinas que calculan: de los ábacos a 2022 | Lista |
-| 2 | ¿Qué es la IA? Máquinas que aprenden | Página lista; video en preparación |
+| 2 | ¿Qué es la IA? Máquinas que aprenden | Lista (página, guía y video) |
 | 3 | ¿Cómo «piensa» ChatGPT? | Pendiente |
 | 4 | IA que crea: imágenes, voz y música | Pendiente |
 | 5 | La IA como superpoder | Pendiente |
