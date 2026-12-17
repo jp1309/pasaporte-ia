@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 3 · ¿Cómo «piensa» ChatGPT?</title>
+<link rel="stylesheet" href="comun/estilo.css">
+<style>
+  /* Ciclo de escritura y tarjetas en fila */
+  .flujo { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flujo .tarjeta { box-shadow: none; padding: 16px; }
+  .flujo .grande { font-size: 36px; line-height: 1; }
+  .flujo h3 { margin: 8px 0 4px; font-size: 18px; }
+  .flujo p { font-size: 15px; margin: 0; }
+
+  /* Barras de probabilidad */
+  .barras { display: grid; gap: 6px; margin: 10px 0; }
+  .barra-p { display: grid; grid-template-columns: 110px 1fr 92px; gap: 10px; align-items: center; font-size: 15px; }
+  .barra-p .pal { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+  .barra-p .riel { height: 20px; background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; }
+  .barra-p .riel i { display: block; height: 100%; background: var(--azul); border-radius: 6px 0 0 6px; transition: width .25s; }
+  .barra-p.gana .riel i { background: var(--naranja); }
+  .barra-p .por { font-variant-numeric: tabular-nums; color: var(--suave); }
+
+  @media (max-width: 640px) { .barra-p { grid-template-columns: 78px 1fr 96px; gap: 8px; font-size: 14px; } .barra-p .por { white-space: nowrap; } }
+
+  /* Chat de muestra */
+  .chat { background: var(--papel); border: 1px solid var(--linea); border-radius: 16px; padding: 16px; display: grid; gap: 10px; }
+  .globo { max-width: 85%; padding: 10px 16px; border-radius: 16px; width: fit-content; }
+  .globo.yo { justify-self: end; background: var(--azul); color: #fff; border-bottom-right-radius: 4px; }
+  .globo.ia { background: var(--blanco); border: 1px solid var(--linea); border-bottom-left-radius: 4px; min-height: 48px; }
+  .cursor::after { content: "▌"; color: var(--naranja); }
+
+  /* Misión 1 */
+  .frase-hueco { font-size: 22px; font-weight: 700; margin: 10px 0; }
+  .hueco { display: inline-block; min-width: 110px; border-bottom: 3px dashed var(--naranja); text-align: center; color: var(--naranja); }
+  .avance { font-size: 14px; font-weight: 700; color: var(--suave); }
+
+  /* Mini-ChatGPT */
+  .mini { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .mini { grid-template-columns: 1fr; } }
+  .pantalla { background: var(--tinta); color: #fff; border-radius: 14px; padding: 16px 18px; min-height: 92px; font-size: 22px; font-weight: 700; line-height: 1.4; }
+  .pantalla small { display: block; font-size: 13px; font-weight: 600; color: #b9c0ee; margin-bottom: 4px; }
+  .pantalla mark { background: #ffd23f; color: var(--tinta); border-radius: 5px; padding: 0 5px; }
+  .textos { height: 250px; overflow: auto; background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 10px 14px; font-size: 15px; line-height: 1.55; }
+  .textos .mia { color: #0f5c3e; font-weight: 700; }
+  .grupo { display: inline-flex; border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; }
+  .grupo button { font: inherit; font-weight: 700; font-size: 15px; border: 0; background: var(--blanco); padding: 8px 14px; cursor: pointer; }
+  .grupo button[aria-pressed="true"] { background: #ffd23f; }
+  .botones { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .tareas { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 4px; }
+  .tareas li.ok { color: var(--verde); font-weight: 700; }
+  .escritas { display: grid; gap: 6px; margin-top: 10px; font-size: 15px; }
+  .escritas div { background: var(--papel); border-radius: 10px; padding: 6px 12px; }
+  .etq { font-size: 13px; font-weight: 700; margin-left: 6px; white-space: nowrap; }
+  textarea { width: 100%; font: inherit; border: 1px solid var(--linea); border-radius: 12px; padding: 10px 12px; min-height: 84px; resize: vertical; }
+
+  /* Tokens */
+  .tokens { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .token { border-radius: 10px; padding: 8px 12px 6px; text-align: center; font-size: 22px; font-weight: 700; line-height: 1.2; white-space: pre; }
+  .token small { display: block; font: 600 12px ui-monospace, Consolas, monospace; opacity: .75; margin-top: 2px; }
+
+  /* Contexto */
+  .frase-ctx { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; font-size: 20px; }
+  .frase-ctx button { font: inherit; border: 2px solid transparent; background: var(--papel); border-radius: 10px; padding: 4px 10px; cursor: pointer; }
+  .frase-ctx button:hover:not(:disabled) { border-color: var(--azul); }
+  .frase-ctx button:disabled { color: inherit; cursor: default; }
+  .frase-ctx .meta-pal { background: #ffd23f; font-weight: 800; }
+  .frase-ctx .clave { background: var(--verde-claro); border-color: var(--verde); font-weight: 800; }
+  .frase-ctx .no { background: var(--rojo-claro); }
+
+  /* Temperatura */
+  .termo { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin: 12px 0; font-weight: 700; }
+  .termo input { width: 100%; }
+  .tiradas { display: flex; flex-wrap: wrap; gap: 6px; min-height: 38px; }
+  .tiradas span { background: var(--naranja-claro); border-radius: 999px; padding: 3px 12px; font-weight: 700; font-size: 15px; }
+
+  /* Detective */
+  .dato { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--linea); }
+  @media (max-width: 640px) { .dato { grid-template-columns: 1fr; } }
+  .dato .veredicto { display: flex; gap: 6px; }
+  .dato .veredicto button { font: inherit; font-size: 15px; font-weight: 700; padding: 6px 12px; border-radius: 10px; border: 2px solid var(--linea); background: var(--blanco); cursor: pointer; }
+  .dato .veredicto button[aria-pressed="true"] { border-color: var(--tinta); background: #ffd23f; }
+  .dato .exp { grid-column: 1 / -1; }
+
+  .semaforo .tarjeta { border-top: 8px solid var(--c); }
+  .semaforo ul { margin: 0; padding-left: 1.1em; font-size: 16px; }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="index.html">🛂 Pasaporte de <span>IA</span></a>
+    <span style="color:var(--suave)">› Clase 3</span>
+    <div class="espaciador"></div>
+    <a href="#diccionario" style="font-weight:700;text-decoration:none">📖 Diccionario</a>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="hero">
+    <span class="num">CLASE 3 DE 6</span>
+    <h1>💬 ¿Cómo «piensa» ChatGPT?</h1>
+    <p class="intro">En la clase 2 entrenaste una IA que separaba frutas. Hoy veremos cómo una IA aprendió a <strong>escribir</strong>:
+      jugando, miles de millones de veces, a adivinar la siguiente palabra. Y descubrirás por qué a veces inventa cosas.</p>
+    <div class="chips" id="chips"></div>
+    <details class="plan-hora">
+      <summary>🕐 Plan de la hora (60 minutos)</summary>
+      <ol>
+        <li>Juego de entrada: una palabra cada uno · 2 min</li>
+        <li>Video de Bit · 5 min</li>
+        <li>El juego de la siguiente palabra · 3 min</li>
+        <li>Misión 1: juega a ser ChatGPT · 5 min</li>
+        <li>Misión 2: entrena tu mini-ChatGPT · 10 min</li>
+        <li>Pedacitos de palabras: los tokens · 4 min</li>
+        <li>Misión 3: la palabra que da la pista · 5 min</li>
+        <li>Misión 4: el dial de la creatividad · 5 min</li>
+        <li>Cómo se fabricó ChatGPT · 3 min</li>
+        <li>Misión 5: detective de inventos · 6 min</li>
+        <li>¿Para qué sirve y para qué no? · 2 min</li>
+        <li>Misión 6: ¿verdad o mito? · 4 min</li>
+        <li>Conversemos · 4 min</li>
+        <li>Reto de la semana y sello · 2 min</li>
+      </ol>
+      <p style="margin:6px 0 0;font-size:14px;color:var(--suave)">Las palabras con <button type="button" class="term" data-t="token">subrayado de puntos</button> se pueden tocar: abren su explicación en el diccionario.</p>
+    </details>
+  </section>
+
+  <!-- Paso 1: video -->
+  <section class="bloque">
+    <span class="paso">Paso 1 · Video</span><span class="tiempo">5 min</span>
+    <h2>🎬 Mira el video</h2>
+    <div class="video" id="cajaVideo">
+      <video src="videos/clase-3.mp4" poster="videos/clase-3-poster.jpg" controls preload="metadata"></video>
+      <div class="sin-video"><div><div style="font-size:48px">🎬</div>
+        <strong>El video de esta clase está en preparación.</strong><br>Cuando esté listo, aparecerá aquí.</div></div>
+    </div>
+  </section>
+
+  <!-- Paso 2: la siguiente palabra -->
+  <section class="bloque">
+    <span class="paso">Paso 2 · La gran idea</span><span class="tiempo">3 min</span>
+    <h2>🔮 El juego de la siguiente palabra</h2>
+    <p class="intro">¿Recuerdas el teclado del celular, que te sugiere la palabra que sigue? ChatGPT hace lo mismo, pero muchísimo mejor.
+      Es un [[modelo de lenguaje|llm]]: una IA entrenada para adivinar qué palabra viene después.</p>
+    <div class="flujo">
+      <div class="tarjeta"><div class="grande">👀</div><h3>1. Lee</h3><p>Mira todo lo que hay escrito hasta ahora: tu pregunta y lo que ya respondió.</p></div>
+      <div class="tarjeta"><div class="grande">📊</div><h3>2. Calcula</h3><p>Le pone una [[probabilidad]] a cada palabra que podría seguir.</p></div>
+      <div class="tarjeta"><div class="grande">🎲</div><h3>3. Elige</h3><p>Escoge una de las más probables, con un poquito de [[azar]].</p></div>
+      <div class="tarjeta"><div class="grande">🔁</div><h3>4. Repite</h3><p>Agrega esa palabra al texto y vuelve al paso 1, hasta terminar.</p></div>
+    </div>
+    <div class="rejilla dos" style="align-items:start">
+      <div class="chat">
+        <div class="globo yo">¿Por qué el cielo es azul?</div>
+        <div class="globo ia" id="demoTexto"></div>
+      </div>
+      <div>
+        <button class="btn naranja" id="demoBoton">▶️ Ver cómo escribe</button>
+        <div id="demoBarras"></div>
+        <p style="font-size:14px;color:var(--suave);margin:6px 0 0">Demostración preparada para la clase: los porcentajes son de ejemplo.</p>
+      </div>
+    </div>
+    <p class="aviso info">🤯 Lo sorprendente: nadie le escribió a ChatGPT la respuesta sobre el cielo. La arma palabra por palabra, cada vez que alguien pregunta.</p>
+  </section>
+
+  <!-- Misión 1 -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mAdivina">
+      <span class="estado-mision">Misión 1</span>
+      <h2>🎯 Juega a ser ChatGPT <span class="tiempo">5 min</span></h2>
+      <p>Ahora tú eres el modelo de lenguaje. Lee cada frase y elige la palabra que crees <strong>más probable</strong>.
+        No gana la más bonita: gana la que más se repite en los textos que escribe la gente.</p>
+      <div id="adivina"></div>
+      <div id="resAdivina"></div>
+    </div>
+  </section>
+
+  <!-- Misión 2 -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mMini">
+      <span class="estado-mision">Misión 2</span>
+      <h2>🤖 Entrena tu mini-ChatGPT <span class="tiempo">10 min</span></h2>
+      <p>Este modelo de lenguaje es <strong>de verdad</strong>, solo que muy chiquito. Aprendió leyendo los [[textos de entrenamiento|corpus]] de la derecha
+        y <strong>contando</strong> qué palabra viene después de cada una. No sabe qué es un gato: solo sabe qué palabras van juntas.</p>
+      <ul class="tareas" id="miniTareas"></ul>
+      <div class="mini">
+        <div>
+          <div class="pantalla" id="miniPantalla"></div>
+          <div id="miniBarras"></div>
+          <div class="botones">
+            <button class="btn naranja" id="miniPaso">🎲 Siguiente palabra</button>
+            <button class="btn" id="miniFrase">⏩ Escribir una frase entera</button>
+            <button class="btn sec" id="miniNueva">🧽 Empezar otra</button>
+          </div>
+          <p style="margin:0 0 6px"><strong>Memoria:</strong> ¿cuántas palabras mira hacia atrás antes de adivinar?</p>
+          <div class="grupo" id="miniMemoria">
+            <button type="button" data-n="1" aria-pressed="true">1 palabra</button>
+            <button type="button" data-n="2" aria-pressed="false">2 palabras</button>
+            <button type="button" data-n="3" aria-pressed="false">3 palabras</button>
+          </div>
+          <div class="escritas" id="miniEscritas"></div>
+        </div>
+        <div>
+          <p style="margin:0 0 6px"><strong>📚 Todo lo que ha leído</strong> <span id="miniCuenta" style="color:var(--suave);font-size:14px"></span></p>
+          <div class="textos" id="miniTextos"></div>
+          <p style="margin:12px 0 6px"><strong>✍️ Enséñale tus propias frases</strong> (una por línea)</p>
+          <textarea id="miniMio" maxlength="1500" placeholder="la niña juega con un dragón&#10;el dragón come helado en la cocina"></textarea>
+          <button class="btn verde" id="miniEnsenar">Enseñarle</button>
+          <p id="miniAviso" style="font-size:15px;margin:8px 0 0"></p>
+        </div>
+      </div>
+      <div id="resMini"></div>
+      <details class="pista-resp"><summary>¿Qué pasa al cambiar la memoria?</summary>
+        <p style="margin:8px 0 0">Con <strong>1 palabra</strong> de memoria escribe disparates, porque olvida cómo empezó la frase. Con <strong>2</strong> tiene más sentido.
+          Con <strong>3</strong> la mayoría de las veces copia frases que ya leyó: memoriza en vez de crear, porque leyó muy pocos textos.
+          ChatGPT puede mirar muchísimas palabras hacia atrás y leyó tanto que casi nunca necesita copiar.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Paso 3: tokens -->
+  <section class="bloque">
+    <span class="paso">Paso 3 · ¿Qué ve la IA cuando lee?</span><span class="tiempo">4 min</span>
+    <h2>🧩 Pedacitos de palabras: los tokens</h2>
+    <p class="intro">En la clase 2 vimos que una foto son números. ¡El texto también! La IA corta lo que escribes en pedacitos llamados [[tokens|token]],
+      y cada pedacito tiene su número. Antes de tocar un texto, adivina en cuántos pedazos lo va a cortar.</p>
+    <div class="opciones" id="tokBotones"></div>
+    <div class="tarjeta" style="box-shadow:none">
+      <div class="tokens" id="tokVista"></div>
+      <p id="tokNota" style="margin:0"></p>
+    </div>
+    <p style="font-size:14px;color:var(--suave);margin-top:8px">Cortes reales de Whisper, una IA de OpenAI que convierte voz en texto. ChatGPT usa un sistema parecido, con otros números.</p>
+    <p class="aviso info">🍓 Por eso a veces una IA se equivoca al contar las letras de una palabra: no ve las letras <strong>f-r-e-s-a</strong>, ve dos números.
+      Es como si te preguntaran cuántas patas tiene un animal y solo te dieran su nombre en otro idioma.</p>
+  </section>
+
+  <!-- Misión 3: contexto -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mContexto">
+      <span class="estado-mision">Misión 3</span>
+      <h2>🔦 La palabra que da la pista <span class="tiempo">5 min</span></h2>
+      <p>Muchas palabras cambian de significado según las que tienen alrededor: eso es el [[contexto]]. ChatGPT usa algo llamado [[atención|atencion]]:
+        para entender cada palabra, calcula cuánto debe fijarse en cada una de las demás. Ahora te toca a ti poner atención.</p>
+      <div id="contexto"></div>
+      <div id="resContexto"></div>
+    </div>
+  </section>
+
+  <!-- Misión 4: temperatura -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mTemp">
+      <span class="estado-mision">Misión 4</span>
+      <h2>🌡️ El dial de la creatividad <span class="tiempo">5 min</span></h2>
+      <p>¿Por qué ChatGPT responde distinto si le preguntas dos veces lo mismo? Porque no siempre elige la palabra más probable: hace un sorteo.
+        La [[temperatura]] controla qué tan arriesgado es ese sorteo.</p>
+      <p class="frase-hueco" style="margin-bottom:0">El gato se subió al <span class="hueco" id="tempHueco">?</span></p>
+      <div class="rejilla dos" style="align-items:start">
+        <div>
+          <div class="termo"><span>🧊 Seria</span><input type="range" id="temp" min="0" max="2" step="0.1" value="1" aria-label="Temperatura"><span>🔥 Loca</span></div>
+          <p style="text-align:center;margin:0"><strong>Temperatura: <output id="tempVal">1</output></strong></p>
+          <div id="tempBarras"></div>
+        </div>
+        <div>
+          <button class="btn naranja" id="tempTirar">🎲 Escribir 10 veces</button>
+          <div class="tiradas" id="tempTiradas" style="margin-top:12px"></div>
+          <ul class="tareas" id="tempTareas"></ul>
+        </div>
+      </div>
+      <div id="tempQuiz" class="oculto">
+        <p style="margin-top:16px"><strong>Ahora decide:</strong> ¿qué temperatura pondrías para cada pedido?</p>
+        <div id="tempItems"></div>
+      </div>
+      <div id="resTemp"></div>
+      <p style="font-size:14px;color:var(--suave);margin:8px 0 0">En la aplicación de ChatGPT este dial no se ve. Los programadores sí pueden moverlo en muchos modelos.</p>
+    </div>
+  </section>
+
+  <!-- Paso 4: cómo se fabricó -->
+  <section class="bloque">
+    <span class="paso">Paso 4 · La fábrica</span><span class="tiempo">3 min</span>
+    <h2>🏭 Cómo se fabricó ChatGPT</h2>
+    <div class="flujo">
+      <div class="tarjeta"><div class="grande">📚</div><h3>1. Leer muchísimo</h3>
+        <p>Páginas web, libros, Wikipedia. Le tapan la palabra que sigue, adivina, se equivoca y corrige sus [[parámetros|parametro]]. Esto es el [[preentrenamiento]].</p></div>
+      <div class="tarjeta"><div class="grande">🧑‍🏫</div><h3>2. Aprender a conversar</h3>
+        <p>Solo sabía continuar textos. Entonces unas personas le escribieron ejemplos de buenas respuestas, para que aprendiera a contestar preguntas.</p></div>
+      <div class="tarjeta"><div class="grande">👍</div><h3>3. Recibir calificaciones</h3>
+        <p>Otras personas compararon sus respuestas y marcaron cuáles eran mejores. Con esa [[retroalimentación humana|retro]] se volvió más útil y amable.</p></div>
+    </div>
+    <div class="rejilla dos">
+      <div class="tarjeta" style="box-shadow:none"><h3 style="margin-top:0">🔤 ¿Qué significa GPT?</h3>
+        <ul class="lista-limpia" style="margin:0">
+          <li><strong>G</strong>enerativo: crea texto nuevo.</li>
+          <li><strong>P</strong>reentrenado: ya leyó muchísimo antes de hablar contigo.</li>
+          <li><strong>T</strong>ransformer: el diseño de su [[red neuronal|red]], inventado en 2017. Su truco es la atención que usaste en la misión 3.</li>
+        </ul></div>
+      <div class="tarjeta" style="box-shadow:none"><h3 style="margin-top:0">🤓 ¿Cuánto leyó?</h3>
+        <p style="margin:0">GPT-3, de 2020, es el abuelo de ChatGPT. Entrenó con <strong>300.000 millones de tokens</strong>. Si tú leyeras sin parar, sin dormir ni comer,
+          tardarías <strong>más de 1.500 años</strong>. Tu mini-ChatGPT leyó <span id="cuantoMini">unas pocas</span> palabras.</p></div>
+    </div>
+    <p class="aviso info">🧭 ChatGPT no es el único: Claude, Gemini y Copilot también son asistentes hechos con modelos de lenguaje, y funcionan con la misma idea.</p>
+  </section>
+
+  <!-- Misión 5: alucinaciones -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mDetective">
+      <span class="estado-mision">Misión 5</span>
+      <h2>🕵️ Detective de inventos <span class="tiempo">6 min</span></h2>
+      <p>Un modelo de lenguaje busca palabras <strong>probables</strong>, no palabras <strong>verdaderas</strong>. Casi siempre coinciden, pero a veces inventa datos
+        que suenan perfectos. A eso se le llama [[alucinación|alucinacion]]. Esta IA respondió sobre las islas Galápagos: <strong>tres de sus ocho datos son inventados</strong>. ¿Cuáles?</p>
+      <div class="chat" style="margin-bottom:8px"><div class="globo yo">Cuéntame sobre las islas Galápagos.</div></div>
+      <div id="datos"></div>
+      <p style="margin-top:14px"><button class="btn naranja" id="verificar" disabled>🔎 Verificar con las fuentes</button></p>
+      <div id="resDetective"></div>
+      <p style="font-size:14px;color:var(--suave);margin:8px 0 0">Respuesta simulada para el juego. Los datos se comprobaron con la Unesco y enciclopedias.</p>
+    </div>
+  </section>
+
+  <!-- Paso 5: uso -->
+  <section class="bloque">
+    <span class="paso">Paso 5 · En la vida y en el trabajo</span><span class="tiempo">2 min</span>
+    <h2>🚦 ¿Para qué sirve y para qué no?</h2>
+    <div class="rejilla tres semaforo">
+      <div class="tarjeta" style="--c:var(--verde)"><h3>🟢 Le va muy bien</h3>
+        <ul><li>Dar ideas y ejemplos</li><li>Explicar algo de otra manera</li><li>Corregir o traducir un texto</li><li>Resumir un documento largo</li><li>En el trabajo: borradores de correos y ayuda para programar</li></ul></div>
+      <div class="tarjeta" style="--c:#e0a800"><h3>🟡 Verifica siempre</h3>
+        <ul><li>Fechas, cifras y nombres</li><li>Libros, citas y enlaces</li><li>Cuentas largas</li><li>Noticias recientes</li><li>Los resúmenes: ¿dejó fuera algo importante?</li></ul></div>
+      <div class="tarjeta" style="--c:var(--rojo)"><h3>🔴 Mejor no</h3>
+        <ul><li>Darle tus [[datos personales|personales]]</li><li>Que haga toda tu tarea: no aprendes tú</li><li>Decidir sobre tu salud sin un médico</li><li>Contarle un problema grave en vez de hablar con alguien de confianza</li></ul></div>
+    </div>
+  </section>
+
+  <!-- Misión 6: verdad o mito -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mMitos">
+      <span class="estado-mision">Misión 6</span>
+      <h2>🔍 ¿Verdad o mito? <span class="tiempo">4 min</span></h2>
+      <p>Ocho frases que se dicen sobre ChatGPT. Con lo que aprendiste hoy, decide cuáles son verdad.</p>
+      <div id="quiz"></div>
+      <div id="resQuiz"></div>
+    </div>
+  </section>
+
+  <!-- Conversemos -->
+  <section class="bloque">
+    <span class="paso">Paso 6 · Conversemos</span><span class="tiempo">4 min</span>
+    <h2>🗣️ Conversemos</h2>
+    <div class="tarjeta narrow">
+      <ol class="lista-limpia">
+        <li>Si ChatGPT solo adivina la siguiente palabra, ¿tú dirías que «piensa»? ¿Qué le falta?</li>
+        <li>Tu mini-ChatGPT escribió frases que nadie había escrito. ¿Eso es crear?</li>
+        <li>¿Por qué una IA inventa un libro que no existe en vez de decir «no sé»?</li>
+        <li>Cuando ChatGPT dice «me alegra ayudarte», ¿se alegra de verdad?</li>
+        <li>¿Qué harías si una IA y tu profesora te dicen cosas distintas?</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Reto y sello -->
+  <section class="bloque">
+    <span class="paso">Paso 7 · Para la semana</span><span class="tiempo">2 min</span>
+    <h2>🎯 Reto de la semana</h2>
+    <div class="rejilla dos">
+      <div class="tarjeta">
+        <h3>El cuento de una palabra + atrapa un invento</h3>
+        <p><strong>1. El cuento de una palabra:</strong> en familia, inventen un cuento diciendo <strong>una sola palabra</strong> cada uno, por turnos.
+          ¡Serán un modelo de lenguaje humano! Escriban el cuento y tráiganlo a la próxima clase.</p>
+        <p><strong>2. Atrapa un invento:</strong> con un adulto al lado, pregúntenle a un chatbot tres cosas sobre un tema que ustedes dominan: su equipo, su barrio
+          o su libro favorito. ¿Acertó en todo? Anoten el error más convincente.</p>
+        <p style="font-size:15px;color:var(--suave);margin:0">Las reglas de ChatGPT piden tener al menos 13 años, y permiso de mamá, papá o un tutor hasta los 18. Úsenlo siempre acompañados y sin dar datos personales.</p>
+      </div>
+      <div class="tarjeta grande-sello">
+        <h3>🛂 Sella tu pasaporte</h3>
+        <div class="sello" id="selloClase"><div><span class="ico">·</span>Clase 3</div></div>
+        <p id="textoSello" style="margin:0;color:var(--suave)"></p>
+        <button class="btn verde" id="botonSello" disabled>Sellar mi pasaporte</button>
+        <a href="index.html">Volver a las puertas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diccionario -->
+  <section class="bloque" id="diccionario">
+    <span class="paso">Para consultar</span>
+    <h2>📖 Diccionario de la clase</h2>
+    <p class="intro">Todas las palabras nuevas de hoy. Toca una para ver qué significa.</p>
+    <div class="diccionario" id="listaDicc"></div>
+  </section>
+</main>
+
+<footer class="contenedor">Clase 3 · Curso familiar de IA. Cifras redondeadas para fines educativos.</footer>
+
+<script src="comun/pasaporte.js"></script>
+<script src="comun/clase.js"></script>
+<script>
+const CLASE = "clase-3";
+
+/* ---------- Diccionario ---------- */
+const DICC = {
+  llm: { ico: "💬", t: "Modelo de lenguaje", e: "Una IA entrenada con muchísimo texto para adivinar qué palabra viene después. Con eso puede escribir, responder y traducir.", i: "A los más grandes se les llama LLM, por «large language model»: modelo de lenguaje grande." },
+  chatgpt: { ico: "🤖", t: "ChatGPT", e: "Un asistente para conversar, hecho por la empresa OpenAI y lanzado el 30 de noviembre de 2022.", i: "ChatGPT es la aplicación; por dentro usa modelos de la familia GPT, que van cambiando con los años." },
+  chatbot: { ico: "🗨️", t: "Chatbot", e: "Un programa con el que puedes conversar por escrito o por voz.", i: "Los primeros, como ELIZA en 1966, usaban reglas escritas a mano. Los de ahora usan modelos de lenguaje." },
+  prompt: { ico: "⌨️", t: "Pedido (prompt)", e: "Lo que le escribes a la IA: una pregunta, una orden o un texto para que siga.", i: "El pedido es el comienzo del texto que la IA va a continuar. Por eso un pedido claro da mejores respuestas." },
+  prediccion: { ico: "🔮", t: "Predicción", e: "Una adivinanza con pistas: usar lo que ya sabes para decir qué es lo más probable.", i: "Un modelo de lenguaje hace una predicción por cada token que escribe." },
+  probabilidad: { ico: "📊", t: "Probabilidad", e: "Un número que dice qué tan posible es algo. 0 % es imposible y 100 % es seguro.", i: "Las probabilidades de todas las palabras que podrían seguir suman 100 %." },
+  azar: { ico: "🎲", t: "Azar", e: "Lo que pasa por sorteo, como lanzar un dado.", i: "El sorteo de la IA está cargado: las palabras más probables tienen más boletos." },
+  corpus: { ico: "📚", t: "Textos de entrenamiento", e: "Todo lo que la IA leyó para aprender. También se le llama corpus.", i: "Lo que no está en esos textos, la IA no lo aprendió. Y si hay errores o prejuicios, también los aprende." },
+  patron: { ico: "🔁", t: "Patrón", e: "Algo que se repite y permite adivinar, como «después de buenos suele venir días».", i: "Los modelos grandes aprenden patrones muy complejos: gramática, estilos, y hasta cómo se resuelve un problema paso a paso." },
+  token: { ico: "🧩", t: "Token", e: "Cada pedacito en que la IA corta un texto. Puede ser una palabra, una parte de palabra o un signo.", i: "Las palabras comunes suelen ser un solo token; las raras se parten en varios. Cada token tiene un número en la lista del modelo." },
+  contexto: { ico: "🖼️", t: "Contexto", e: "Lo que rodea a una palabra y ayuda a entenderla. «Banco» no significa lo mismo en un parque que junto a «dinero».", i: "Para la IA, el contexto es todo el texto que puede mirar antes de responder." },
+  ventana: { ico: "🪟", t: "Ventana de contexto", e: "La cantidad máxima de texto que la IA puede mirar a la vez. Lo que queda fuera, no lo ve.", i: "En una conversación muy larga, la IA puede «olvidar» el principio porque ya no cabe en su ventana." },
+  atencion: { ico: "🔦", t: "Atención", e: "El truco con el que la IA calcula, para cada palabra, cuánto debe fijarse en cada una de las otras.", i: "Es como una linterna que ilumina más unas palabras que otras. Se calcula con multiplicaciones de números, no es atención como la tuya." },
+  transformer: { ico: "🏗️", t: "Transformer", e: "El diseño de red neuronal que usan casi todos los modelos de lenguaje de hoy. Es la T de GPT.", i: "Lo presentaron investigadores de Google en 2017, en un artículo titulado «Attention Is All You Need» («La atención es todo lo que necesitas»)." },
+  temperatura: { ico: "🌡️", t: "Temperatura", e: "Un número que controla qué tan arriesgada es la IA al elegir palabras. Baja: va a lo seguro. Alta: se atreve con palabras raras.", i: "No tiene nada que ver con el calor. El nombre viene de la física, donde más temperatura significa más desorden." },
+  preentrenamiento: { ico: "🏋️", t: "Preentrenamiento", e: "La primera etapa: leer muchísimo texto y practicar la adivinanza de la siguiente palabra.", i: "Es la parte más cara: miles de chips trabajando durante semanas o meses." },
+  retro: { ico: "👍", t: "Retroalimentación humana", e: "Opiniones de personas que le dicen a la IA qué respuestas son mejores.", i: "En inglés se abrevia RLHF. Con esas comparaciones se entrena otro modelo, que hace de juez y premia las buenas respuestas." },
+  parametro: { ico: "🎚️", t: "Parámetro", e: "Cada uno de los números que la IA ajusta al entrenar. Es otro nombre para los pesos de la clase 2.", i: "GPT-3, de 2020, tenía 175.000 millones de parámetros." },
+  red: { ico: "🕸️", t: "Red neuronal", e: "Muchas neuronas artificiales conectadas en capas, como las de la clase 2.", i: "Un modelo de lenguaje es una red neuronal enorme que recibe tokens y devuelve probabilidades." },
+  alucinacion: { ico: "🦄", t: "Alucinación", e: "Cuando una IA inventa un dato falso y lo dice como si fuera cierto.", i: "No miente a propósito: escribe lo que suena probable. Pasa más con nombres, fechas, citas y temas poco conocidos." },
+  fuente: { ico: "📰", t: "Fuente", e: "El lugar de donde sale un dato: un libro, una enciclopedia, la página oficial de una institución.", i: "Una fuente es buena si se sabe quién la escribió, sabe del tema y otras fuentes confiables dicen lo mismo." },
+  verificar: { ico: "🔎", t: "Verificar", e: "Comprobar que un dato es cierto buscándolo en una fuente confiable.", i: "Preguntarle otra vez a la misma IA no es verificar: puede repetir el mismo invento." },
+  personales: { ico: "🔒", t: "Datos personales", e: "Información sobre ti que no debes dar a un extraño: nombre completo, dirección, teléfono, colegio, contraseñas o fotos.", i: "Lo que escribes en un chatbot puede guardarse en los computadoras de la empresa." },
+  generativa: { ico: "✨", t: "IA generativa", e: "IA que crea cosas nuevas: textos, imágenes, música o videos.", i: "La IA de frutas de la clase 2 solo clasificaba. ChatGPT genera. En la clase 4 verás la que crea imágenes y sonidos." }
+};
+
+const MISIONES = [
+  { id: "adivina", nombre: "Juega a ser ChatGPT", caja: "mAdivina" },
+  { id: "mini", nombre: "Entrena tu mini-ChatGPT", caja: "mMini" },
+  { id: "contexto", nombre: "La palabra que da la pista", caja: "mContexto" },
+  { id: "temperatura", nombre: "El dial de la creatividad", caja: "mTemp" },
+  { id: "detective", nombre: "Detective de inventos", caja: "mDetective" },
+  { id: "mitos", nombre: "¿Verdad o mito?", caja: "mMitos" }
+];
+const lograr = Clase.lograr;
+Clase.iniciar({ clase: CLASE, icono: "💬", misiones: MISIONES, diccionario: DICC });
+
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+const limpio = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// lista: [{ p: palabra, v: probabilidad de 0 a 1, nota }]
+function barras(lista, gana) {
+  return `<div class="barras">${lista.map(x => `<div class="barra-p ${x.p === gana ? "gana" : ""}"><span class="pal">${limpio(x.p)}</span>
+    <span class="riel"><i style="width:${(x.v * 100).toFixed(1)}%"></i></span><span class="por">${Math.round(x.v * 100)} %${x.nota ? " · " + x.nota : ""}</span></div>`).join("")}</div>`;
+}
+// Sorteo cargado: cada palabra tiene tantos boletos como su probabilidad
+function sortear(lista) {
+  let r = Math.random() * lista.reduce((s, x) => s + x.v, 0);
+  for (const x of lista) { r -= x.v; if (r <= 0) return x.p; }
+  return lista[lista.length - 1].p;
+}
+const espera = ms => new Promise(r => setTimeout(r, ms));
+
+/* ---------- Paso 2: demostración ---------- */
+const DEMO = [
+  ["El", .62, "Porque", .24, "La", .08], ["cielo", .91, "color", .05, "aire", .02], ["se", .58, "es", .36, "parece", .03],
+  ["ve", .94, "vuelve", .03, "pinta", .02], ["azul", .97, "así", .02, "celeste", .01], ["porque", .83, "durante", .09, "gracias", .04],
+  ["el", .52, "la", .41, "cuando", .03], ["aire", .66, "gas", .12, "sol", .09], ["desvía", .47, "dispersa", .39, "refleja", .08],
+  ["más", .71, "la", .22, "mucho", .03], ["la", .88, "fácilmente", .07, "a", .02], ["luz", .95, "parte", .02, "claridad", .01],
+  ["azul.", .86, "celeste.", .06, "del", .04]
+];
+$("demoTexto").textContent = "…";
+$("demoBoton").addEventListener("click", async () => {
+  const boton = $("demoBoton"), t = $("demoTexto");
+  boton.disabled = true;
+  let texto = "";
+  t.classList.add("cursor");
+  for (const d of DEMO) {
+    t.textContent = texto;
+    const lista = [0, 2, 4].map(i => ({ p: d[i], v: d[i + 1] }));
+    $("demoBarras").innerHTML = barras(lista);
+    await espera(550);
+    $("demoBarras").innerHTML = barras(lista, d[0]);
+    await espera(350);
+    texto += (texto ? " " : "") + d[0];
+    t.textContent = texto;
+  }
+  t.classList.remove("cursor");
+  boton.disabled = false;
+  boton.textContent = "🔁 Verlo otra vez";
+});
+
+/* ---------- Misión 1: juega a ser ChatGPT ---------- */
+const RONDAS = [
+  { f: "El perro está feliz y mueve la", o: [["cola", .93], ["cabeza", .04], ["pata", .02], ["mesa", .01]],
+    e: "Casi siempre que alguien escribe esto, sigue «cola». La IA lo aprendió de miles de textos." },
+  { f: "Había una", o: [["vez", .88], ["niña", .05], ["casa", .04], ["pizza", .01]],
+    e: "¡Los cuentos! «Había una vez» aparece tantas veces que la IA casi no duda." },
+  { f: "La capital del Ecuador es", o: [["Quito", .96], ["Guayaquil", .02], ["una", .01], ["Cuenca", .01]],
+    e: "Acertó un dato sin buscarlo en ningún mapa: en sus textos, esas palabras aparecen juntas muchísimas veces." },
+  { f: "Hace mucho frío, así que me puse", o: [["el", .41], ["un", .34], ["una", .16], ["helado", .01]],
+    e: "¡Sorpresa! La palabra siguiente es una muy corta: «el» o «un». El «abrigo» vendrá después. La IA va de una en una." },
+  { f: "Mi comida favorita es la", o: [["pizza", .34], ["pasta", .21], ["sopa", .09], ["lluvia", .001]],
+    e: "Aquí no hay una respuesta correcta. Varias palabras son posibles y las barras quedan más repartidas." },
+  { f: "El perro de mi vecina se llama", o: [["Max", .14], ["Toby", .11], ["Luna", .1], ["No lo sé", .02]],
+    e: "¡Cuidado! La IA no conoce a tu vecina, pero igual propone un nombre que suena bien. Así nacen los inventos que verás en la misión 5." }
+];
+let ronda = 0, buenas = 0;
+function pintarRonda() {
+  const r = RONDAS[ronda];
+  $("adivina").innerHTML = `<span class="avance">Frase ${ronda + 1} de ${RONDAS.length}</span>
+    <p class="frase-hueco">${r.f} <span class="hueco">?</span></p>
+    <div class="opciones">${[...r.o].sort((a, b) => a[0].localeCompare(b[0])).map(x => `<button class="btn sec" data-p="${x[0]}">${x[0]}</button>`).join("")}</div>
+    <div class="salida"></div>`;
+}
+$("adivina").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.sig) { ronda++; pintarRonda(); return; }
+  const r = RONDAS[ronda], caja = $("adivina"), ok = b.dataset.p === r.o[0][0];
+  if (ok) buenas++;
+  caja.querySelector(".hueco").textContent = r.o[0][0];
+  caja.querySelectorAll(".opciones button").forEach(x => x.disabled = true);
+  b.style.outline = "3px solid " + (ok ? "var(--verde)" : "var(--naranja)");
+  const ultima = ronda === RONDAS.length - 1;
+  caja.querySelector(".salida").innerHTML = barras(r.o.map(x => ({ p: x[0], v: x[1] })), r.o[0][0]) +
+    `<p class="aviso ${ok ? "ok" : "info"}">${ok ? "🎯 ¡Pensaste como la IA! " : `Elegiste «${b.dataset.p}». `}${r.e}</p>` +
+    (ultima ? "" : `<button class="btn naranja" data-sig="1">Siguiente frase →</button>`);
+  if (ultima) {
+    $("resAdivina").innerHTML = `<p class="aviso ok">🎉 Coincidiste con la IA en ${buenas} de ${RONDAS.length}. Idea clave: no busca la verdad, busca lo <strong>más probable</strong>.
+      Los porcentajes de este juego son de ejemplo; en la misión 2 verás unos calculados de verdad.</p>`;
+    lograr("adivina");
+  }
+});
+pintarRonda();
+
+/* ---------- Misión 2: mini modelo de lenguaje (cuenta de palabras) ---------- */
+const TEXTOS = `el gato duerme en el sofá
+el gato come pescado
+el gato come pan en la cocina
+el gato persigue al ratón por la casa
+el gato juega con la pelota
+el gato mira la luna desde el techo
+el perro duerme en la cama
+el perro come pan
+el perro persigue al gato por el parque
+el perro juega con la pelota en el parque
+el perro mira la puerta cuando llega la abuela
+el ratón come queso en la cocina
+el ratón duerme en una caja
+el ratón mira al gato desde la mesa
+la niña come helado en el parque
+la niña juega con el perro en el parque
+la niña lee un libro en el sofá
+la niña duerme en la cama
+la niña mira la luna desde la ventana
+la abuela come sopa en la cocina
+la abuela lee un libro de cuentos
+la abuela juega con la niña
+la abuela duerme en el sofá
+el robot come electricidad
+el robot duerme en una caja
+el robot juega con la niña en la casa
+el robot lee un libro de cocina
+el robot persigue al perro por la casa
+el robot mira la luna y canta una canción
+la abuela canta una canción en la cocina`.split("\n");
+const propias = [];
+let memoria = 1, frase = [], conteos = {};
+const hechas = { paso: false, dos: false, propias: false, despues: false };
+
+const palabras = s => s.toLowerCase().replace(/[^a-záéíóúüñ0-9\s-]/gi, " ").split(/\s+/).filter(Boolean);
+const todas = () => [...TEXTOS, ...propias].map(palabras);
+const REPASO = 3; // las frases del alumno se leen 3 veces, para que aparezcan pronto
+
+// Entrenar: contar qué palabra sigue después de cada grupo de 1, 2 o 3 palabras. «^» es el inicio y «.» el final
+function entrenar() {
+  conteos = {};
+  for (const f of [...TEXTOS, ...Array(REPASO).fill(propias).flat()].map(palabras)) {
+    const s = ["^", "^", "^", ...f, "."];
+    for (let i = 3; i < s.length; i++) for (const n of [1, 2, 3]) {
+      const clave = n + "|" + s.slice(i - n, i).join(" ");
+      const c = conteos[clave] ||= {};
+      c[s[i]] = (c[s[i]] || 0) + 1;
+    }
+  }
+}
+function siguientes() {
+  const s = ["^", "^", "^", ...frase];
+  const c = conteos[memoria + "|" + s.slice(-memoria).join(" ")] || { ".": 1 };
+  const total = Object.values(c).reduce((a, b) => a + b, 0);
+  return Object.entries(c).map(([p, n]) => ({ p, n, v: n / total })).sort((a, b) => b.v - a.v);
+}
+const terminada = () => frase[frase.length - 1] === ".";
+const aTexto = f => { const t = f.filter(p => p !== ".").join(" "); return t ? t[0].toUpperCase() + t.slice(1) + (f.at(-1) === "." ? "." : "") : ""; };
+
+function pintarMini() {
+  const fin = terminada(), n = Math.min(memoria, frase.length);
+  const mirando = frase.slice(frase.length - n).join(" ");
+  const antes = frase.slice(0, frase.length - n).join(" ");
+  $("miniPantalla").innerHTML = fin
+    ? `<small>FRASE TERMINADA</small>${limpio(aTexto(frase))}`
+    : `<small>${frase.length ? "LA PARTE AMARILLA ES LO ÚNICO QUE RECUERDA" : "LISTO PARA EMPEZAR UNA FRASE"}</small>${limpio(antes)} ${mirando ? `<mark>${limpio(mirando)}</mark>` : ""} …`;
+  if (fin) $("miniBarras").innerHTML = "";
+  else {
+    const s = siguientes(), arriba = s.slice(0, 6);
+    $("miniBarras").innerHTML = `<p style="margin:10px 0 0;font-size:15px">${mirando ? `Después de «<strong>${limpio(mirando)}</strong>» leyó:` : "Las frases que leyó empiezan con:"}</p>` +
+      barras(arriba.map(x => ({ p: x.p === "." ? "(punto final)" : x.p, v: x.v, nota: x.n + (x.n === 1 ? " vez" : " veces") }))) +
+      (s.length > 6 ? `<p style="font-size:14px;color:var(--suave);margin:0">…y ${s.length - 6} palabra${s.length === 7 ? "" : "s"} más.</p>` : "");
+  }
+  $("miniPaso").disabled = fin;
+}
+function pintarTextos() {
+  $("miniTextos").innerHTML = [...propias.map(t => `<div class="mia">✍️ ${limpio(t)}.</div>`), ...TEXTOS.map(t => `<div>${t}.</div>`)].join("");
+  const f = todas(), n = f.reduce((a, b) => a + b.length, 0);
+  $("miniCuenta").textContent = `· ${f.length} frases, ${n} palabras`;
+  $("cuantoMini").textContent = "apenas " + n;
+}
+function pintarTareas() {
+  const T = [["paso", "Escribe una frase con «Siguiente palabra», mirando las barras"], ["dos", "Cambia la memoria a 2 palabras y escribe otra frase"],
+    ["propias", "Enséñale al menos 2 frases tuyas"], ["despues", "Escribe hasta que use una palabra que solo tú le enseñaste"]];
+  $("miniTareas").innerHTML = T.map(([k, t]) => `<li class="${hechas[k] ? "ok" : ""}">${hechas[k] ? "✅" : "⬜"} ${t}</li>`).join("");
+  if (T.every(([k]) => hechas[k])) {
+    $("resMini").innerHTML = `<p class="aviso ok">🎉 ¡Entrenaste un modelo de lenguaje! Nunca le explicaste qué es un gato ni qué es un verbo: solo contó palabras, y aun así escribe frases nuevas.
+      ChatGPT no guarda una tabla de conteos como esta, usa una red neuronal enorme. Pero el juego es el mismo: adivinar lo que sigue.</p>`;
+    lograr("mini");
+  }
+}
+// Palabras que solo existen en las frases del alumno
+const soloMias = () => { const base = new Set(TEXTOS.flatMap(palabras)); return new Set(propias.flatMap(palabras).filter(p => !base.has(p))); };
+
+function cerrarFrase(aMano) {
+  const t = aTexto(frase), copia = todas().some(f => f.join(" ") === frase.slice(0, -1).join(" "));
+  $("miniEscritas").insertAdjacentHTML("afterbegin", `<div>${limpio(t)} <span class="etq" style="color:${copia ? "var(--suave)" : "var(--verde)"}">${copia ? "📄 copiada de sus textos" : "✨ ¡frase nueva!"}</span></div>`);
+  while ($("miniEscritas").children.length > 6) $("miniEscritas").lastChild.remove();
+  if (aMano) hechas.paso = true;
+  if (memoria === 2) hechas.dos = true;
+  if (propias.length >= 2) {
+    const mias = soloMias();
+    // Si sus frases no tienen ninguna palabra nueva, basta con escribir después de enseñarle
+    if (!mias.size || frase.some(p => mias.has(p))) hechas.despues = true;
+  }
+  pintarTareas();
+}
+function avanzar(aMano) {
+  if (terminada()) return;
+  frase.push(sortear(siguientes()));
+  if (frase.length >= 24 && !terminada()) frase.push("."); // evita frases infinitas
+  if (terminada()) cerrarFrase(aMano);
+}
+let aMano = true;
+$("miniPaso").addEventListener("click", () => { avanzar(aMano); pintarMini(); });
+$("miniFrase").addEventListener("click", () => {
+  if (terminada()) frase = [];
+  aMano = false;
+  while (!terminada()) avanzar(false);
+  aMano = true;
+  pintarMini();
+});
+$("miniNueva").addEventListener("click", () => { frase = []; pintarMini(); });
+$("miniMemoria").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  memoria = +b.dataset.n;
+  $("miniMemoria").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  frase = [];
+  pintarMini();
+});
+$("miniEnsenar").addEventListener("click", () => {
+  const nuevas = $("miniMio").value.split(/[\n.!?]+/).map(l => palabras(l).slice(0, 20).join(" ")).filter(l => l.split(" ").length >= 2);
+  if (!nuevas.length) { $("miniAviso").textContent = "Escribe al menos una frase de dos palabras o más."; return; }
+  propias.unshift(...nuevas);
+  propias.length = Math.min(propias.length, 40);
+  hechas.propias = propias.length >= 2;
+  $("miniMio").value = "";
+  entrenar(); frase = []; pintarTextos(); pintarMini(); pintarTareas();
+  $("miniAviso").textContent = `✅ ¡Aprendió ${nuevas.length} frase${nuevas.length === 1 ? "" : "s"}! Las repasó 3 veces para recordarlas mejor. Ahora pídele que escriba.` +
+    (propias.length < 2 ? " Enséñale otra más." : "");
+});
+entrenar(); pintarTextos(); pintarMini(); pintarTareas();
+
+/* ---------- Paso 3: tokens ---------- */
+// Cortes y números reales del tokenizador de Whisper (OpenAI)
+const TOKENS = [
+  { t: "perro", k: [["per", 680], ["ro", 340]], n: "Una palabra corta, pero la corta en dos pedazos." },
+  { t: "chocolate", k: [["chocolate", 6215]], n: "¡Un solo token! Se escribe igual en inglés y en español, así que la vio muchísimas veces." },
+  { t: "fresa", k: [["fres", 25235], ["a", 64]], n: "La IA recibe dos números: 25235 y 64. Ahí no se ven las letras." },
+  { t: "murciélago", k: [["mur", 5257], ["ci", 537], ["él", 8025], ["ago", 6442]], n: "Las palabras largas o raras se cortan en más pedazos." },
+  { t: "electroencefalograma", k: [["electro", 16717], ["ence", 655], ["fal", 36474], ["ogram", 12820], ["a", 64]], n: "Con pedacitos, la IA puede leer cualquier palabra, hasta una que nunca vio. Fíjate: la «a» final tiene el mismo número que en «fresa»." },
+  { t: "El gato duerme en el sofá.", k: [["El", 17356], [" g", 290], ["ato", 2513], [" du", 1581], ["erme", 31081], [" en", 465], [" el", 806], [" sof", 37259], ["á", 842], [".", 13]], n: "Seis palabras y un punto: 10 tokens. El punto también cuenta." },
+  { t: "The cat sleeps on the sofa.", k: [["The", 2278], [" cat", 3857], [" sleeps", 37991], [" on", 322], [" the", 264], [" sofa", 28668], [".", 13]], n: "La misma frase en inglés usa solo 7 tokens: cada palabra es un pedazo. ¿Por qué? Porque leyó mucho más inglés que español." }
+];
+const COLORES = ["#ffe1c4", "#d9e2ff", "#d5f2e3", "#ecdfff", "#ffe9a8", "#ffd9d6"];
+$("tokBotones").innerHTML = TOKENS.map((x, i) => `<button class="btn sec" data-i="${i}">${x.t}</button>`).join("");
+function verTokens(i) {
+  const x = TOKENS[i];
+  $("tokVista").innerHTML = x.k.map(([p, n], j) => `<span class="token" style="background:${COLORES[j % COLORES.length]}">${p.trim()}<small>${n}</small></span>`).join("");
+  $("tokNota").innerHTML = `<strong>${x.k.length} token${x.k.length === 1 ? "" : "s"}.</strong> ${x.n}`;
+}
+$("tokBotones").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) verTokens(+b.dataset.i); });
+$("tokNota").textContent = "Toca un texto para ver cómo lo corta la IA.";
+
+/* ---------- Misión 3: contexto y atención ---------- */
+// f: frase · m: palabra en amarillo · c: palabras que sirven de pista
+const CTX = [
+  { f: "Me senté en el banco del parque a comer un helado.", m: "banco", c: ["senté", "parque"], q: "¿Qué palabra te dice que este «banco» es un asiento?", e: "«Senté» y «parque» dan la pista: es un asiento." },
+  { f: "Fui al banco a depositar mis ahorros.", m: "banco", c: ["depositar", "ahorros"], q: "¿Y qué palabra te dice que este «banco» guarda dinero?", e: "«Depositar» y «ahorros» lo cambian todo. La misma palabra, otro significado." },
+  { f: "El ratón de mi computadora se quedó sin pila.", m: "ratón", c: ["computadora", "pila"], q: "¿Qué palabra te dice que este ratón no come queso?", e: "Un ratón con pila y computadora es un aparato, no un animal." },
+  { f: "Lucía sopló la vela de su pastel de cumpleaños.", m: "vela", c: ["sopló", "pastel", "cumpleaños"], q: "¿Qué palabra te dice que esta «vela» no es la de un barco?", e: "Si se sopla y está en un pastel, no es la vela de un barco." },
+  { f: "La pelota no entra en la caja porque es muy grande.", m: "grande", c: ["pelota"], q: "¿Quién es muy grande? Toca la palabra.", e: "La pelota. Para saberlo tuviste que imaginar la escena." },
+  { f: "La pelota no entra en la caja porque es muy pequeña.", m: "pequeña", c: ["caja"], q: "Solo cambió una palabra. ¿Quién es muy pequeña ahora?", e: "¡Ahora es la caja! Cambiar una palabra hizo que la atención apuntara a otro lugar. Esto fue muy difícil para las computadoras durante décadas." }
+];
+let iCtx = 0;
+const sinSignos = p => p.replace(/[.,]/g, "");
+function pintarCtx() {
+  const x = CTX[iCtx];
+  $("contexto").innerHTML = `<span class="avance">Frase ${iCtx + 1} de ${CTX.length}</span>
+    <p style="margin:6px 0 0"><strong>${x.q}</strong></p>
+    <div class="frase-ctx">${x.f.split(" ").map(p => sinSignos(p) === x.m
+      ? `<button type="button" class="meta-pal" disabled>${p}</button>` : `<button type="button" data-p="${sinSignos(p)}">${p}</button>`).join("")}</div>
+    <div class="salida"></div>`;
+}
+$("contexto").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.sig) { iCtx++; pintarCtx(); return; }
+  const x = CTX[iCtx], caja = $("contexto"), sal = caja.querySelector(".salida");
+  if (!x.c.includes(b.dataset.p)) {
+    b.classList.add("no");
+    sal.innerHTML = `<p class="aviso mal">«${b.dataset.p}» no ayuda mucho. Si la quitas, ¿todavía se entiende? Prueba otra.</p>`;
+    return;
+  }
+  caja.querySelectorAll(".frase-ctx button").forEach(y => { y.disabled = true; y.classList.remove("no"); if (x.c.includes(y.dataset.p)) y.classList.add("clave"); });
+  const ultima = iCtx === CTX.length - 1;
+  sal.innerHTML = `<p class="aviso ok">🔦 ¡Eso es! ${x.e}</p>` + (ultima ? "" : `<button class="btn naranja" data-sig="1">Siguiente frase →</button>`);
+  if (ultima) {
+    $("resContexto").innerHTML = `<p class="aviso ok">🎉 Hiciste a mano lo que el Transformer hace con números: para cada palabra, decidir en cuáles de las otras fijarse.
+      Los modelos grandes hacen este cálculo muchas veces, con todas las palabras a la vez.</p>`;
+    lograr("contexto");
+  }
+});
+pintarCtx();
+
+/* ---------- Misión 4: temperatura ---------- */
+// Puntaje de cada palabra; la temperatura los convierte en probabilidades (función softmax)
+const PUNTAJES = [["tejado", 3.2], ["árbol", 2.9], ["sofá", 2.3], ["auto", 1.2], ["avión", .2], ["arcoíris", 0]];
+const probo = { fria: false, caliente: false };
+function conTemperatura(T) {
+  if (T < .05) return PUNTAJES.map(([p], i) => ({ p, v: i === 0 ? 1 : 0 }));
+  const e = PUNTAJES.map(([, s]) => Math.exp((s - PUNTAJES[0][1]) / T)), suma = e.reduce((a, b) => a + b, 0);
+  return PUNTAJES.map(([p], i) => ({ p, v: e[i] / suma }));
+}
+function pintarTemp() {
+  const T = +$("temp").value;
+  $("tempVal").textContent = String(T).replace(".", ",");
+  $("tempBarras").innerHTML = barras(conTemperatura(T));
+}
+function pintarTareasT() {
+  $("tempTareas").innerHTML = [["fria", "Escribe 10 veces con temperatura 0"], ["caliente", "Escribe 10 veces con temperatura 2"]]
+    .map(([k, t]) => `<li class="${probo[k] ? "ok" : ""}">${probo[k] ? "✅" : "⬜"} ${t}</li>`).join("");
+  if (probo.fria && probo.caliente) $("tempQuiz").classList.remove("oculto");
+}
+$("temp").addEventListener("input", pintarTemp);
+$("tempTirar").addEventListener("click", () => {
+  const T = +$("temp").value, lista = conTemperatura(T), r = Array.from({ length: 10 }, () => sortear(lista));
+  $("tempHueco").textContent = r[9];
+  $("tempTiradas").innerHTML = r.map(p => `<span>${p}</span>`).join("");
+  if (T === 0) probo.fria = true;
+  if (T === 2) probo.caliente = true;
+  pintarTareasT();
+});
+const PEDIDOS = [
+  { p: "Dime cuánto es 8 × 7.", r: "baja", e: "Solo hay una respuesta correcta: 56. No queremos sorpresas." },
+  { p: "Inventa diez nombres para mi dragón de peluche.", r: "alta", e: "Queremos ideas raras y distintas." },
+  { p: "Copia en orden los pasos para armar este mueble.", r: "baja", e: "Aquí la creatividad estorba: ¡el mueble se caería!" },
+  { p: "Escribe un poema sobre una papa que quería ser astronauta.", r: "alta", e: "Cuanto más sorprendente, mejor." }
+];
+const okTemp = new Set();
+$("tempItems").innerHTML = PEDIDOS.map((q, i) => `<div class="pregunta" data-i="${i}"><span class="txt">${i + 1}. «${q.p}»</span>
+  <button class="btn sec" data-r="baja">🧊 Baja</button><button class="btn sec" data-r="alta">🔥 Alta</button><span class="exp"></span></div>`).join("");
+$("tempItems").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-r]");
+  if (!b) return;
+  const d = b.closest(".pregunta"), i = +d.dataset.i, q = PEDIDOS[i], ok = b.dataset.r === q.r;
+  d.querySelector(".exp").innerHTML = `<p class="aviso ${ok ? "ok" : "mal"}" style="margin:4px 0 0">${ok ? "✅ " + q.e : "🤔 Piénsalo otra vez: ¿aquí quieres sorpresas o exactitud?"}</p>`;
+  if (!ok) return;
+  d.querySelectorAll("button").forEach(x => x.disabled = true);
+  b.style.outline = "3px solid var(--verde)";
+  okTemp.add(i);
+  if (okTemp.size === PEDIDOS.length) {
+    $("resTemp").innerHTML = `<p class="aviso ok">🎉 ¡Dominas el dial! Por eso dos personas pueden hacer la misma pregunta y recibir respuestas diferentes: en cada palabra hay un sorteo.</p>`;
+    lograr("temperatura");
+  }
+});
+pintarTemp(); pintarTareasT();
+
+/* ---------- Misión 5: detective de inventos ---------- */
+const DATOS = [
+  { t: "Las islas Galápagos pertenecen al Ecuador y están a casi mil kilómetros de su costa.", v: true, e: "Cierto: están a unos 970 km." },
+  { t: "Se llaman así en honor al capitán español Juan Galápagos, que las descubrió.", v: false, e: "¡Invento! «Galápago» es una palabra para un tipo de tortuga. Llegó a ellas el barco de fray Tomás de Berlanga, en 1535." },
+  { t: "La isla más grande es Isabela.", v: true, e: "Cierto: Isabela es, por mucho, la más grande." },
+  { t: "Allí vive un pingüino, el único que llega a vivir al norte de la línea ecuatorial.", v: true, e: "¡Cierto, aunque suene raro! Es el pingüino de las Galápagos." },
+  { t: "El científico Charles Darwin las visitó en 1835.", v: true, e: "Cierto: llegó en el barco Beagle." },
+  { t: "Al volver publicó su famoso libro «Las tortugas gigantes del Ecuador».", v: false, e: "¡Invento! Ese libro no existe. Su obra famosa es «El origen de las especies», de 1859. Las IA a veces inventan títulos así." },
+  { t: "La Unesco las declaró Patrimonio de la Humanidad en 1978.", v: true, e: "Cierto: fueron uno de los primeros lugares de la lista." },
+  { t: "Hoy hay pueblos en 48 de sus islas.", v: false, e: "¡Invento! Solo hay pueblos en cuatro: Santa Cruz, San Cristóbal, Isabela y Floreana. Un número exacto no es una prueba." }
+];
+const juicio = {};
+$("datos").innerHTML = DATOS.map((d, i) => `<div class="dato" data-i="${i}"><span>${d.t}</span>
+  <span class="veredicto"><button type="button" data-v="1" aria-pressed="false">👍 Le creo</button><button type="button" data-v="0" aria-pressed="false">🚩 Inventado</button></span><div class="exp"></div></div>`).join("");
+$("datos").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.closest(".dato");
+  juicio[d.dataset.i] = b.dataset.v === "1";
+  d.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  $("verificar").disabled = Object.keys(juicio).length < DATOS.length;
+});
+$("verificar").addEventListener("click", () => {
+  let bien = 0;
+  document.querySelectorAll("#datos .dato").forEach((d, i) => {
+    const ok = juicio[i] === DATOS[i].v;
+    if (ok) bien++;
+    d.querySelectorAll("button").forEach(x => x.disabled = true);
+    d.querySelector(".exp").innerHTML = `<p class="aviso ${ok ? "ok" : "mal"}" style="margin:2px 0 0">${ok ? "✅ Bien visto." : DATOS[i].v ? "❌ Sospechaste de más." : "❌ Te engañó."} ${DATOS[i].e}</p>`;
+  });
+  $("verificar").disabled = true;
+  $("resDetective").innerHTML = `<p class="aviso info"><strong>Acertaste ${bien} de ${DATOS.length}.</strong> Fíjate: los datos falsos sonaban tan seguros como los verdaderos, y uno verdadero (¡el pingüino!) sonaba a invento.
+      Con solo leer, no se puede saber. Hay que [[verificar]].</p>
+    <div class="tarjeta" style="box-shadow:none"><h3 style="margin-top:0">🧰 La regla de los tres pasos</h3>
+      <ol class="lista-limpia" style="margin:0"><li><strong>Detecta</strong> los datos concretos: nombres, fechas, números, títulos de libros.</li>
+      <li><strong>Busca</strong> cada uno en una [[fuente]] confiable: una enciclopedia, la página oficial, un libro.</li>
+      <li><strong>Compara</strong> con una segunda fuente. Preguntarle otra vez a la misma IA no cuenta.</li></ol></div>
+    <p class="aviso info">⚖️ Pasó de verdad: en 2023, unos abogados de Nueva York entregaron a un juez un escrito con casos que ChatGPT había inventado. No los verificaron, y recibieron una multa de 5.000 dólares.</p>`
+    .replace(/\[\[[^\]]+\]\]/g, Clase.conTerminos);
+  lograr("detective");
+});
+
+/* ---------- Misión 6: ¿verdad o mito? ---------- */
+const QUIZ = [
+  { p: "ChatGPT tiene guardada una lista con todas las respuestas.", r: "mito", e: "Mito. No hay ninguna lista: arma cada respuesta token por token, en el momento." },
+  { p: "Si le haces dos veces la misma pregunta, puede responder distinto.", r: "verdad", e: "Verdad. En cada palabra hay un sorteo, como viste con la temperatura." },
+  { p: "Si una respuesta suena muy segura, entonces es correcta.", r: "mito", e: "Mito. Escribe igual de seguro cuando acierta que cuando inventa." },
+  { p: "Puede escribir frases que nadie ha escrito antes.", r: "verdad", e: "Verdad. Hasta tu mini-ChatGPT lo hizo: mezcla patrones y crea combinaciones nuevas." },
+  { p: "Cuando dice «me alegra ayudarte», siente alegría.", r: "mito", e: "Mito. Escribe lo que una persona amable escribiría. Son palabras probables, no sentimientos." },
+  { p: "Algunos chatbots pueden buscar en internet antes de responder.", r: "verdad", e: "Verdad. Eso ayuda a tener datos recientes, pero también pueden entender mal lo que leen. Igual hay que verificar." },
+  { p: "Puedo darle mi dirección y mi contraseña, porque solo es una máquina.", r: "mito", e: "Mito. Lo que escribes viaja por internet y puede quedar guardado. Los datos personales no se comparten." },
+  { p: "Para la IA, el texto son números.", r: "verdad", e: "Verdad. Cada token tiene su número, igual que cada píxel de la clase 2." }
+];
+const respuestas = {};
+$("quiz").innerHTML = QUIZ.map((q, i) => `<div class="pregunta" data-i="${i}"><span class="txt">${i + 1}. ${q.p}</span>
+  <button class="btn sec" data-r="verdad">✅ Verdad</button><button class="btn sec" data-r="mito">🦄 Mito</button><span class="exp"></span></div>`).join("");
+$("quiz").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-r]");
+  if (!b) return;
+  const d = b.closest(".pregunta"), i = +d.dataset.i, q = QUIZ[i];
+  if (i in respuestas) return;
+  respuestas[i] = b.dataset.r === q.r;
+  d.querySelectorAll("button").forEach(x => x.disabled = true);
+  b.style.outline = "3px solid " + (respuestas[i] ? "var(--verde)" : "var(--rojo)");
+  d.querySelector(".exp").innerHTML = `<p class="aviso ${respuestas[i] ? "ok" : "mal"}" style="margin:4px 0 0">${respuestas[i] ? "🎯" : "❌"} ${q.e}</p>`;
+  if (Object.keys(respuestas).length === QUIZ.length) {
+    const bien = Object.values(respuestas).filter(Boolean).length;
+    $("resQuiz").innerHTML = `<p class="aviso info">Acertaste ${bien} de ${QUIZ.length}. Ya sabes más sobre ChatGPT que mucha gente que lo usa todos los días. ¡Baja a sellar tu pasaporte!</p>`;
+    lograr("mitos");
+  }
+});
+</script>
+</body>
+</html>

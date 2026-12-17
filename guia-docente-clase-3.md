@@ -1,0 +1,185 @@
+# Guía para el profesor · Clase 3: ¿Cómo «piensa» ChatGPT?
+
+**Duración:** 60 minutos · **Alumnos:** 10 y 15 años, con el mismo contenido para los dos. Donde dice **«Si a alguno le cuesta»** hay una explicación más simple para acompañar al menor.
+**Página:** https://jp1309.github.io/pasaporte-ia/clase-3.html (abrir en Chrome)
+
+## Objetivos
+
+Al terminar la clase, los chicos podrán:
+
+1. Explicar que ChatGPT es un **modelo de lenguaje**: escribe adivinando la siguiente palabra, una y otra vez.
+2. Entrenar un modelo de lenguaje muy pequeño y decir qué aprendió (**cuenta** qué palabras van juntas).
+3. Explicar qué es un **token** y por qué para la IA el texto son números.
+4. Mostrar cómo el **contexto** cambia el significado de una palabra, y qué hace la **atención**.
+5. Decir qué controla la **temperatura** y por qué la misma pregunta puede tener respuestas distintas.
+6. Contar las tres etapas con las que se fabricó ChatGPT.
+7. Reconocer una **alucinación** y verificar un dato con una fuente confiable.
+
+## Antes de la clase (10 minutos)
+
+- Abre la página en Chrome y pulsa **«Ver cómo escribe»** (Paso 2) para conocer la demostración.
+- Juega dos minutos con la misión 2. Es la más importante y conviene que sepas usarla.
+- Ten papel y lápiz para anotar el cuento de la entrada.
+- No hace falta abrir ChatGPT: toda la clase funciona dentro de la página. Si quieres mostrarlo, hazlo **con tu cuenta y tú al teclado**: sus reglas piden al menos 13 años, y permiso de un adulto hasta los 18.
+
+## Plan de la hora
+
+| Minuto | Actividad | En la página |
+|---|---|---|
+| 0:00 | Juego de entrada: una palabra cada uno | — |
+| 0:02 | Video de Bit | Paso 1 |
+| 0:07 | El juego de la siguiente palabra | Paso 2 |
+| 0:10 | Juega a ser ChatGPT | Misión 1 |
+| 0:15 | Entrena tu mini-ChatGPT | Misión 2 |
+| 0:25 | Los tokens | Paso 3 |
+| 0:29 | La palabra que da la pista | Misión 3 |
+| 0:34 | El dial de la creatividad | Misión 4 |
+| 0:39 | Cómo se fabricó ChatGPT | Paso 4 |
+| 0:42 | Detective de inventos | Misión 5 |
+| 0:48 | ¿Para qué sirve y para qué no? | Paso 5 |
+| 0:50 | ¿Verdad o mito? | Misión 6 |
+| 0:54 | Conversemos | Paso 6 |
+| 0:58 | Reto de la semana y sello | Paso 7 |
+
+Si van atrasados, muestra solo tres textos en los tokens y deja una pregunta en Conversemos. **No recortes** las misiones 2 y 5: son el corazón de la clase.
+
+## Guion minuto a minuto
+
+### 0:00 – 0:07 · Juego de entrada y video
+
+> **Di:** «Vamos a inventar un cuento, pero cada uno solo puede decir **una palabra** por turno. Empiezo yo: "Había"…»
+
+Hagan dos o tres vueltas y anota la frase. Después pregunta: «¿Cómo decidías qué palabra decir?» (Pensando en lo que podía seguir.) Eso es exactamente lo que hace ChatGPT.
+
+Pon el video (Paso 1). Si todavía no está publicado, usa esos minutos para alargar el cuento y la misión 2.
+
+### 0:07 – 0:10 · El juego de la siguiente palabra (Paso 2)
+
+Lee las cuatro tarjetas (lee, calcula, elige, repite) y pulsa **«Ver cómo escribe»**. Que miren las barras: antes de cada palabra hay varias candidatas.
+
+- **Si a alguno le cuesta:** «Es como el teclado de tu celular, que te ofrece tres palabras. ChatGPT tiene muchísimas opciones y elige una cada vez.»
+
+### 0:10 – 0:15 · Misión 1 · Juega a ser ChatGPT
+
+Que discutan antes de elegir. Cada frase enseña algo distinto:
+
+| Frase | Más probable | Lo que enseña |
+|---|---|---|
+| El perro está feliz y mueve la… | cola | Aprende de lo que más se repite |
+| Había una… | vez | Frases hechas |
+| La capital del Ecuador es… | Quito | «Sabe» datos porque las palabras aparecen juntas |
+| Hace mucho frío, así que me puse… | el | Va de una palabra en una: el abrigo viene después |
+| Mi comida favorita es la… | pizza | A veces no hay una respuesta correcta |
+| El perro de mi vecina se llama… | Max | No lo sabe, pero igual responde: así nacen los inventos |
+
+> **Idea que deben llevarse:** la IA no busca la verdad, busca lo más **probable**.
+
+### 0:15 – 0:25 · Misión 2 · Entrena tu mini-ChatGPT
+
+Es un modelo de lenguaje real, muy pequeño: cuenta qué palabra sigue a cada palabra en 30 frases.
+
+1. **Palabra por palabra.** Pulsen «Siguiente palabra» hasta el punto final. La parte amarilla es lo único que recuerda. Busquen juntos en los textos de la derecha de dónde salió cada conteo.
+2. **Frases enteras con memoria 1.** Escribirá disparates como «La abuela canta una caja». Pregunta: «¿Por qué se pierde?» (Porque solo mira la última palabra y olvida cómo empezó.)
+3. **Memoria 2.** Las frases tienen más sentido. La etiqueta dice si la frase es **nueva** o **copiada**.
+4. **Memoria 3.** La mayoría de las veces copia. Es el **sobreajuste** de la clase 2: leyó tan poco que solo puede repetir.
+5. **Sus propias frases.** Que escriban al menos dos, una por línea, y que repitan palabras que el modelo ya conoce («el dragón come helado en la cocina»). Así puede mezclarlas. Luego pulsan «Escribir una frase entera» hasta que aparezca su palabra.
+
+- **Si a alguno le cuesta:** hagan el conteo a mano con una sola palabra. «Busca todas las veces que dice "gato". ¿Qué palabra viene después?»
+- Lo que escriben se queda en el navegador y se borra al recargar la página.
+
+> **Idea que deben llevarse:** nunca le explicamos qué es un gato, y aun así escribe. ChatGPT hace el mismo juego con una red neuronal enorme en vez de una tabla de conteos.
+
+### 0:25 – 0:29 · Los tokens (Paso 3)
+
+Antes de tocar cada texto, que apuesten en cuántos pedazos se cortará. Respuestas: perro 2, chocolate 1, fresa 2, murciélago 4, electroencefalograma 5, «El gato duerme en el sofá.» 10, la misma frase en inglés 7.
+
+- Conecta con la clase 2: las fotos eran números y el texto también.
+- Cada pedacito puede incluir un espacio invisible al comienzo. No hace falta explicarlo, salvo que pregunten.
+
+### 0:29 – 0:34 · Misión 3 · La palabra que da la pista
+
+Pistas que acepta la página: 1) senté o parque; 2) depositar o ahorros; 3) computadora o pila; 4) sopló, pastel o cumpleaños; 5) **pelota**; 6) **caja**.
+
+Detente en las frases 5 y 6: solo cambia «grande» por «pequeña» y la respuesta se da vuelta. Si dudan, háganlo con una pelota y una caja de verdad.
+
+> **Di:** «Tú lo supiste imaginando la escena. La IA lo calcula: a cada palabra le pone un número de cuánto importa.»
+
+### 0:34 – 0:39 · Misión 4 · El dial de la creatividad
+
+1. Con temperatura **0**, «Escribir 10 veces»: siempre sale *tejado*.
+2. Con temperatura **2**: aparecen *avión* o *arcoíris*.
+3. Se abren cuatro pedidos. Respuestas: 8 × 7, **baja**; nombres para el dragón, **alta**; pasos del mueble, **baja**; poema de la papa, **alta**.
+
+- **Si a alguno le cuesta:** «Baja es ir siempre por el mismo camino al colegio. Alta es doblar en cualquier esquina para ver qué hay.»
+
+### 0:39 – 0:42 · Cómo se fabricó ChatGPT (Paso 4)
+
+Tres etapas: leer muchísimo, aprender a conversar con ejemplos escritos por personas, y recibir calificaciones. Lee el significado de G, P y T.
+
+> **Di:** «¿Cuántas palabras leyó tu mini-ChatGPT? Unas doscientas. GPT-3 leyó tanto que a ti te tomaría más de 1.500 años.»
+
+### 0:42 – 0:48 · Misión 5 · Detective de inventos
+
+Avisa que hay **tres inventos** entre ocho datos. Que decidan los ocho antes de verificar y que digan **por qué** sospechan.
+
+| # | Dato | Respuesta |
+|---|---|---|
+| 1 | A casi mil kilómetros de la costa | Cierto (unos 970 km) |
+| 2 | Por el capitán Juan Galápagos | **Inventado** («galápago» es un tipo de tortuga) |
+| 3 | Isabela es la más grande | Cierto |
+| 4 | Hay un pingüino | Cierto |
+| 5 | Darwin las visitó en 1835 | Cierto |
+| 6 | El libro «Las tortugas gigantes del Ecuador» | **Inventado** (el famoso es «El origen de las especies», 1859) |
+| 7 | Patrimonio de la Humanidad en 1978 | Cierto |
+| 8 | Pueblos en 48 islas | **Inventado** (en cuatro) |
+
+Lee la **regla de los tres pasos**: detecta, busca, compara. Cierra con el caso de los abogados de Nueva York.
+
+> **Idea que deben llevarse:** sonar seguro no es lo mismo que tener razón.
+
+### 0:48 – 0:50 · ¿Para qué sirve y para qué no? (Paso 5)
+
+Recorre el semáforo y pon un ejemplo tuyo del trabajo para cada color. Es un adelanto de las clases 5 y 6.
+
+### 0:50 – 0:54 · Misión 6 · ¿Verdad o mito?
+
+| # | Frase | Respuesta |
+|---|---|---|
+| 1 | Tiene una lista con todas las respuestas | Mito |
+| 2 | Puede responder distinto a la misma pregunta | Verdad |
+| 3 | Si suena segura, es correcta | Mito |
+| 4 | Puede escribir frases que nadie ha escrito | Verdad |
+| 5 | Siente alegría al ayudarte | Mito |
+| 6 | Algunos buscan en internet | Verdad |
+| 7 | Puedo darle mi dirección y mi contraseña | Mito |
+| 8 | Para la IA, el texto son números | Verdad |
+
+### 0:54 – 0:58 · Conversemos (Paso 6)
+
+Elige dos preguntas. Respuestas orientativas:
+
+- **¿ChatGPT «piensa»?** Es una pregunta abierta, y los expertos tampoco están de acuerdo. Lo seguro: calcula, encuentra patrones muy complejos y resuelve problemas, pero no tiene cuerpo, ni vivencias, ni hay pruebas de que sienta algo.
+- **¿Por qué inventa en vez de decir «no sé»?** Porque su trabajo es continuar el texto con algo probable. Los modelos nuevos dicen «no sé» más seguido, pero no siempre.
+- **¿Y si la IA y la profesora dicen cosas distintas?** Se verifica en una tercera fuente. Las personas también se equivocan, pero una profesora puede explicar de dónde sacó el dato.
+
+### 0:58 – 1:00 · Reto de la semana y sello (Paso 7)
+
+- **El cuento de una palabra**, en familia. Que lo traigan escrito.
+- **Atrapa un invento:** tres preguntas a un chatbot sobre un tema que dominen, siempre contigo al lado y sin datos personales.
+- Con las **seis** misiones logradas se activa **«Sellar mi pasaporte»**.
+- **Adelanto de la clase 4:** «Hoy vimos cómo una IA escribe. La próxima vez veremos cómo crea imágenes, voces y canciones, y jugaremos a descubrir qué es real y qué no.»
+
+## Preguntas que pueden hacer
+
+- **¿ChatGPT aprende de lo que yo le escribo?** No cambia mientras conversa contigo. Algunas empresas usan las conversaciones para entrenar modelos futuros, y suele haber una opción para impedirlo. Por eso no se dan datos personales.
+- **¿Cómo resuelve problemas de matemáticas si solo adivina palabras?** Para adivinar bien la siguiente palabra de millones de ejercicios resueltos, le sirvió aprender patrones de cómo se resuelven. Los modelos nuevos escriben los pasos antes de contestar y a veces usan una calculadora. Aun así, revisa las cuentas.
+- **¿Elige palabras o tokens?** Tokens. En la clase decimos «palabra» porque es más fácil de imaginar.
+- **¿Es igual que el teclado del celular?** La idea es la misma. La diferencia es el tamaño: cuánto leyó y cuántas palabras mira hacia atrás.
+- **¿Quién escribió los textos que leyó?** Millones de personas. Si esas personas deberían dar permiso o recibir un pago es un debate abierto; lo veremos en la clase 6.
+
+## Notas
+
+- **Porcentajes:** los de la misión 1 y la demostración del cielo son de ejemplo. Los de las misiones 2 y 4 se calculan de verdad en la página.
+- **Tokens:** son los cortes y números reales de Whisper, un modelo de OpenAI que convierte voz en texto.
+- **Los 1.500 años** son un cálculo propio: 300.000 millones de tokens son unas 225.000 millones de palabras; a 250 palabras por minuto, sin parar, son unos 1.700 años.
+- **Fuentes:** GPT-3 (Brown y otros, 2020); Transformer (Vaswani y otros, 2017); entrenamiento con opiniones de personas (Ouyang y otros, 2022); caso *Mata v. Avianca* (Nueva York, junio de 2023); términos de uso de OpenAI (edad mínima), consultados en diciembre de 2026.
