@@ -85,6 +85,11 @@
 
   .semaforo .tarjeta { border-top: 8px solid var(--c); }
   .semaforo ul { margin: 0; padding-left: 1.1em; font-size: 16px; }
+  /* Herramientas externas */
+  .externa { border: 2px dashed var(--naranja); box-shadow: none; }
+  .externa h3 { margin-top: 0; }
+  .externa ol { padding-left: 22px; }
+  .externa .btn { margin: 4px 0 10px; }
 </style>
 </head>
 <body>
@@ -112,14 +117,15 @@
         <li>El juego de la siguiente palabra · 3 min</li>
         <li>Misión 1: juega a ser ChatGPT · 5 min</li>
         <li>Misión 2: entrena tu mini-ChatGPT · 10 min</li>
-        <li>Pedacitos de palabras: los tokens · 4 min</li>
+        <li>Pedacitos de palabras: los tokens (con el tokenizador de OpenAI) · 4 min</li>
         <li>Misión 3: la palabra que da la pista · 5 min</li>
         <li>Misión 4: el dial de la creatividad · 5 min</li>
-        <li>Cómo se fabricó ChatGPT · 3 min</li>
+        <li>Cómo se fabricó ChatGPT · 2 min</li>
+        <li>Laboratorio: mira por dentro una IA de verdad · 4 min</li>
         <li>Misión 5: detective de inventos · 6 min</li>
         <li>¿Para qué sirve y para qué no? · 2 min</li>
-        <li>Misión 6: ¿verdad o mito? · 4 min</li>
-        <li>Conversemos · 4 min</li>
+        <li>Misión 6: ¿verdad o mito? · 3 min</li>
+        <li>Conversemos · 2 min</li>
         <li>Reto de la semana y sello · 2 min</li>
       </ol>
       <p style="margin:6px 0 0;font-size:14px;color:var(--suave)">Las palabras con <button type="button" class="term" data-t="token">subrayado de puntos</button> se pueden tocar: abren su explicación en el diccionario.</p>
@@ -232,6 +238,19 @@
     <p style="font-size:14px;color:var(--suave);margin-top:8px">Cortes reales de Whisper, una IA de OpenAI que convierte voz en texto. ChatGPT usa un sistema parecido, con otros números.</p>
     <p class="aviso info">🍓 Por eso a veces una IA se equivoca al contar las letras de una palabra: no ve las letras <strong>f-r-e-s-a</strong>, ve dos números.
       Es como si te preguntaran cuántas patas tiene un animal y solo te dieran su nombre en otro idioma.</p>
+    <div class="tarjeta externa">
+      <h3>🌐 Pruébalo con la herramienta de verdad</h3>
+      <p>OpenAI, la empresa que hizo ChatGPT, tiene una página donde escribes cualquier texto y lo ves cortado en tokens de colores, con los cortes de sus modelos actuales.
+        Es gratis y no pide crear una cuenta.</p>
+      <a class="btn naranja" href="https://developers.openai.com/es-419/api/docs/tokenizer" target="_blank" rel="noopener">Abrir el tokenizador de OpenAI ↗</a>
+      <ol style="margin:0 0 8px">
+        <li>Escribe <strong>tu nombre</strong>. ¿Es un solo token o varios?</li>
+        <li>Escribe <strong>fresa</strong> y después <strong>strawberry</strong>. ¿Cuál se corta en más pedazos?</li>
+        <li>Escribe la palabra más larga que conozcas, por ejemplo <strong>otorrinolaringólogo</strong>.</li>
+        <li>Escribe <strong>jajajajajaja</strong>. ¿En cuántos pedacitos corta la risa?</li>
+      </ol>
+      <p style="font-size:15px;color:var(--suave);margin:0">Deja marcada la primera pestaña, la de los modelos más nuevos. Debajo del recuadro aparecen el número de tokens y los pedacitos pintados de colores.</p>
+    </div>
   </section>
 
   <!-- Misión 3: contexto -->
@@ -277,7 +296,7 @@
 
   <!-- Paso 4: cómo se fabricó -->
   <section class="bloque">
-    <span class="paso">Paso 4 · La fábrica</span><span class="tiempo">3 min</span>
+    <span class="paso">Paso 4 · La fábrica</span><span class="tiempo">2 min</span>
     <h2>🏭 Cómo se fabricó ChatGPT</h2>
     <div class="flujo">
       <div class="tarjeta"><div class="grande">📚</div><h3>1. Leer muchísimo</h3>
@@ -301,6 +320,40 @@
     <p class="aviso info">🧭 ChatGPT no es el único: Claude, Gemini y Copilot también son asistentes hechos con modelos de lenguaje, y funcionan con la misma idea.</p>
   </section>
 
+  <!-- Paso 5: laboratorio con un Transformer real -->
+  <section class="bloque">
+    <span class="paso">Paso 5 · Laboratorio</span><span class="tiempo">4 min</span>
+    <h2>🔬 Mira por dentro una IA de verdad</h2>
+    <p class="intro">Hasta ahora usaste modelos de juguete hechos para esta página. Ahora verás uno real: <strong>GPT-2</strong>, un abuelo de ChatGPT del año 2019.
+      Unos investigadores de la universidad Georgia Tech lo hicieron funcionar dentro del navegador, y se ve cómo elige la siguiente palabra.</p>
+    <div class="rejilla dos" style="align-items:start">
+      <div class="tarjeta externa">
+        <h3>🧪 Qué hacer</h3>
+        <ol style="margin:0 0 8px">
+          <li>Abre la página y cierra la ventanita de bienvenida con la ✕.</li>
+          <li>Arriba, en <strong>Examples</strong>, elige una frase. El dibujo del centro es su [[red neuronal|red]] por dentro: no hace falta entenderlo todo.</li>
+          <li>Mira a la derecha, en <strong>Probabilities</strong>: las palabras que podrían seguir, cada una con su porcentaje. ¡Es tu misión 1, pero de verdad!</li>
+          <li>Mueve <strong>Temperature</strong> del todo a la izquierda y luego del todo a la derecha. ¿Qué les pasa a las barras? Es el dial de la misión 4.</li>
+          <li>Pulsa <strong>Generate</strong>: elige una palabra, la agrega a la frase y vuelve a empezar, igual que en el paso 2.</li>
+        </ol>
+        <a class="btn naranja" href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener">Abrir Transformer Explainer ↗</a>
+      </div>
+      <div class="tarjeta" style="box-shadow:none">
+        <h3 style="margin-top:0">🔤 La página está en inglés</h3>
+        <ul class="lista-limpia" style="margin:0 0 10px">
+          <li><strong>Examples</strong>: ejemplos</li>
+          <li><strong>Probabilities</strong>: probabilidades</li>
+          <li><strong>Temperature</strong>: temperatura</li>
+          <li><strong>Generate</strong>: generar</li>
+          <li><strong>Attention</strong>: atención, el truco de la misión 3</li>
+        </ul>
+        <p style="margin:0">GPT-2 solo sabe inglés y es más de mil veces más pequeño que GPT-3. Aun así, ya hace lo mismo que ChatGPT: calcular, sortear y repetir.</p>
+      </div>
+    </div>
+    <p class="aviso info">💻 Se ve mejor en una computadora. Si no aparece la columna <strong>Probabilities</strong>, agranda la ventana o aleja la página con Ctrl y la tecla −.
+      Los ejemplos funcionan al instante; para escribir tu propia frase, la página descarga el modelo (600 MB), así que hazlo con wifi.</p>
+  </section>
+
   <!-- Misión 5: alucinaciones -->
   <section class="bloque">
     <div class="tarjeta mision" id="mDetective">
@@ -316,9 +369,9 @@
     </div>
   </section>
 
-  <!-- Paso 5: uso -->
+  <!-- Paso 6: uso -->
   <section class="bloque">
-    <span class="paso">Paso 5 · En la vida y en el trabajo</span><span class="tiempo">2 min</span>
+    <span class="paso">Paso 6 · En la vida y en el trabajo</span><span class="tiempo">2 min</span>
     <h2>🚦 ¿Para qué sirve y para qué no?</h2>
     <div class="rejilla tres semaforo">
       <div class="tarjeta" style="--c:var(--verde)"><h3>🟢 Le va muy bien</h3>
@@ -334,7 +387,7 @@
   <section class="bloque">
     <div class="tarjeta mision" id="mMitos">
       <span class="estado-mision">Misión 6</span>
-      <h2>🔍 ¿Verdad o mito? <span class="tiempo">4 min</span></h2>
+      <h2>🔍 ¿Verdad o mito? <span class="tiempo">3 min</span></h2>
       <p>Ocho frases que se dicen sobre ChatGPT. Con lo que aprendiste hoy, decide cuáles son verdad.</p>
       <div id="quiz"></div>
       <div id="resQuiz"></div>
@@ -343,7 +396,7 @@
 
   <!-- Conversemos -->
   <section class="bloque">
-    <span class="paso">Paso 6 · Conversemos</span><span class="tiempo">4 min</span>
+    <span class="paso">Paso 7 · Conversemos</span><span class="tiempo">2 min</span>
     <h2>🗣️ Conversemos</h2>
     <div class="tarjeta narrow">
       <ol class="lista-limpia">
@@ -358,7 +411,7 @@
 
   <!-- Reto y sello -->
   <section class="bloque">
-    <span class="paso">Paso 7 · Para la semana</span><span class="tiempo">2 min</span>
+    <span class="paso">Paso 8 · Para la semana</span><span class="tiempo">2 min</span>
     <h2>🎯 Reto de la semana</h2>
     <div class="rejilla dos">
       <div class="tarjeta">
@@ -367,6 +420,8 @@
           ¡Serán un modelo de lenguaje humano! Escriban el cuento y tráiganlo a la próxima clase.</p>
         <p><strong>2. Atrapa un invento:</strong> con un adulto al lado, pregúntenle a un chatbot tres cosas sobre un tema que ustedes dominan: su equipo, su barrio
           o su libro favorito. ¿Acertó en todo? Anoten el error más convincente.</p>
+        <p><strong>Extra, con un adulto:</strong> con wifi, abran <em>Transformer Explainer</em> (poloclub.github.io/transformer-explainer) y escriban su propia frase en inglés,
+          por ejemplo <em>My favorite food is</em>. ¿Qué palabras propone GPT-2? Prueben con la temperatura baja y alta.</p>
         <p style="font-size:15px;color:var(--suave);margin:0">Las reglas de ChatGPT piden tener al menos 13 años, y permiso de mamá, papá o un tutor hasta los 18. Úsenlo siempre acompañados y sin dar datos personales.</p>
       </div>
       <div class="tarjeta grande-sello">

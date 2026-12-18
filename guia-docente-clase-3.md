@@ -20,6 +20,7 @@ Al terminar la clase, los chicos podrán:
 - Abre la página en Chrome y pulsa **«Ver cómo escribe»** (Paso 2) para conocer la demostración.
 - Juega dos minutos con la misión 2. Es la más importante y conviene que sepas usarla.
 - Ten papel y lápiz para anotar el cuento de la entrada.
+- Abre una vez las dos herramientas externas, para que no te tomen por sorpresa: el **tokenizador de OpenAI** (Paso 3) y **Transformer Explainer** (Paso 5). Las dos son gratis y no piden cuenta. Transformer Explainer funciona mejor en una computadora y tarda unos segundos en cargar.
 - No hace falta abrir ChatGPT: toda la clase funciona dentro de la página. Si quieres mostrarlo, hazlo **con tu cuenta y tú al teclado**: sus reglas piden al menos 13 años, y permiso de un adulto hasta los 18.
 
 ## Plan de la hora
@@ -35,13 +36,14 @@ Al terminar la clase, los chicos podrán:
 | 0:29 | La palabra que da la pista | Misión 3 |
 | 0:34 | El dial de la creatividad | Misión 4 |
 | 0:39 | Cómo se fabricó ChatGPT | Paso 4 |
-| 0:42 | Detective de inventos | Misión 5 |
-| 0:48 | ¿Para qué sirve y para qué no? | Paso 5 |
-| 0:50 | ¿Verdad o mito? | Misión 6 |
-| 0:54 | Conversemos | Paso 6 |
-| 0:58 | Reto de la semana y sello | Paso 7 |
+| 0:41 | Laboratorio: GPT-2 por dentro (Transformer Explainer) | Paso 5 |
+| 0:45 | Detective de inventos | Misión 5 |
+| 0:51 | ¿Para qué sirve y para qué no? | Paso 6 |
+| 0:53 | ¿Verdad o mito? | Misión 6 |
+| 0:56 | Conversemos | Paso 7 |
+| 0:58 | Reto de la semana y sello | Paso 8 |
 
-Si van atrasados, muestra solo tres textos en los tokens y deja una pregunta en Conversemos. **No recortes** las misiones 2 y 5: son el corazón de la clase.
+Si van atrasados, salta el tokenizador de OpenAI (queda para la casa) y deja una sola pregunta en Conversemos. **No recortes** las misiones 2 y 5: son el corazón de la clase.
 
 ## Guion minuto a minuto
 
@@ -95,6 +97,8 @@ Antes de tocar cada texto, que apuesten en cuántos pedazos se cortará. Respues
 
 - Conecta con la clase 2: las fotos eran números y el texto también.
 - Cada pedacito puede incluir un espacio invisible al comienzo. No hace falta explicarlo, salvo que pregunten.
+- **Con la herramienta de verdad (2 min):** muestra tres o cuatro textos de la página y abre el **tokenizador de OpenAI** con el botón naranja. Deja marcada la primera pestaña. Respuestas con esa pestaña, comprobadas en diciembre de 2026: fresa 2, strawberry 3, otorrinolaringólogo 5, jajajajajaja 4. Los nombres comunes (Juan, por ejemplo) suelen ser un solo token; los poco comunes se cortan en varios.
+- Si preguntan por qué los números no coinciden con los de la página: la página usa los cortes de Whisper y la herramienta los de los modelos de ChatGPT. Cada modelo tiene su propio diccionario de pedacitos.
 
 ### 0:29 – 0:34 · Misión 3 · La palabra que da la pista
 
@@ -112,13 +116,29 @@ Detente en las frases 5 y 6: solo cambia «grande» por «pequeña» y la respue
 
 - **Si a alguno le cuesta:** «Baja es ir siempre por el mismo camino al colegio. Alta es doblar en cualquier esquina para ver qué hay.»
 
-### 0:39 – 0:42 · Cómo se fabricó ChatGPT (Paso 4)
+### 0:39 – 0:41 · Cómo se fabricó ChatGPT (Paso 4)
 
 Tres etapas: leer muchísimo, aprender a conversar con ejemplos escritos por personas, y recibir calificaciones. Lee el significado de G, P y T.
 
 > **Di:** «¿Cuántas palabras leyó tu mini-ChatGPT? Unas doscientas. GPT-3 leyó tanto que a ti te tomaría más de 1.500 años.»
 
-### 0:42 – 0:48 · Misión 5 · Detective de inventos
+### 0:41 – 0:45 · Laboratorio: mira por dentro una IA de verdad (Paso 5)
+
+Abre **Transformer Explainer** con el botón naranja. Es un proyecto de investigadores de Georgia Tech que hace funcionar **GPT-2** (2019) dentro del navegador. La página está en inglés; el recuadro de al lado traduce las cinco palabras que hacen falta.
+
+1. Cierra la ventanita de bienvenida y elige una frase en **Examples**.
+2. Señala la columna **Probabilities**, a la derecha: las cinco palabras con más probabilidad y su porcentaje. Con la frase inicial («Data visualization empowers users to») gana *visualize* con cerca del 55 %. Si no se ve la columna, aleja la página con Ctrl y −.
+3. Mueve **Temperature**. Del todo a la izquierda (0.2), una palabra se queda con casi el 98 %. Del todo a la derecha (10), las cinco quedan casi parejas, cerca del 20 % cada una. Es la misión 4 con un modelo real.
+4. Pulsa **Generate** un par de veces y mira cómo crece la frase.
+
+- No intentes explicar el dibujo del centro. Basta con decir que son las capas de la red neuronal y que la parte llamada **Attention** es el truco de la misión 3.
+- Para escribir una frase propia, la página descarga el modelo (600 MB). En clase usen los ejemplos; la frase propia queda como extra del reto.
+
+> **Di:** «Lo que hicimos con juguetes toda la clase, esta IA real lo hace igual: calcula porcentajes, sortea con la temperatura y repite. ChatGPT es lo mismo, pero mucho más grande.»
+
+- **Si a alguno le cuesta:** quédense solo con las barras de la derecha y jueguen a adivinar cuál ganará antes de pulsar Generate.
+
+### 0:45 – 0:51 · Misión 5 · Detective de inventos
 
 Avisa que hay **tres inventos** entre ocho datos. Que decidan los ocho antes de verificar y que digan **por qué** sospechan.
 
@@ -137,11 +157,11 @@ Lee la **regla de los tres pasos**: detecta, busca, compara. Cierra con el caso 
 
 > **Idea que deben llevarse:** sonar seguro no es lo mismo que tener razón.
 
-### 0:48 – 0:50 · ¿Para qué sirve y para qué no? (Paso 5)
+### 0:51 – 0:53 · ¿Para qué sirve y para qué no? (Paso 6)
 
 Recorre el semáforo y pon un ejemplo tuyo del trabajo para cada color. Es un adelanto de las clases 5 y 6.
 
-### 0:50 – 0:54 · Misión 6 · ¿Verdad o mito?
+### 0:53 – 0:56 · Misión 6 · ¿Verdad o mito?
 
 | # | Frase | Respuesta |
 |---|---|---|
@@ -154,18 +174,19 @@ Recorre el semáforo y pon un ejemplo tuyo del trabajo para cada color. Es un ad
 | 7 | Puedo darle mi dirección y mi contraseña | Mito |
 | 8 | Para la IA, el texto son números | Verdad |
 
-### 0:54 – 0:58 · Conversemos (Paso 6)
+### 0:56 – 0:58 · Conversemos (Paso 7)
 
-Elige dos preguntas. Respuestas orientativas:
+Elige una o dos preguntas. Respuestas orientativas:
 
 - **¿ChatGPT «piensa»?** Es una pregunta abierta, y los expertos tampoco están de acuerdo. Lo seguro: calcula, encuentra patrones muy complejos y resuelve problemas, pero no tiene cuerpo, ni vivencias, ni hay pruebas de que sienta algo.
 - **¿Por qué inventa en vez de decir «no sé»?** Porque su trabajo es continuar el texto con algo probable. Los modelos nuevos dicen «no sé» más seguido, pero no siempre.
 - **¿Y si la IA y la profesora dicen cosas distintas?** Se verifica en una tercera fuente. Las personas también se equivocan, pero una profesora puede explicar de dónde sacó el dato.
 
-### 0:58 – 1:00 · Reto de la semana y sello (Paso 7)
+### 0:58 – 1:00 · Reto de la semana y sello (Paso 8)
 
 - **El cuento de una palabra**, en familia. Que lo traigan escrito.
 - **Atrapa un invento:** tres preguntas a un chatbot sobre un tema que dominen, siempre contigo al lado y sin datos personales.
+- **Extra:** en casa y con wifi, escribir una frase propia en inglés en Transformer Explainer (por ejemplo *My favorite food is*) y probar la temperatura baja y alta.
 - Con las **seis** misiones logradas se activa **«Sellar mi pasaporte»**.
 - **Adelanto de la clase 4:** «Hoy vimos cómo una IA escribe. La próxima vez veremos cómo crea imágenes, voces y canciones, y jugaremos a descubrir qué es real y qué no.»
 
@@ -181,5 +202,6 @@ Elige dos preguntas. Respuestas orientativas:
 
 - **Porcentajes:** los de la misión 1 y la demostración del cielo son de ejemplo. Los de las misiones 2 y 4 se calculan de verdad en la página.
 - **Tokens:** son los cortes y números reales de Whisper, un modelo de OpenAI que convierte voz en texto.
+- **Herramientas externas:** tokenizador de OpenAI (developers.openai.com/es-419/api/docs/tokenizer) y Transformer Explainer de Polo Club, Georgia Tech (poloclub.github.io/transformer-explainer), revisadas el 18 de diciembre de 2026. GPT-2 pequeño tiene 124 millones de parámetros y GPT-3, 175.000 millones: unas 1.400 veces más.
 - **Los 1.500 años** son un cálculo propio: 300.000 millones de tokens son unas 225.000 millones de palabras; a 250 palabras por minuto, sin parar, son unos 1.700 años.
 - **Fuentes:** GPT-3 (Brown y otros, 2020); Transformer (Vaswani y otros, 2017); entrenamiento con opiniones de personas (Ouyang y otros, 2022); caso *Mata v. Avianca* (Nueva York, junio de 2023); términos de uso de OpenAI (edad mínima), consultados en diciembre de 2026.
