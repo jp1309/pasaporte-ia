@@ -109,11 +109,17 @@ Lee los tres pasos de la neurona. La palabra clave es **peso**: un número que d
 
 ### 0:42 – 0:49 · Misión 4 · Entrena una neurona
 
-La tabla tiene los 8 días posibles y lo que Bit decidió. La regla escondida: **Bit sale si terminó la tarea y además hace sol o hay amigos afuera**. No se la digan; que la descubran mirando la tabla.
-- Una solución: sol = 1, tarea = 2, amigos = 1, umbral = 3. Hay otras.
-- Que toquen un día de la tabla para ver la cuenta en el recuadro oscuro.
-- Al lograr 8 de 8 a mano, pulsen **«Que aprenda sola»**. La neurona empieza con todos los pesos en 0 y, en unas cinco rondas, llega sola a una solución. El registro muestra cuántos errores tuvo en cada ronda: así entrena una IA de verdad, pero con miles de millones de pesos.
-- **Si a alguno le cuesta:** empiecen por el umbral alto (3) y suban el peso de la tarea hasta que los días sin tarea queden en «se queda».
+La misión va en tres pasos guiados (y un cuarto de bonus). La regla escondida de Bit es: **sale si terminó la tarea y además hace sol o hay amigos afuera**. No se la digan: la página los lleva a descubrirla.
+
+1. **Así decide una neurona (1 min).** La analogía es una carrera de puntos: cada «sí» gana los puntos de esa pregunta (su peso); si el total llega a la valla (el umbral), la neurona dice «sale». Hay un ejemplo resuelto y una cuenta para hacer: la respuesta es **1 punto** (0 + 1 + 0), que no llega a la valla 2.
+2. **Detective (2 min).** Dos preguntas sobre el diario: sin qué cosa Bit nunca sale (**la tarea**) y qué le faltó el día 3 (**sol o amigos**). Al acertar, la página muestra la regla completa.
+3. **Entrenar a mano (3 min).** Ahora hay que traducir la regla a números. La tabla tiene una columna **Puntos** con la suma de cada día, y debajo de los controles aparece un consejo para el primer día con ✗ («sube la valla» o «baja los puntos de…»). Las pistas se abren de a una.
+   - Una solución: sol = 1, tarea = 2, amigos = 1, valla = 3. Hay otras (por ejemplo 1, 3, 1 y valla 4).
+4. **Bonus: que aprenda sola (1 min).** Aparece al lograr 8 de 8. Explica en tres frases la regla del perceptrón (si le faltaron puntos, sube; si le sobraron, baja) y la neurona la aplica sola. Llega a 8 de 8 en cinco rondas, a la misma solución de arriba.
+
+> **Di:** «Tú encontraste los números pensando en la regla. La máquina no sabe qué es la tarea: solo se equivoca y corrige. Por eso necesita tantos ejemplos.»
+
+- **Si a alguno le cuesta la cuenta:** jueguen en voz alta con un día concreto. «El día 7 hay sol y tarea, pero no amigos: ¿cuántos puntos gana?»
 
 ### 0:49 – 0:53 · Misión 5 · ¿Reglas o ejemplos?
 

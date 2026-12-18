@@ -66,6 +66,19 @@
   .dias tr.sel td { background: #fff6d6; }
   .dias td.bien { color: var(--verde); font-weight: 800; }
   .dias td.mal { color: var(--rojo); font-weight: 800; }
+  .m4-paso { margin: 22px 0 8px; font-size: 20px; color: var(--azul); }
+  .m4-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .m4-cols { grid-template-columns: 1fr; } }
+  .m4-ejemplo { background: var(--papel); border-radius: 14px; padding: 14px 16px; line-height: 1.6; }
+  .m4-cuenta { display: inline-block; margin-top: 6px; font-weight: 800; background: #fff6d6; border-radius: 8px; padding: 2px 8px; }
+  .m4-preg { margin: 12px 0 6px; }
+  .m4-pista-carrera { position: relative; height: 22px; margin: 16px 6px 10px; border-radius: 11px; background: rgba(255,255,255,.18); }
+  .m4-relleno { height: 100%; border-radius: 11px; background: #ff9f43; transition: width .25s; }
+  .m4-relleno.ok { background: #3ddc97; }
+  .m4-valla { position: absolute; top: -8px; bottom: -8px; width: 4px; margin-left: -2px; background: #ffc83d; transition: left .25s; }
+  .m4-valla span { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 13px; font-weight: 800; white-space: nowrap; }
+  .dias .si { color: var(--verde); font-weight: 700; }
+  .dias .no { color: #9aa0b4; }
   .registro { font-family: ui-monospace, Consolas, monospace; font-size: 14px; background: var(--papel); border-radius: 10px; padding: 8px 12px; max-height: 150px; overflow: auto; }
   input[type=range] { width: 100%; }
 </style>
@@ -292,27 +305,86 @@
     <div class="tarjeta mision" id="mNeurona">
       <span class="estado-mision">Misión 4</span>
       <h2>🎚️ Entrena una neurona <span class="tiempo">7 min</span></h2>
-      <p>Esta neurona debe adivinar si Bit <strong>sale a jugar</strong>. La tabla muestra lo que Bit decidió en 8 días distintos: son los datos de entrenamiento.
-        Mueve los pesos y el umbral hasta que la neurona acierte los <strong>8 días</strong>. Toca un día para ver la cuenta.</p>
+      <p>Bit tiene su propia manera de decidir si <strong>sale a jugar</strong>, pero no nos la dijo. Solo tenemos su diario de 8 días.
+        Tu misión: ajustar una neurona para que decida <strong>igual que Bit</strong> los 8 días. Vamos en tres pasos.</p>
+
+      <h3 class="m4-paso">① Así decide una neurona: una carrera de puntos</h3>
+      <div class="m4-cols">
+        <div>
+          <p style="margin-top:0">Piensa en la neurona como un juego de puntos:</p>
+          <ul class="lista-limpia">
+            <li>Cada pregunta del día vale una cantidad de puntos: ese es su <strong>[[peso]]</strong>.</li>
+            <li>Si la respuesta es <strong>sí</strong>, la neurona gana esos puntos. Si es <strong>no</strong>, gana 0.</li>
+            <li>Al final suma. Si los puntos llegan a la valla 🚧 (el <strong>[[umbral]]</strong>), responde «🏃 sale». Si no llegan, «🏠 se queda».</li>
+          </ul>
+        </div>
+        <div class="m4-ejemplo">
+          <strong>Ejemplo</strong> con estos números: ☀️ sol vale 2 · 📚 tarea vale 1 · 👫 amigos vale 0 · 🚧 valla en 2.<br>
+          Un día <strong>con sol, sin tarea, sin amigos</strong>:<br>
+          <span class="m4-cuenta">2 + 0 + 0 = 2 puntos → llega a la valla 2 → 🏃 sale</span>
+          <p style="margin:10px 0 6px"><strong>Calcula tú:</strong> con esos mismos números, un día <strong>sin sol, con tarea y con amigos</strong>. ¿Cuántos puntos suma?</p>
+          <div class="elegir" id="m4Calc">
+            <button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button>
+          </div>
+          <div id="m4CalcRes"></div>
+        </div>
+      </div>
+
+      <h3 class="m4-paso">② Sé detective: lee el diario de Bit</h3>
+      <p>Mira la tabla de abajo (columnas ☀️ 📚 👫 y «Bit decidió»). Son los <strong>datos de entrenamiento</strong>: ejemplos de lo que Bit hizo de verdad.</p>
+      <p class="m4-preg"><strong>a)</strong> Hay algo sin lo cual Bit <strong>nunca</strong> sale. ¿Qué es?</p>
+      <div class="elegir" id="m4Q1">
+        <button type="button" data-v="s">☀️ El sol</button><button type="button" data-v="t">📚 Terminar la tarea</button><button type="button" data-v="a">👫 Los amigos</button>
+      </div>
+      <div id="m4Q1Res"></div>
+      <div id="m4Q2Box" class="oculto">
+        <p class="m4-preg"><strong>b)</strong> El día 3 Bit terminó la tarea… y aun así se quedó en casa. ¿Qué le faltó?</p>
+        <div class="elegir" id="m4Q2">
+          <button type="button" data-v="ok">☀️ Sol o 👫 amigos</button><button type="button" data-v="no1">Nada: fue un error del diario</button><button type="button" data-v="no2">Más tarea</button>
+        </div>
+        <div id="m4Q2Res"></div>
+      </div>
+
+      <h3 class="m4-paso">③ Ahora entrena la neurona</h3>
+      <p>Mueve los puntos de cada pregunta y la valla. La columna <strong>«Puntos»</strong> muestra cuánto suma cada día, y la última columna dice si la neurona
+        acertó ✓ o se equivocó ✗. Meta: <strong>8 ✓</strong>. Toca un día para ver su cuenta en grande.</p>
       <div class="neurona">
         <div>
-          <div class="entrada"><span class="e">☀️</span><span>¿Hace sol?</span><input type="range" min="0" max="4" step="1" value="1" id="wS"><output id="oS">1</output></div>
-          <div class="entrada"><span class="e">📚</span><span>¿Terminó la tarea?</span><input type="range" min="0" max="4" step="1" value="1" id="wT"><output id="oT">1</output></div>
-          <div class="entrada"><span class="e">👫</span><span>¿Hay amigos afuera?</span><input type="range" min="0" max="4" step="1" value="1" id="wA"><output id="oA">1</output></div>
-          <div class="entrada umbral"><span class="e">🚧</span><span><strong>Umbral</strong></span><input type="range" min="0" max="6" step="1" value="1" id="uN"><output id="oU">1</output></div>
+          <div class="entrada"><span class="e">☀️</span><span>Sol vale</span><input type="range" min="0" max="4" step="1" value="1" id="wS"><output id="oS">1</output></div>
+          <div class="entrada"><span class="e">📚</span><span>Tarea vale</span><input type="range" min="0" max="4" step="1" value="1" id="wT"><output id="oT">1</output></div>
+          <div class="entrada"><span class="e">👫</span><span>Amigos vale</span><input type="range" min="0" max="4" step="1" value="1" id="wA"><output id="oA">1</output></div>
+          <div class="entrada umbral"><span class="e">🚧</span><span><strong>Valla (umbral)</strong></span><input type="range" min="0" max="6" step="1" value="1" id="uN"><output id="oU">1</output></div>
           <div class="nucleo" id="nucleo"></div>
           <p class="meta" id="aciertosN"></p>
-          <button class="btn sec" id="autoN">🤖 Que aprenda sola</button>
-          <div class="registro oculto" id="registroN"></div>
+          <div id="consejoN"></div>
+          <details class="pista-resp" id="pistasN"><summary>¿Atascado? Ver pistas (una a la vez)</summary>
+            <ol class="lista-limpia" style="margin:8px 0 0">
+              <li>En el paso ② descubriste qué es lo que más le importa a Bit. Dale <strong>más puntos</strong> que a las otras dos.</li>
+              <li>Pon la valla de modo que <strong>la tarea sola no alcance</strong>, pero <strong>tarea + sol</strong> o <strong>tarea + amigos</strong> sí lleguen.</li>
+              <li>Y que <strong>sol + amigos</strong>, sin tarea, no lleguen a la valla.</li>
+            </ol>
+          </details>
         </div>
         <div>
           <table class="dias">
-            <thead><tr><th>Día</th><th>☀️</th><th>📚</th><th>👫</th><th>Bit decidió</th><th>La neurona dice</th><th></th></tr></thead>
+            <thead><tr><th>Día</th><th>☀️</th><th>📚</th><th>👫</th><th>Bit decidió</th><th>Puntos</th><th>La neurona dice</th><th></th></tr></thead>
             <tbody id="tablaDias"></tbody>
           </table>
         </div>
       </div>
       <div id="resNeurona"></div>
+      <div id="m4Auto" class="oculto">
+        <h3 class="m4-paso">④ Bonus: que aprenda sola</h3>
+        <p>Tú encontraste los números pensando. Una IA no piensa: <strong>prueba, se equivoca y corrige</strong>. Empieza con todo en 0 y revisa los 8 días, uno por uno:</p>
+        <ul class="lista-limpia">
+          <li>Si dijo «se queda» y Bit salió → le faltaron puntos: suma 1 a cada pregunta que era «sí» ese día y baja la valla 1.</li>
+          <li>Si dijo «sale» y Bit se quedó → le sobraron puntos: resta 1 a cada pregunta que era «sí» y sube la valla 1.</li>
+          <li>Si acertó → no cambia nada.</li>
+        </ul>
+        <p>Repite hasta no equivocarse. Cada vuelta por los 8 días se llama <strong>ronda</strong>.</p>
+        <button class="btn sec" id="autoN">🤖 Que aprenda sola</button>
+        <div class="registro oculto" id="registroN"></div>
+      </div>
     </div>
   </section>
 
@@ -635,45 +707,90 @@ document.getElementById("opcTramposa").addEventListener("click", (e) => {
 tram.dibujar();
 
 /* ---------- Misión 4: la neurona ---------- */
-// Bit sale a jugar si terminó la tarea y además hace sol o hay amigos afuera
+// Regla escondida de Bit: sale si terminó la tarea y además hace sol o hay amigos afuera
 const DIAS = [];
 for (const s of [0, 1]) for (const t of [0, 1]) for (const a of [0, 1]) DIAS.push({ s, t, a, sale: t && (s || a) ? 1 : 0 });
+const NOMBRE = { s: "☀️ sol", t: "📚 tarea", a: "👫 amigos" };
 let diaSel = 6, manual = true;
 const ids = { wS: "oS", wT: "oT", wA: "oA", uN: "oU" };
 const [wS, wT, wA, uN] = ["wS", "wT", "wA", "uN"].map(id => document.getElementById(id));
 function leerN() { return { s: +wS.value, t: +wT.value, a: +wA.value, u: +uN.value }; }
-function decideN(p, d) { return d.s * p.s + d.t * p.t + d.a * p.a >= p.u ? 1 : 0; }
+function sumaN(p, d) { return d.s * p.s + d.t * p.t + d.a * p.a; }
+function decideN(p, d) { return sumaN(p, d) >= p.u ? 1 : 0; }
+// Paso ①: calcula tú (sol 2, tarea 1, amigos 0, valla 2; día sin sol, con tarea y con amigos → 0 + 1 + 0 = 1)
+function elegirUna(caja, fn) {
+  document.getElementById(caja).addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-v]"); if (!b) return;
+    document.querySelectorAll(`#${caja} button`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    fn(b.dataset.v);
+  });
+}
+elegirUna("m4Calc", v => {
+  document.getElementById("m4CalcRes").innerHTML = v === "1"
+    ? `<p class="aviso ok">✅ ¡Exacto! Sol: no → 0. Tarea: sí → 1. Amigos: sí, pero valen 0 → 0. Total: <strong>1 punto</strong>. No llega a la valla 2 → 🏠 se queda.</p>`
+    : `<p class="aviso mal">❌ Revisa: solo ganan puntos las preguntas con «sí». Sol es «no» (0). Tarea es «sí» y vale 1. Amigos es «sí», pero vale 0. ¿Cuánto da?</p>`;
+});
+// Paso ②: detective
+elegirUna("m4Q1", v => {
+  document.getElementById("m4Q1Res").innerHTML = v === "t"
+    ? `<p class="aviso ok">✅ ¡Bien visto! Los días 1, 2, 5 y 6 no terminó la tarea, y los cuatro se quedó en casa, aunque hubiera sol o amigos.</p>`
+    : `<p class="aviso mal">❌ Mira el día ${v === "s" ? "4: no había sol y salió igual" : "7: no había amigos y salió igual"}. Busca algo que esté en «no» en todos los días en que se quedó… y en «sí» en todos los días en que salió.</p>`;
+  if (v === "t") document.getElementById("m4Q2Box").classList.remove("oculto");
+});
+elegirUna("m4Q2", v => {
+  document.getElementById("m4Q2Res").innerHTML = v === "ok"
+    ? `<p class="aviso ok">✅ ¡Descubriste la regla de Bit! <strong>Sale si terminó la tarea y además hay sol o amigos.</strong>
+        Ahora viene lo difícil: la neurona no entiende palabras, solo números. Tienes que traducir esa regla a puntos y a una valla.</p>`
+    : `<p class="aviso mal">❌ El diario no tiene errores. Compara el día 3 (solo tarea: se quedó) con los días 4 y 7 (tarea + algo más: salió).</p>`;
+});
+// Paso ③: entrenar a mano
+function consejo(p, i) {
+  const d = DIAS[i], suma = sumaN(p, d), si = ["s", "t", "a"].filter(k => d[k]).map(k => NOMBRE[k]).join(" y ");
+  if (decideN(p, d) && !d.sale)
+    return `Día ${i + 1}: la neurona dice «sale», pero Bit se quedó. Suma ${suma} punto${suma === 1 ? "" : "s"} y eso llega a la valla ${p.u}.
+      Arreglo: <strong>sube la valla</strong>${si ? ` o <strong>baja los puntos</strong> de ${si}` : ""}.`;
+  return `Día ${i + 1}: la neurona dice «se queda», pero Bit salió. Suma ${suma} punto${suma === 1 ? "" : "s"} y no llega a la valla ${p.u}.
+    Arreglo: <strong>baja la valla</strong> o <strong>sube los puntos</strong> de ${si}.`;
+}
 function pintarN() {
   const p = leerN();
   Object.entries(ids).forEach(([w, o]) => document.getElementById(o).textContent = document.getElementById(w).value);
-  let bien = 0;
+  let bien = 0; const malos = [];
+  const sn = v => v ? `<span class="si">sí</span>` : `<span class="no">no</span>`;
   document.getElementById("tablaDias").innerHTML = DIAS.map((d, i) => {
     const dice = decideN(p, d), ok = dice === d.sale;
-    if (ok) bien++;
-    const sn = v => v ? "sí" : "no";
+    if (ok) bien++; else malos.push(i);
     return `<tr data-i="${i}" class="${i === diaSel ? "sel" : ""}"><td>${i + 1}</td><td>${sn(d.s)}</td><td>${sn(d.t)}</td><td>${sn(d.a)}</td>
-      <td>${d.sale ? "🏃 sale" : "🏠 se queda"}</td><td>${dice ? "🏃 sale" : "🏠 se queda"}</td><td class="${ok ? "bien" : "mal"}">${ok ? "✓" : "✗"}</td></tr>`;
+      <td>${d.sale ? "🏃 sale" : "🏠 se queda"}</td><td><strong>${sumaN(p, d)}</strong></td><td>${dice ? "🏃 sale" : "🏠 se queda"}</td><td class="${ok ? "bien" : "mal"}">${ok ? "✓" : "✗"}</td></tr>`;
   }).join("");
-  const d = DIAS[diaSel], suma = d.s * p.s + d.t * p.t + d.a * p.a;
-  document.getElementById("nucleo").innerHTML = `Día ${diaSel + 1}: ☀️ ${d.s}×${p.s} + 📚 ${d.t}×${p.t} + 👫 ${d.a}×${p.a}
-    <div class="suma">= ${suma} ${suma >= p.u ? "≥" : "<"} umbral ${p.u} → ${suma >= p.u ? "🏃 ¡Sale a jugar!" : "🏠 Se queda"}</div>`;
+  const d = DIAS[diaSel], suma = sumaN(p, d), llega = suma >= p.u, tope = 12;
+  const parte = k => d[k] ? `${p[k]}` : `<span style="opacity:.55">0</span>`;
+  document.getElementById("nucleo").innerHTML = `<div>Día ${diaSel + 1}: ☀️ ${d.s ? "sí" : "no"} · 📚 ${d.t ? "sí" : "no"} · 👫 ${d.a ? "sí" : "no"}</div>
+    <div class="suma">${parte("s")} + ${parte("t")} + ${parte("a")} = ${suma} punto${suma === 1 ? "" : "s"}</div>
+    <div class="m4-pista-carrera"><div class="m4-relleno ${llega ? "ok" : ""}" style="width:${Math.min(100, suma / tope * 100)}%"></div>
+      <div class="m4-valla" style="left:${Math.min(100, p.u / tope * 100)}%"><span>🚧 ${p.u}</span></div></div>
+    <div class="suma">${llega ? `${suma} llega a la valla ${p.u} → 🏃 ¡sale!` : `${suma} no llega a la valla ${p.u} → 🏠 se queda`}</div>`;
   document.getElementById("aciertosN").textContent = `🎯 Aciertos: ${bien} de 8`;
+  document.getElementById("consejoN").innerHTML = malos.length && manual
+    ? `<p class="aviso info" style="font-size:15px">💡 ${consejo(p, malos[0])}${malos.length > 1 ? ` <em>(Hay ${malos.length} días con ✗; arregla uno y mira qué pasa con los otros.)</em>` : ""}</p>` : "";
   if (bien === 8) {
     document.getElementById("resNeurona").innerHTML = manual
-      ? `<p class="aviso ok">🎉 ¡La neurona acierta los 8 días! Acabas de entrenarla a mano: encontraste pesos que funcionan.
-          Fíjate qué entrada quedó con más peso: es la que más le importa a Bit. Ahora prueba el botón «Que aprenda sola».</p>`
-      : `<p class="aviso ok">🤖 La neurona encontró sola unos pesos que aciertan los 8 días. Así entrena una IA: se equivoca, ajusta un poco sus pesos y repite.</p>`;
+      ? `<p class="aviso ok">🎉 ¡La neurona acierta los 8 días! Acabas de <strong>entrenarla a mano</strong>: tradujiste la regla de Bit a números.
+          Fíjate: la tarea quedó con más puntos porque es lo que más le importa a Bit. Ahora mira el paso ④: cómo lo haría una IA sin pensar.</p>`
+      : `<p class="aviso ok">🤖 La neurona encontró sola unos números que aciertan los 8 días, sin saber qué es la tarea ni el sol. Así entrena una IA de verdad:
+          se equivoca, ajusta un poquito sus pesos y repite… pero con miles de millones de pesos y millones de ejemplos.</p>`;
+    document.getElementById("m4Auto").classList.remove("oculto");
     if (manual) lograr("neurona");
-  }
+  } else if (manual) document.getElementById("resNeurona").innerHTML = "";
 }
 document.getElementById("tablaDias").addEventListener("click", (e) => { const tr = e.target.closest("tr"); if (tr) { diaSel = +tr.dataset.i; pintarN(); } });
 Object.keys(ids).forEach(w => document.getElementById(w).addEventListener("input", () => { manual = true; pintarN(); }));
-// Aprendizaje automático: regla del perceptrón, una ronda por segundo
+// Paso ④: regla del perceptrón, una ronda por segundo
 document.getElementById("autoN").addEventListener("click", async () => {
   const boton = document.getElementById("autoN"), reg = document.getElementById("registroN");
   boton.disabled = true; manual = false;
   wS.value = wT.value = wA.value = 0; uN.value = 1;
-  reg.classList.remove("oculto"); reg.innerHTML = "Empieza con todos los pesos en 0.<br>";
+  reg.classList.remove("oculto"); reg.innerHTML = "Empieza: sol 0 · tarea 0 · amigos 0 · valla 1.<br>";
   pintarN();
   for (let ronda = 1; ronda <= 20; ronda++) {
     await new Promise(r => setTimeout(r, 900));
@@ -686,7 +803,9 @@ document.getElementById("autoN").addEventListener("click", async () => {
       }
     }
     const p = leerN();
-    reg.insertAdjacentHTML("beforeend", `Ronda ${ronda}: ${errores} error${errores === 1 ? "" : "es"} → pesos ☀️${p.s} 📚${p.t} 👫${p.a}, umbral ${p.u}<br>`);
+    reg.insertAdjacentHTML("beforeend", errores
+      ? `Ronda ${ronda}: se equivocó ${errores} ${errores === 1 ? "vez" : "veces"} y corrigió → sol ${p.s} · tarea ${p.t} · amigos ${p.a} · valla ${p.u}<br>`
+      : `Ronda ${ronda}: ¡0 errores! Se queda con sol ${p.s} · tarea ${p.t} · amigos ${p.a} · valla ${p.u}<br>`);
     reg.scrollTop = reg.scrollHeight;
     pintarN();
     if (!errores) break;
