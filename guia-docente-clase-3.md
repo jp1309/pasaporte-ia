@@ -28,12 +28,12 @@ Al terminar la clase, los chicos podrán:
 | Minuto | Actividad | En la página |
 |---|---|---|
 | 0:00 | Juego de entrada: una palabra cada uno | — |
-| 0:02 | Video de Bit | Paso 1 |
-| 0:07 | El juego de la siguiente palabra | Paso 2 |
-| 0:10 | Juega a ser ChatGPT | Misión 1 |
-| 0:15 | Entrena tu mini-ChatGPT | Misión 2 |
-| 0:25 | Los tokens | Paso 3 |
-| 0:29 | La palabra que da la pista | Misión 3 |
+| 0:01 | Video de Bit | Paso 1 |
+| 0:06 | El juego de la siguiente palabra | Paso 2 |
+| 0:09 | Juega a ser ChatGPT | Misión 1 |
+| 0:14 | Entrena tu mini-ChatGPT | Misión 2 |
+| 0:24 | Los tokens: qué son y por qué se usan | Paso 3 |
+| 0:30 | La palabra que da la pista | Misión 3 |
 | 0:34 | El dial de la creatividad | Misión 4 |
 | 0:39 | Cómo se fabricó ChatGPT | Paso 4 |
 | 0:41 | Laboratorio: GPT-2 por dentro (Transformer Explainer) | Paso 5 |
@@ -47,21 +47,21 @@ Si van atrasados, salta el tokenizador de OpenAI (queda para la casa) y deja una
 
 ## Guion minuto a minuto
 
-### 0:00 – 0:07 · Juego de entrada y video
+### 0:00 – 0:06 · Juego de entrada y video
 
 > **Di:** «Vamos a inventar un cuento, pero cada uno solo puede decir **una palabra** por turno. Empiezo yo: "Había"…»
 
-Hagan dos o tres vueltas y anota la frase. Después pregunta: «¿Cómo decidías qué palabra decir?» (Pensando en lo que podía seguir.) Eso es exactamente lo que hace ChatGPT.
+Hagan una o dos vueltas rápidas y anota la frase. Después pregunta: «¿Cómo decidías qué palabra decir?» (Pensando en lo que podía seguir.) Eso es exactamente lo que hace ChatGPT.
 
 Pon el video (Paso 1). Si todavía no está publicado, usa esos minutos para alargar el cuento y la misión 2.
 
-### 0:07 – 0:10 · El juego de la siguiente palabra (Paso 2)
+### 0:06 – 0:09 · El juego de la siguiente palabra (Paso 2)
 
 Lee las cuatro tarjetas (lee, calcula, elige, repite) y pulsa **«Ver cómo escribe»**. Que miren las barras: antes de cada palabra hay varias candidatas.
 
 - **Si a alguno le cuesta:** «Es como el teclado de tu celular, que te ofrece tres palabras. ChatGPT tiene muchísimas opciones y elige una cada vez.»
 
-### 0:10 – 0:15 · Misión 1 · Juega a ser ChatGPT
+### 0:09 – 0:14 · Misión 1 · Juega a ser ChatGPT
 
 Que discutan antes de elegir. Cada frase enseña algo distinto:
 
@@ -76,7 +76,7 @@ Que discutan antes de elegir. Cada frase enseña algo distinto:
 
 > **Idea que deben llevarse:** la IA no busca la verdad, busca lo más **probable**.
 
-### 0:15 – 0:25 · Misión 2 · Entrena tu mini-ChatGPT
+### 0:14 – 0:24 · Misión 2 · Entrena tu mini-ChatGPT
 
 Es un modelo de lenguaje real, muy pequeño: cuenta qué palabra sigue a cada palabra en 30 frases.
 
@@ -91,16 +91,27 @@ Es un modelo de lenguaje real, muy pequeño: cuenta qué palabra sigue a cada pa
 
 > **Idea que deben llevarse:** nunca le explicamos qué es un gato, y aun así escribe. ChatGPT hace el mismo juego con una red neuronal enorme en vez de una tabla de conteos.
 
-### 0:25 – 0:29 · Los tokens (Paso 3)
+### 0:24 – 0:30 · Los tokens: qué son y por qué se usan (Paso 3)
 
-Antes de tocar cada texto, que apuesten en cuántos pedazos se cortará. Respuestas: perro 2, chocolate 1, fresa 2, murciélago 4, electroencefalograma 5, «El gato duerme en el sofá.» 10, la misma frase en inglés 7.
+**Por qué tokens (2 min).** Lee las tres cajas de sellos y pregunta antes de mostrar la tercera: «¿Cuál elegirían ustedes?». La idea es que descubran el problema de cada extremo:
+
+- **Letras:** sirven para todo, pero son lentas. Cada vuelta del juego de la siguiente palabra produce una sola pieza, así que escribir letra por letra tomaría varias veces más vueltas. Además, una letra sola casi no significa nada.
+- **Palabras enteras:** son rápidas, pero el diccionario sería gigantesco (todas las formas de cada verbo, en cada idioma) y nunca estaría completo: nombres nuevos, «holaaa», errores de ortografía.
+- **Pedacitos:** el punto medio. Las palabras frecuentes van de un golpe y las raras se arman por partes.
+
+> **Di:** «Es como el cuento de Ricitos de Oro: las letras son demasiado chicas, las palabras enteras demasiado grandes y los tokens son justo del tamaño necesario.»
+
+- **¿Quién eligió los pedacitos?** Un programa que, antes del entrenamiento, pegó una y otra vez las letras que más aparecían juntas en muchísimo texto. Se llama *codificación por pares de bytes* (BPE); no hace falta el nombre. Como ese texto tenía más inglés que español, el inglés queda con pedacitos más grandes: por eso «The cat sleeps on the sofa.» usa menos tokens.
+- **Si a alguno le cuesta:** «Es como escribir con abreviaturas: "q" por "que", "tb" por "también". Las palabras que más usas se acortan; las raras se escriben completas.»
+
+**Míralo tú (2 min).** Antes de tocar cada texto, que apuesten en cuántos pedazos se cortará. Debajo aparece la comparación de las tres cajas: por ejemplo, «El gato duerme en el sofá.» son 26 golpes letra por letra, 6 con palabras enteras (si existiera cada sello) y 10 tokens. Respuestas: perro 2, chocolate 1, fresa 2, murciélago 4, electroencefalograma 5, «El gato duerme en el sofá.» 10, la misma frase en inglés 7.
 
 - Conecta con la clase 2: las fotos eran números y el texto también.
 - Cada pedacito puede incluir un espacio invisible al comienzo. No hace falta explicarlo, salvo que pregunten.
-- **Con la herramienta de verdad (2 min):** muestra tres o cuatro textos de la página y abre el **tokenizador de OpenAI** con el botón naranja. Deja marcada la primera pestaña. Respuestas con esa pestaña, comprobadas en diciembre de 2026: fresa 2, strawberry 3, otorrinolaringólogo 5, jajajajajaja 4. Los nombres comunes (Juan, por ejemplo) suelen ser un solo token; los poco comunes se cortan en varios.
+- **Con la herramienta de verdad (2 min, o en casa si van atrasados):** muestra tres o cuatro textos de la página y abre el **tokenizador de OpenAI** con el botón naranja. Deja marcada la primera pestaña. Respuestas con esa pestaña, comprobadas en diciembre de 2026: fresa 2, strawberry 3, otorrinolaringólogo 5, jajajajajaja 4. Los nombres comunes (Juan, por ejemplo) suelen ser un solo token; los poco comunes se cortan en varios.
 - Si preguntan por qué los números no coinciden con los de la página: la página usa los cortes de Whisper y la herramienta los de los modelos de ChatGPT. Cada modelo tiene su propio diccionario de pedacitos.
 
-### 0:29 – 0:34 · Misión 3 · La palabra que da la pista
+### 0:30 – 0:34 · Misión 3 · La palabra que da la pista
 
 Pistas que acepta la página: 1) senté o parque; 2) depositar o ahorros; 3) computadora o pila; 4) sopló, pastel o cumpleaños; 5) **pelota**; 6) **caja**.
 
@@ -202,6 +213,7 @@ Elige una o dos preguntas. Respuestas orientativas:
 
 - **Porcentajes:** los de la misión 1 y la demostración del cielo son de ejemplo. Los de las misiones 2 y 4 se calculan de verdad en la página.
 - **Tokens:** son los cortes y números reales de Whisper, un modelo de OpenAI que convierte voz en texto.
+- **Tamaño de los vocabularios:** Whisper multilingüe, 51.865 tokens; el de los modelos recientes de OpenAI (o200k), unos 200.000. Los conteos «letra por letra» de la página incluyen espacios y signos.
 - **Herramientas externas:** tokenizador de OpenAI (developers.openai.com/es-419/api/docs/tokenizer) y Transformer Explainer de Polo Club, Georgia Tech (poloclub.github.io/transformer-explainer), revisadas el 18 de diciembre de 2026. GPT-2 pequeño tiene 124 millones de parámetros y GPT-3, 175.000 millones: unas 1.400 veces más.
 - **Los 1.500 años** son un cálculo propio: 300.000 millones de tokens son unas 225.000 millones de palabras; a 250 palabras por minuto, sin parar, son unos 1.700 años.
 - **Fuentes:** GPT-3 (Brown y otros, 2020); Transformer (Vaswani y otros, 2017); entrenamiento con opiniones de personas (Ouyang y otros, 2022); caso *Mata v. Avianca* (Nueva York, junio de 2023); términos de uso de OpenAI (edad mínima), consultados en diciembre de 2026.

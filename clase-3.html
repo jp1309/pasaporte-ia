@@ -59,6 +59,15 @@
   .tokens { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
   .token { border-radius: 10px; padding: 8px 12px 6px; text-align: center; font-size: 22px; font-weight: 700; line-height: 1.2; white-space: pre; }
   .token small { display: block; font: 600 12px ui-monospace, Consolas, monospace; opacity: .75; margin-top: 2px; }
+  .cajas .tarjeta { border-top: 8px solid var(--c); }
+  .cajas .grande { font-size: 36px; line-height: 1; }
+  .cajas h3 { margin: 8px 0 6px; }
+  .cajas p { font-size: 16px; margin: 0 0 8px; }
+  .cajas .fallo { font-weight: 800; margin: 0; }
+  .conteo { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .conteo span { background: var(--papel); border: 1px solid var(--linea); border-radius: 10px; padding: 6px 10px; font-size: 15px; }
+  .conteo b { font-size: 18px; }
+  .conteo .gana { background: var(--verde-claro); border-color: var(--verde); }
 
   /* Contexto */
   .frase-ctx { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; font-size: 20px; }
@@ -112,13 +121,13 @@
     <details class="plan-hora">
       <summary>🕐 Plan de la hora (60 minutos)</summary>
       <ol>
-        <li>Juego de entrada: una palabra cada uno · 2 min</li>
+        <li>Juego de entrada: una palabra cada uno · 1 min</li>
         <li>Video de Bit · 5 min</li>
         <li>El juego de la siguiente palabra · 3 min</li>
         <li>Misión 1: juega a ser ChatGPT · 5 min</li>
         <li>Misión 2: entrena tu mini-ChatGPT · 10 min</li>
-        <li>Pedacitos de palabras: los tokens (con el tokenizador de OpenAI) · 4 min</li>
-        <li>Misión 3: la palabra que da la pista · 5 min</li>
+        <li>Pedacitos de palabras: qué son los tokens y por qué se usan · 6 min</li>
+        <li>Misión 3: la palabra que da la pista · 4 min</li>
         <li>Misión 4: el dial de la creatividad · 5 min</li>
         <li>Cómo se fabricó ChatGPT · 2 min</li>
         <li>Laboratorio: mira por dentro una IA de verdad · 4 min</li>
@@ -226,10 +235,49 @@
 
   <!-- Paso 3: tokens -->
   <section class="bloque">
-    <span class="paso">Paso 3 · ¿Qué ve la IA cuando lee?</span><span class="tiempo">4 min</span>
+    <span class="paso">Paso 3 · ¿Qué ve la IA cuando lee?</span><span class="tiempo">6 min</span>
     <h2>🧩 Pedacitos de palabras: los tokens</h2>
-    <p class="intro">En la clase 2 vimos que una foto son números. ¡El texto también! La IA corta lo que escribes en pedacitos llamados [[tokens|token]],
-      y cada pedacito tiene su número. Antes de tocar un texto, adivina en cuántos pedazos lo va a cortar.</p>
+    <p class="intro">Una computadora solo sabe hacer cuentas con números: lo viste con los focos binarios de la clase 1 y con las fotos de la clase 2.
+      Por eso, antes de leer, la IA corta lo que escribes en pedacitos llamados [[tokens|token]] y cambia cada pedacito por su número.</p>
+
+    <h3>🤔 ¿Por qué pedacitos, y no letras ni palabras enteras?</h3>
+    <p>Imagina que tienes que escribir un cuento con <strong>sellos de goma</strong>, de esos que se mojan en tinta. ¿Qué caja de sellos elegirías?</p>
+    <div class="rejilla tres cajas">
+      <div class="tarjeta" style="--c:var(--rojo)">
+        <div class="grande">🔠</div>
+        <h3>Un sello por letra</h3>
+        <p>Con 27 letras y unos cuantos signos escribes cualquier cosa. Pero cada palabra te cuesta muchos golpes de sello, y una letra sola casi no dice nada: la «a» puede estar en «casa», en «árbol» o en «jaja».</p>
+        <p class="fallo">😩 Muy lento</p>
+      </div>
+      <div class="tarjeta" style="--c:#e0a800">
+        <div class="grande">📚</div>
+        <h3>Un sello por palabra</h3>
+        <p>Cada palabra de un solo golpe: ¡rapidísimo! Pero necesitarías millones de sellos: canto, cantas, cantaría, cantábamos… y eso en cada idioma. Y aun así te faltarían «holaaa», el nombre de tu perro o la palabra que alguien inventó ayer.</p>
+        <p class="fallo">😵 Demasiados sellos, y siempre falta uno</p>
+      </div>
+      <div class="tarjeta" style="--c:var(--verde)">
+        <div class="grande">🧩</div>
+        <h3>Un sello por pedacito</h3>
+        <p>Las palabras comunes tienen su sello propio, de un golpe. Las raras se arman con dos, tres o cuatro pedacitos. Basta una caja mediana, y puedes escribir cualquier cosa, hasta palabras que nunca viste.</p>
+        <p class="fallo">😄 ¡Justo lo necesario!</p>
+      </div>
+    </div>
+    <p style="margin-top:16px">Los modelos de lenguaje eligieron la tercera caja. Y eso importa por dos razones:</p>
+    <ul>
+      <li><strong>⚡ Rapidez.</strong> En el juego de la siguiente palabra del paso 2, cada vuelta escribe <strong>un token</strong>. Con menos piezas, la respuesta sale más rápido.
+        Por eso todo en una IA se mide en tokens: cuánto puede mirar a la vez (su [[ventana de contexto|ventana]]) y cuánto cobran las empresas por usarla.</li>
+      <li><strong>🧭 Nunca se queda sin palabras.</strong> Como puede armar cualquier palabra con pedacitos, entiende nombres raros, «jajaja», errores de ortografía y hasta emojis.</li>
+    </ul>
+    <div class="tarjeta" style="box-shadow:none">
+      <h3 style="margin-top:0">🏷️ ¿Y quién eligió los pedacitos?</h3>
+      <p style="margin:0">Nadie los eligió a mano. Antes de entrenar, una computadora leyó muchísimo texto y fue <strong>pegando las letras que más se veían juntas</strong>:
+        por ejemplo, «q» con «u» forma «qu», y «qu» con «e» forma «que». Repitió eso miles de veces hasta llenar su caja de sellos, el [[vocabulario|vocab]].
+        El de Whisper, la IA de esta página, tiene unos 50.000 pedacitos; el de los modelos nuevos de ChatGPT, unos 200.000.
+        Por eso las palabras que aparecen muchísimo, como «chocolate», tienen sello propio, y las raras se arman por partes.</p>
+    </div>
+
+    <h3 style="margin-top:24px">🔎 Míralo tú</h3>
+    <p>Antes de tocar un texto, adivina en cuántos pedazos lo va a cortar. Debajo verás cuántas piezas serían con cada caja de sellos.</p>
     <div class="opciones" id="tokBotones"></div>
     <div class="tarjeta" style="box-shadow:none">
       <div class="tokens" id="tokVista"></div>
@@ -257,7 +305,7 @@
   <section class="bloque">
     <div class="tarjeta mision" id="mContexto">
       <span class="estado-mision">Misión 3</span>
-      <h2>🔦 La palabra que da la pista <span class="tiempo">5 min</span></h2>
+      <h2>🔦 La palabra que da la pista <span class="tiempo">4 min</span></h2>
       <p>Muchas palabras cambian de significado según las que tienen alrededor: eso es el [[contexto]]. ChatGPT usa algo llamado [[atención|atencion]]:
         para entender cada palabra, calcula cuánto debe fijarse en cada una de las demás. Ahora te toca a ti poner atención.</p>
       <div id="contexto"></div>
@@ -461,6 +509,7 @@ const DICC = {
   azar: { ico: "🎲", t: "Azar", e: "Lo que pasa por sorteo, como lanzar un dado.", i: "El sorteo de la IA está cargado: las palabras más probables tienen más boletos." },
   corpus: { ico: "📚", t: "Textos de entrenamiento", e: "Todo lo que la IA leyó para aprender. También se le llama corpus.", i: "Lo que no está en esos textos, la IA no lo aprendió. Y si hay errores o prejuicios, también los aprende." },
   patron: { ico: "🔁", t: "Patrón", e: "Algo que se repite y permite adivinar, como «después de buenos suele venir días».", i: "Los modelos grandes aprenden patrones muy complejos: gramática, estilos, y hasta cómo se resuelve un problema paso a paso." },
+  vocab: { ico: "🏷️", t: "Vocabulario (de un modelo)", e: "La lista fija de todos los pedacitos (tokens) que conoce un modelo, cada uno con su número.", i: "Se arma antes del entrenamiento, pegando las letras que más aparecen juntas en muchísimo texto. Los modelos nuevos de ChatGPT tienen unos 200.000 tokens en su vocabulario." },
   token: { ico: "🧩", t: "Token", e: "Cada pedacito en que la IA corta un texto. Puede ser una palabra, una parte de palabra o un signo.", i: "Las palabras comunes suelen ser un solo token; las raras se parten en varios. Cada token tiene un número en la lista del modelo." },
   contexto: { ico: "🖼️", t: "Contexto", e: "Lo que rodea a una palabra y ayuda a entenderla. «Banco» no significa lo mismo en un parque que junto a «dinero».", i: "Para la IA, el contexto es todo el texto que puede mirar antes de responder." },
   ventana: { ico: "🪟", t: "Ventana de contexto", e: "La cantidad máxima de texto que la IA puede mirar a la vez. Lo que queda fuera, no lo ve.", i: "En una conversación muy larga, la IA puede «olvidar» el principio porque ya no cabe en su ventana." },
@@ -739,7 +788,14 @@ $("tokBotones").innerHTML = TOKENS.map((x, i) => `<button class="btn sec" data-i
 function verTokens(i) {
   const x = TOKENS[i];
   $("tokVista").innerHTML = x.k.map(([p, n], j) => `<span class="token" style="background:${COLORES[j % COLORES.length]}">${p.trim()}<small>${n}</small></span>`).join("");
-  $("tokNota").innerHTML = `<strong>${x.k.length} token${x.k.length === 1 ? "" : "s"}.</strong> ${x.n}`;
+  const letras = [...x.t].length;
+  const palabras = x.t.split(" ").filter(w => /\p{L}/u.test(w)).length;
+  $("tokNota").innerHTML = `<strong>${x.k.length} token${x.k.length === 1 ? "" : "s"}.</strong> ${x.n}
+    <span class="conteo">
+      <span>🔠 Letra por letra: <b>${letras}</b> golpes</span>
+      <span>📚 Palabras enteras: <b>${palabras}</b> golpe${palabras === 1 ? "" : "s"}, si existiera el sello</span>
+      <span class="gana">🧩 Tokens: <b>${x.k.length}</b> golpe${x.k.length === 1 ? "" : "s"}, y nunca falta un sello</span>
+    </span>`;
 }
 $("tokBotones").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) verTokens(+b.dataset.i); });
 $("tokNota").textContent = "Toca un texto para ver cómo lo corta la IA.";
