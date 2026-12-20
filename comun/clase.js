@@ -85,7 +85,12 @@ const Clase = (() => {
     marcarTerminos();
     prepararVentana();
     const caja = document.getElementById("cajaVideo");
-    caja?.querySelector("video").addEventListener("error", () => caja.classList.add("vacio"));
+    const video = caja?.querySelector("video");
+    if (video) {
+      video.addEventListener("error", () => caja.classList.add("vacio"));
+      // Si el error ocurrió antes de este punto (respuesta 404 muy rápida), marcarlo igual
+      if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) caja.classList.add("vacio");
+    }
     document.getElementById("botonSello").addEventListener("click", () => { Pasaporte.sellar(CLASE); actualizar(); });
     actualizar();
   }
