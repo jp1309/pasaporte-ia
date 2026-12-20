@@ -19,7 +19,7 @@ Al terminar la clase, los chicos podrán:
 
 - Abre la página en **Chrome, en una computadora**. La misión 3 usa la voz del navegador y la 4 toca música: revisa que el volumen esté alto.
 - Prueba la misión 3: si en la lista de voces no aparece ninguna en español, Bit hablará con acento en inglés. En Chrome suelen aparecer voces «Google español»; en Edge, voces «Natural».
-- Abre una vez **AutoDraw**, **Blob Opera** y **Which Face Is Real** (botones naranjas de los pasos 4 y 5). Las tres son gratis y no piden cuenta.
+- Abre una vez **AutoDraw**, el **doodle de Bach** y **Which Face Is Real** (botones naranjas de los pasos 4 y 5). Las tres son gratis y no piden cuenta.
 - Ten papel y lápices para el dibujo dictado de la entrada.
 - No hace falta usar ninguna IA de imágenes con cuenta. Si quieres mostrar una, hazlo **con tu cuenta y tú al teclado**: casi todas piden al menos 13 años.
 
@@ -32,18 +32,18 @@ Al terminar la clase, los chicos podrán:
 | 0:07 | ¿Clasificar o crear? | Paso 2 |
 | 0:10 | Del ruido a la imagen | Misión 1 |
 | 0:16 | El pedido es la receta | Paso 3 |
-| 0:18 | Pídeselo bien | Misión 2 |
+| 0:19 | Pídeselo bien | Misión 2 |
 | 0:25 | ¿Cómo aprendió a dibujar? | Paso 4 |
 | 0:28 | Haz hablar a Bit | Misión 3 |
 | 0:34 | El compositor de patrones | Misión 4 |
-| 0:40 | Laboratorio: Blob Opera y caras falsas | Paso 5 |
+| 0:40 | Laboratorio: doodle de Bach y caras falsas | Paso 5 |
 | 0:44 | Caza los errores | Misión 5 |
-| 0:50 | ¿Qué harías? | Misión 6 |
-| 0:54 | En la vida y en el trabajo | Paso 6 |
+| 0:49 | ¿Qué harías? | Misión 6 |
+| 0:53 | En la vida y en el trabajo | Paso 6 |
 | 0:56 | Conversemos | Paso 7 |
 | 0:58 | Reto de la semana y sello | Paso 8 |
 
-Si van atrasados, salta AutoDraw (queda para la casa) y juega solo Blob Opera en el laboratorio. **No recortes** las misiones 2 y 6: son el corazón de la clase.
+Si van atrasados, salta AutoDraw (queda para la casa) y juega solo el doodle de Bach en el laboratorio. **No recortes** las misiones 2 y 6: son el corazón de la clase.
 
 ## Guion minuto a minuto
 
@@ -73,11 +73,15 @@ Cada ronda empieza con puro ruido. Con **«Limpiar un paso»** baja el ruido; cu
 
 > **Di:** «Es como mirar las nubes y ver formas. La IA mira el ruido y, guiada por tu pedido, decide qué forma ver, y la va dibujando.»
 
-### 0:16 – 0:18 · El pedido es la receta (Paso 3)
+### 0:16 – 0:19 · El pedido es la receta (Paso 3)
 
 Lee el pedido flojo y el pedido con receta. Las cinco partes de un buen pedido de imagen: **quién**, **qué hace**, **dónde**, **cuándo** y **estilo**.
 
-### 0:18 – 0:25 · Misión 2 · Pídeselo bien
+Después miren la galería «Mira la diferencia»: cuatro pedidos, cada uno en versión floja (tres intentos) y completa. Pulsen **«Generar otra vez»** dos o tres veces: los flojos cambian cada vez y los completos salen siempre iguales. Pregunta: «¿Qué le faltaba a cada pedido flojo?».
+
+Si sobra un minuto, abran «Más pedidos de la vida real» y que cada uno elija el que más le sirva para el colegio (afiche, tarjeta, logo…).
+
+### 0:19 – 0:25 · Misión 2 · Pídeselo bien
 
 A la izquierda está «la imagen que imaginas». Hay que elegir en las cuatro listas (quién, dónde, cuándo, estilo) y pulsar **«Generar»**. Lo que quede en «no lo digo» lo elige la IA al azar, y la página dice qué eligió.
 
@@ -102,8 +106,9 @@ Recorre las tres tarjetas: mirar miles de millones de imágenes con su descripci
 
 ### 0:28 – 0:34 · Misión 3 · Haz hablar a Bit
 
-Cuatro retos: cambiar el texto por una frase propia, voz de ratón (tono 1.6 o más), voz de gigante (tono 0.4 o menos) y un trabalenguas a velocidad 1.8 o más. Para el trabalenguas sirve «Tres tristes tigres tragaban trigo en un trigal».
+Cuatro retos: hacer que Bit diga otra frase, voz de ratón (tono 1.6 o más), voz de gigante (tono 0.4 o menos) y un trabalenguas a velocidad 1.8 o más. Para el trabalenguas sirve «Tres tristes tigres tragaban trigo en un trigal».
 
+- **Si no suena:** primero sube el volumen. Si el navegador no logra hablar en unos segundos, la página cambia sola a **voces grabadas con IA** (Andrea, Jorge y una computadora antigua) y hay que elegir una de seis frases; los retos funcionan igual. El botón «🎧 ¿No suena? Usar voces grabadas» hace el cambio a mano. Para escribir frases propias, usen Chrome o Edge en una computadora.
 - Si hay varias voces en español, que comparen una «Natural» u «Online» con una antigua. Las primeras son **voces neuronales**, entrenadas escuchando a personas.
 - Lee las dos tarjetas de abajo. La de la **palabra clave de la familia** es de las cosas más útiles de todo el curso: acuérdenla de verdad, en el reto de la semana.
 
@@ -121,15 +126,15 @@ Funciona igual que el mini-ChatGPT de la clase 3: cuenta qué nota sigue a cada 
 
 ### 0:40 – 0:44 · Laboratorio (Paso 5)
 
-**Blob Opera (2 min).** Al arrastrar una mancha hacia arriba o abajo cambia la nota, y hacia adelante o atrás cambia la vocal. Las otras tres armonizan solas. La IA se entrenó con grabaciones de cuatro cantantes de ópera.
+**Doodle de Bach (2 min).** Reemplaza a Blob Opera, que dejó de funcionar. Tarda unos segundos en cargar. Cada uno escribe una melodía de unas ocho notas en el pentagrama y pulsa el botón de armonizar: una IA llamada Coconet, entrenada con 306 corales de Bach, agrega tres voces. Pregunta: «¿Quién compuso esto, tú o la IA?». La respuesta honesta es «los dos»: la melodía es tuya y la armonía la creó la IA con patrones de Bach, como el compositor de la misión 4 pero mucho más grande.
 
 **Which Face Is Real (2 min).** En cada ronda hay una foto real y una cara inventada por una IA (StyleGAN, de 2019). Jueguen cinco rondas. Pistas que todavía funcionan con estas caras: fondos deformes, aretes distintos, orejas raras, dientes y pelo que se funden.
 
 - La página es de dos profesores de la Universidad de Washington. Su menú enlaza a un libro con una palabrota en el título: no hace falta abrirlo.
 
-### 0:44 – 0:50 · Misión 5 · Caza los errores
+### 0:44 – 0:49 · Misión 5 · Caza los errores
 
-Hay seis errores; al tocar cada uno se marca y aparece la explicación.
+Hay seis errores. Se tocan **en el dibujo**: cada uno se marca con un círculo y aparece la explicación. Los botones «❓ Error 1…6» de abajo no los revelan: dan una pista de dónde buscar.
 
 | Error | Dónde |
 |---|---|
@@ -142,7 +147,7 @@ Hay seis errores; al tocar cada uno se marca y aparece la explicación.
 
 > **Idea que deben llevarse:** las IA de hoy ya casi no cometen estos errores. Buscar errores ayuda, pero la defensa de verdad es preguntarse **de dónde viene** la imagen y si una fuente confiable la muestra también.
 
-### 0:50 – 0:54 · Misión 6 · ¿Qué harías?
+### 0:49 – 0:53 · Misión 6 · ¿Qué harías?
 
 Seis situaciones con tres opciones. Respuestas:
 
@@ -155,9 +160,16 @@ Seis situaciones con tres opciones. Respuestas:
 
 > **Di:** «La regla de oro: si algo te da prisa, miedo o rabia, para y verifica antes de actuar o de compartir.»
 
-### 0:54 – 0:56 · En la vida y en el trabajo (Paso 6)
+### 0:53 – 0:56 · En la vida y en el trabajo (Paso 6)
 
-Recorre las cuatro tarjetas y agrega un ejemplo de tu trabajo. Detente en **«Devolver la voz»**: personas con enfermedades que les quitarán el habla graban su voz antes, para que una IA siga hablando como ellas. Es el mismo invento de las estafas, usado para algo hermoso.
+Hay ocho casos reales. No alcanza para todos: elijan dos o tres y búsquenlos juntos (las tarjetas dicen dónde verlos). Sugerencias:
+
+- **Borrar a alguien de una foto:** muéstrales el «Borrador mágico» en tu celular. Es la misión 1 en la vida real: la IA inventa el fondo que falta.
+- **Beckham en nueve idiomas** (2019, campaña «Malaria Must Die»): miren el video. Es un ultrafalso hecho con permiso y para una buena causa.
+- **NostalgIA** (2023): una canción viral con las voces copiadas de Bad Bunny, Justin Bieber y Daddy Yankee, sin permiso. Conecta con la misión 6, caso 5.
+- **«Now and Then» de los Beatles:** ojo con la diferencia. Ahí la IA no inventó la voz de John Lennon: la separó del piano en una grabación vieja.
+
+Agrega un ejemplo de tu trabajo. Detente en **«Devolver la voz»**: es el mismo invento de las estafas, usado para algo hermoso.
 
 Lee el aviso final: la idea, el gusto y la responsabilidad siguen siendo nuestros, y usar IA en un trabajo se dice.
 
@@ -173,7 +185,7 @@ Elige una o dos preguntas. Respuestas orientativas:
 
 - **La palabra clave:** elijan una palabra secreta de la familia para emergencias. Que no esté escrita en el celular.
 - **El dibujo dictado:** cada uno describe un dibujo a otra persona de la casa, y gana quien logra el más parecido con menos palabras.
-- **Extra:** un concierto en Blob Opera, o pedirle a una IA de imágenes, con tu cuenta, el dibujo de la misión 2 que más les gustó.
+- **Extra:** un coro con el doodle de Bach, o pedirle a una IA de imágenes, con tu cuenta, el dibujo de la misión 2 que más les gustó.
 - Con las **seis** misiones logradas se activa **«Sellar mi pasaporte»**.
 - **Adelanto de la clase 5:** «Hoy vimos cómo crea la IA. La próxima vez la usaremos como superpoder: para estudiar, crear y ayudar, sin hacer trampa.»
 
@@ -189,5 +201,6 @@ Elige una o dos preguntas. Respuestas orientativas:
 
 - **Simulaciones:** la difusión de la misión 1, la IA de la misión 2 y el compositor de la misión 4 son simulaciones hechas para aprender. La voz de la misión 3 es la síntesis de voz real del navegador.
 - **Datos:** primeras GAN (Goodfellow y otros, 2014); DALL·E (OpenAI, enero de 2021); DALL·E 2 (abril de 2022); Stable Diffusion (agosto de 2022); clonación de voz con tres segundos de audio (VALL-E, Microsoft, enero de 2023); demandas de las discográficas contra Suno y Udio (junio de 2024); estafa con videollamada falsa en Hong Kong, unos 25 millones de dólares (febrero de 2024), útil como ejemplo para los adultos.
-- **Herramientas externas** (revisadas el 19 de diciembre de 2026): AutoDraw (autodraw.com, Google), Blob Opera (Google Arts & Culture, de David Li), Which Face Is Real (whichfaceisreal.com, Jevin West y Carl Bergstrom, Universidad de Washington).
+- **Casos reales del paso 6:** Malaria No More y Synthesia (Beckham, 2019); NPR y Engadget (Beatles, «Now and Then», Grammy 2025); Spotify Newsroom (DJ Livi, 17 de julio de 2024); Primicias y Genbeta («NostalgIA», noviembre de 2023); blog de YouTube (doblaje automático).
+- **Herramientas externas** (revisadas el 19 de diciembre de 2026): AutoDraw (autodraw.com, Google), doodle de Bach (doodles.google, 2019, modelo Coconet de Google Magenta; reemplaza a Blob Opera, revisado el 20 de diciembre de 2026), Which Face Is Real (whichfaceisreal.com, Jevin West y Carl Bergstrom, Universidad de Washington).
 - **Canciones de la misión 4:** melodías tradicionales o de dominio público, simplificadas a notas de igual duración.
