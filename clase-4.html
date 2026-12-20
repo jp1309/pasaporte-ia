@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 4 · IA que crea</title>
+<link rel="stylesheet" href="comun/estilo.css">
+<style>
+  /* Tarjetas en fila */
+  .flujo { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flujo .tarjeta { box-shadow: none; padding: 16px; }
+  .flujo .grande { font-size: 36px; line-height: 1; }
+  .flujo h3 { margin: 8px 0 4px; font-size: 18px; }
+  .flujo p { font-size: 15px; margin: 0; }
+
+  .tareas { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 4px; }
+  .tareas li.ok { color: var(--verde); font-weight: 700; }
+
+  /* Clasificar o crear */
+  .vs .tarjeta { border-top: 8px solid var(--c); }
+  .formatos { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+  .formatos span { background: var(--blanco); border: 1px solid var(--linea); border-radius: 999px; padding: 4px 12px; font-size: 15px; }
+
+  /* Lienzos */
+  canvas { display: block; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linea); background: #fff; }
+  #lienzoRuido { width: 320px; image-rendering: pixelated; }
+  .ruido-cols { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 720px) { .ruido-cols { grid-template-columns: 1fr; } #lienzoRuido { width: 100%; } }
+  .medidor { height: 12px; background: var(--papel); border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; margin: 6px 0 2px; }
+  .medidor i { display: block; height: 100%; background: var(--morado); transition: width .2s; }
+
+  /* Constructor de pedidos */
+  .pedido-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .pedido-cols { grid-template-columns: 1fr; } }
+  .campo { display: grid; grid-template-columns: 90px 1fr; gap: 8px; align-items: center; margin: 6px 0; }
+  .campo select { width: 100%; }
+  .pedido-texto { background: var(--tinta); color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 700; min-height: 46px; margin: 10px 0; }
+  .etiqueta-lienzo { font-size: 14px; font-weight: 700; color: var(--suave); margin: 0 0 4px; }
+
+  /* Voz */
+  .control { display: grid; grid-template-columns: 110px 1fr 52px; gap: 10px; align-items: center; margin: 8px 0; }
+  .control input[type=range] { width: 100%; }
+  .control output { font-variant-numeric: tabular-nums; font-weight: 700; }
+  textarea { width: 100%; font: inherit; border: 1px solid var(--linea); border-radius: 12px; padding: 10px 12px; min-height: 84px; resize: vertical; }
+
+  /* Música */
+  .canciones { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .canciones label { display: inline-flex; gap: 6px; align-items: center; background: var(--blanco); border: 1px solid var(--linea); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  .rollo { display: grid; grid-template-columns: repeat(16, 1fr); gap: 3px; background: var(--papel); border: 1px solid var(--linea); border-radius: 12px; padding: 8px; margin: 10px 0; }
+  .rollo .col { display: grid; grid-template-rows: repeat(11, 11px); gap: 2px; }
+  .rollo .col i { border-radius: 4px; }
+  .rollo .col.sonando { outline: 2px solid var(--tinta); border-radius: 4px; }
+  .notas-txt { font: 600 15px ui-monospace, Consolas, monospace; color: var(--suave); overflow-wrap: anywhere; }
+
+  /* Caza errores */
+  .escena { position: relative; }
+  .escena svg { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linea); cursor: crosshair; }
+  .hallados { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .hallados span { background: var(--papel); border: 1px dashed var(--linea); border-radius: 999px; padding: 4px 12px; font-size: 15px; }
+  .hallados span.ok { background: var(--verde-claro); border: 1px solid var(--verde); font-weight: 700; }
+
+  /* Situaciones */
+  .situacion { padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  .situacion .ops { display: grid; gap: 6px; margin-top: 8px; }
+  .situacion .ops button { text-align: left; font: inherit; background: var(--blanco); border: 2px solid var(--linea); border-radius: 12px; padding: 8px 12px; cursor: pointer; }
+  .situacion .ops button:hover:not(:disabled) { border-color: var(--azul); }
+  .situacion .ops button:disabled { cursor: default; color: inherit; }
+  .situacion .ops button.bien { border-color: var(--verde); background: var(--verde-claro); }
+  .situacion .ops button.malo { border-color: var(--rojo); background: var(--rojo-claro); }
+
+  /* Herramientas externas */
+  .externa { border: 2px dashed var(--naranja); box-shadow: none; }
+  .externa h3 { margin-top: 0; }
+  .externa ol { padding-left: 22px; }
+  .externa .btn { margin: 4px 0 10px; }
+
+  .secreta summary { cursor: pointer; font-weight: 700; color: var(--azul); }
+  .secreta canvas { margin-top: 10px; width: 360px; }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="index.html">🛂 Pasaporte de <span>IA</span></a>
+    <span style="color:var(--suave)">› Clase 4</span>
+    <div class="espaciador"></div>
+    <a href="#diccionario" style="font-weight:700;text-decoration:none">📖 Diccionario</a>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="hero">
+    <span class="num">CLASE 4 DE 6</span>
+    <h1>🎨 IA que crea</h1>
+    <p class="intro">En la clase 3 viste cómo una IA escribe adivinando la siguiente palabra. Hoy verás IA que <strong>dibuja, habla y compone música</strong>:
+      cómo funciona, cómo pedirle bien las cosas y cómo darte cuenta de que algo fue hecho por una máquina.</p>
+    <div class="chips" id="chips"></div>
+    <details class="plan-hora">
+      <summary>🕐 Plan de la hora (60 minutos)</summary>
+      <ol>
+        <li>Juego de entrada: el dibujo dictado · 2 min</li>
+        <li>Video de Bit · 5 min</li>
+        <li>¿Clasificar o crear? · 3 min</li>
+        <li>Misión 1: del ruido a la imagen · 6 min</li>
+        <li>El pedido es la receta · 2 min</li>
+        <li>Misión 2: pídeselo bien · 7 min</li>
+        <li>¿Cómo aprendió a dibujar? · 3 min</li>
+        <li>Misión 3: haz hablar a Bit · 6 min</li>
+        <li>Misión 4: el compositor de patrones · 6 min</li>
+        <li>Laboratorio: ópera de manchas y caras falsas · 4 min</li>
+        <li>Misión 5: caza los errores · 6 min</li>
+        <li>Misión 6: ¿qué harías? · 4 min</li>
+        <li>En la vida y en el trabajo · 2 min</li>
+        <li>Conversemos · 2 min</li>
+        <li>Reto de la semana y sello · 2 min</li>
+      </ol>
+      <p style="margin:6px 0 0;font-size:14px;color:var(--suave)">Las palabras con <button type="button" class="term" data-t="generativa">subrayado de puntos</button> se pueden tocar: abren su explicación en el diccionario.</p>
+    </details>
+    <details class="secreta plan-hora">
+      <summary>🙈 Imagen secreta para el juego de entrada (solo la mira quien describe)</summary>
+      <p style="margin:8px 0 0">Describe esta imagen con palabras, sin mostrarla. Quien escucha la dibuja en un papel. Después compárenlas: ¿qué detalle faltó decir?</p>
+      <canvas id="lienzoSecreto" width="360" height="240"></canvas>
+    </details>
+  </section>
+
+  <!-- Paso 1: video -->
+  <section class="bloque">
+    <span class="paso">Paso 1 · Video</span><span class="tiempo">5 min</span>
+    <h2>🎬 Mira el video</h2>
+    <div class="video" id="cajaVideo">
+      <video src="videos/clase-4.mp4" poster="videos/clase-4-poster.jpg" controls preload="metadata"></video>
+      <div class="sin-video"><div><div style="font-size:48px">🎬</div>
+        <strong>El video de esta clase está en preparación.</strong><br>Cuando esté listo, aparecerá aquí.</div></div>
+    </div>
+  </section>
+
+  <!-- Paso 2: clasificar o crear -->
+  <section class="bloque">
+    <span class="paso">Paso 2 · La gran idea</span><span class="tiempo">3 min</span>
+    <h2>🔀 ¿Clasificar o crear?</h2>
+    <p class="intro">Hasta ahora viste dos tipos de IA. La de la clase 2 miraba una foto y decía qué era. La de la clase 3 escribía textos nuevos.
+      A la que crea cosas nuevas se le llama [[IA generativa|generativa]].</p>
+    <div class="rejilla dos vs">
+      <div class="tarjeta" style="--c:var(--azul)">
+        <h3>🍎 IA que clasifica</h3>
+        <p>Recibe algo y lo pone en una caja: «esto es una manzana», «este correo es basura», «esta cara es la de mamá».</p>
+        <p style="margin:0"><strong>Entra:</strong> una foto 🖼️ · <strong>Sale:</strong> una palabra 🏷️</p>
+      </div>
+      <div class="tarjeta" style="--c:var(--morado)">
+        <h3>✨ IA que crea</h3>
+        <p>Recibe un pedido y produce algo que no existía: un texto, un dibujo, una voz o una canción.</p>
+        <p style="margin:0"><strong>Entra:</strong> unas palabras ⌨️ · <strong>Sale:</strong> una imagen, un sonido o un texto 🎨</p>
+      </div>
+    </div>
+    <div class="formatos">
+      <span>📝 Textos</span><span>🖼️ Imágenes</span><span>🗣️ Voces</span><span>🎵 Música</span><span>🎬 Videos</span><span>💻 Programas</span>
+    </div>
+    <p class="aviso info" style="margin-top:16px">🧠 El truco es el mismo de siempre: aprende [[patrones|patron]] de millones de ejemplos y produce algo nuevo que se parece a ellos.
+      No pega pedazos de imágenes guardadas: arma cada [[píxel|pixel]] desde cero.</p>
+  </section>
+
+  <!-- Misión 1: difusión -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mRuido">
+      <span class="estado-mision">Misión 1</span>
+      <h2>🌫️ Del ruido a la imagen <span class="tiempo">6 min</span></h2>
+      <p>Las IA que dibujan usan un método llamado [[difusión|difusion]]. Empiezan con una imagen de puro [[ruido]], como la nieve de un televisor viejo,
+        y la van <strong>limpiando paso a paso</strong>. Primero aparecen las manchas grandes de color y al final los detalles.</p>
+      <p><strong>Tu misión:</strong> adivina qué dibujo está saliendo del ruido. Mientras menos pasos de limpieza necesites, más puntos ganas. Acierta tres dibujos.</p>
+      <div class="ruido-cols">
+        <div>
+          <canvas id="lienzoRuido" width="16" height="16" aria-label="Imagen que sale del ruido"></canvas>
+          <div class="medidor"><i id="medidorRuido" style="width:100%"></i></div>
+          <p style="margin:0;font-size:14px;color:var(--suave)" id="textoRuido">Ruido: 100 %</p>
+        </div>
+        <div>
+          <p style="margin-top:0"><button class="btn" id="limpiar">🧽 Limpiar un paso</button></p>
+          <p style="margin:0 0 6px"><strong>¿Qué es?</strong></p>
+          <div class="opciones" id="opcionesRuido"></div>
+          <div id="salidaRuido"></div>
+          <p id="marcadorRuido" style="font-weight:700"></p>
+        </div>
+      </div>
+      <div id="mismoRuido" class="oculto">
+        <h3 style="margin-top:18px">🎲 El mismo ruido, otro pedido</h3>
+        <p>Una IA real no tiene un dibujo escondido debajo del ruido: lo va inventando en cada paso, guiada por tu pedido.
+          Con el <strong>mismo</strong> ruido de partida, un pedido distinto termina en otra imagen. Pruébalo:</p>
+        <div class="opciones" id="pedidosRuido"></div>
+      </div>
+      <p style="font-size:14px;color:var(--suave);margin:8px 0 0">Simulación para entender la idea: aquí el dibujo ya existe y solo se le quita el ruido. Una IA real calcula cada paso con su red neuronal.</p>
+    </div>
+  </section>
+
+  <!-- Paso 3: el pedido -->
+  <section class="bloque">
+    <span class="paso">Paso 3 · Cómo se le pide</span><span class="tiempo">2 min</span>
+    <h2>📝 El pedido es la receta</h2>
+    <p class="intro">Lo que le escribes a una IA para que cree algo se llama [[pedido o prompt|prompt]]. La IA no sabe lo que imaginas:
+      solo sabe lo que escribiste. Y lo que no dijiste, <strong>lo decide ella</strong>, al azar.</p>
+    <div class="rejilla dos">
+      <div class="tarjeta" style="box-shadow:none">
+        <h3 style="margin-top:0">😐 Pedido flojo</h3>
+        <p style="margin:0">«Un perro.»<br><span style="color:var(--suave)">¿Grande o chico? ¿Dónde? ¿Foto o dibujo? Todo eso lo inventa la IA.</span></p>
+      </div>
+      <div class="tarjeta" style="box-shadow:none">
+        <h3 style="margin-top:0">🤩 Pedido con receta</h3>
+        <p style="margin:0">«Un perro salchicha <strong>(quién)</strong> corriendo <strong>(qué hace)</strong> en una playa <strong>(dónde)</strong> al atardecer <strong>(cuándo)</strong>,
+          dibujado con acuarela <strong>([[estilo]])</strong>.»</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misión 2: constructor de pedidos -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mPedido">
+      <span class="estado-mision">Misión 2</span>
+      <h2>🧑‍🍳 Pídeselo bien <span class="tiempo">7 min</span></h2>
+      <p>A la izquierda está la imagen que tienes en la cabeza. Arma el pedido para que esta IA de juguete la dibuje igualita.
+        Lo que dejes en «no lo digo» lo elegirá ella al azar. Logra tres imágenes.</p>
+      <div class="pedido-cols">
+        <div>
+          <p class="etiqueta-lienzo" id="tituloReto">Reto 1 de 3 · La imagen que imaginas</p>
+          <canvas id="lienzoMeta" width="360" height="240"></canvas>
+          <p class="etiqueta-lienzo" style="margin-top:12px">Lo que dibujó la IA</p>
+          <canvas id="lienzoIA" width="360" height="240"></canvas>
+        </div>
+        <div>
+          <div id="campos"></div>
+          <div class="pedido-texto" id="pedidoTexto"></div>
+          <button class="btn naranja" id="generar">🎨 Generar</button>
+          <div id="salidaPedido"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paso 4: cómo aprendió -->
+  <section class="bloque">
+    <span class="paso">Paso 4 · La escuela de la IA que dibuja</span><span class="tiempo">3 min</span>
+    <h2>🏫 ¿Cómo aprendió a dibujar?</h2>
+    <div class="flujo">
+      <div class="tarjeta"><div class="grande">🖼️</div><h3>1. Mirar muchísimo</h3>
+        <p>Miles de millones de imágenes de internet, cada una con su descripción: «gato naranja durmiendo en un sofá». Así aprende qué palabras van con qué formas y colores.</p></div>
+      <div class="tarjeta"><div class="grande">🧽</div><h3>2. Practicar la limpieza</h3>
+        <p>Le ensucian una foto con ruido, poco a poco, y la IA practica el camino de vuelta: quitar el ruido. Se equivoca, corrige sus [[parámetros|parametro]] y repite.</p></div>
+      <div class="tarjeta"><div class="grande">✨</div><h3>3. Crear</h3>
+        <p>Cuando ya sabe limpiar, le dan ruido puro y tu pedido. Lo limpia paso a paso, como en la misión 1, y aparece una imagen que nunca existió.</p></div>
+    </div>
+    <div class="rejilla dos">
+      <div class="tarjeta" style="box-shadow:none"><h3 style="margin-top:0">📅 Una historia muy rápida</h3>
+        <ul class="lista-limpia" style="margin:0">
+          <li><strong>2014:</strong> las primeras IA que inventan caras, borrosas y pequeñas.</li>
+          <li><strong>2021:</strong> DALL·E, de OpenAI, dibuja lo que le escribes.</li>
+          <li><strong>2022:</strong> DALL·E 2, Midjourney y Stable Diffusion: cualquiera puede crear imágenes.</li>
+          <li><strong>Hoy:</strong> también voces, canciones y videos.</li>
+        </ul></div>
+      <div class="tarjeta externa"><h3>✏️ Prueba: ¿AutoDraw crea?</h3>
+        <p>En <strong>AutoDraw</strong>, de Google, haces un garabato y te ofrece dibujos bonitos. Pruébalo con un garabato de un gato.</p>
+        <a class="btn naranja" href="https://www.autodraw.com/" target="_blank" rel="noopener">Abrir AutoDraw ↗</a>
+        <details class="pista-resp"><summary>¿Es IA que crea o que clasifica?</summary>
+          <p style="margin:6px 0 0">¡Clasifica! Adivina qué quisiste dibujar, como la IA de frutas de la clase 2, y te muestra dibujos que hicieron artistas. No inventa ninguno.</p></details>
+      </div>
+    </div>
+    <p class="aviso info">🎨 Esas imágenes de internet las hicieron personas: fotógrafos, pintores, ilustradores. Muchos no dieron permiso para que una IA aprendiera de su trabajo.
+      ¿Es justo? Es un debate abierto, y lo veremos en la clase 6.</p>
+  </section>
+
+  <!-- Misión 3: voz -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mVoz">
+      <span class="estado-mision">Misión 3</span>
+      <h2>🗣️ Haz hablar a Bit <span class="tiempo">6 min</span></h2>
+      <p>Tu navegador trae una [[voz sintética|sintesis]]: convierte texto en voz. Escribe algo, elige una voz y juega con el tono y la velocidad.</p>
+      <div class="rejilla dos" style="align-items:start">
+        <div>
+          <textarea id="textoVoz" aria-label="Texto para leer">Hola, soy Bit. Vivo en un celular y hoy aprendí a hablar.</textarea>
+          <div class="control"><label for="voces">Voz</label><select id="voces" style="grid-column: span 2"></select></div>
+          <div class="control"><label for="tono">Tono</label><input type="range" id="tono" min="0" max="2" step="0.1" value="1"><output id="tonoVal">1</output></div>
+          <div class="control"><label for="velocidad">Velocidad</label><input type="range" id="velocidad" min="0.5" max="2" step="0.1" value="1"><output id="velVal">1</output></div>
+          <p><button class="btn naranja" id="hablar">🔊 Hablar</button> <button class="btn sec" id="parar">⏹ Parar</button></p>
+          <div id="avisoVoz"></div>
+        </div>
+        <div>
+          <p style="margin-top:0"><strong>Retos:</strong></p>
+          <ul class="tareas" id="vozTareas"></ul>
+          <p style="font-size:15px;color:var(--suave)">💡 Compara voces: las que dicen «Natural» u «Online» son [[voces neuronales|neuronal]], hechas con IA moderna. Las demás son más antiguas y suenan a robot.</p>
+        </div>
+      </div>
+      <div class="rejilla dos" style="margin-top:12px">
+        <div class="tarjeta" style="box-shadow:none"><h3 style="margin-top:0">🎙️ Las voces de IA de hoy</h3>
+          <p style="margin:0">Aprendieron escuchando miles de horas de personas hablando. Ya respiran, hacen pausas y ponen emoción. Algunas pueden
+            [[copiar la voz|clonacion]] de alguien con escuchar <strong>solo unos segundos</strong> de grabación.</p></div>
+        <div class="tarjeta" style="box-shadow:none;border:2px solid var(--rojo)"><h3 style="margin-top:0">🚨 La palabra clave de la familia</h3>
+          <p style="margin:0">Hay estafadores que copian la voz de un familiar y llaman pidiendo dinero urgente. Acuerden en casa una <strong>palabra secreta</strong>:
+            si alguien llama con una emergencia y no la sabe, se cuelga y se llama de vuelta al número de siempre.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misión 4: música -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mMusica">
+      <span class="estado-mision">Misión 4</span>
+      <h2>🎵 El compositor de patrones <span class="tiempo">6 min</span></h2>
+      <p>¿Te acuerdas del mini-ChatGPT de la clase 3? Este hace lo mismo, pero con <strong>notas</strong>: cuenta qué nota suele venir después de cada nota
+        y compone sorteando la siguiente. Elige de qué canciones aprende.</p>
+      <div class="canciones" id="canciones"></div>
+      <p><button class="btn sec" id="oirOriginal">▶️ Escuchar las canciones elegidas</button>
+        <button class="btn naranja" id="componer">🎼 Componer una melodía nueva</button>
+        <button class="btn sec" id="oirNueva" disabled>🔁 Volver a escuchar</button></p>
+      <div class="rollo" id="rollo" aria-label="Notas de la melodía"></div>
+      <p class="notas-txt" id="notasTxt"></p>
+      <ul class="tareas" id="musicaTareas"></ul>
+      <div id="salidaMusica"></div>
+      <p style="font-size:15px;color:var(--suave);margin:8px 0 0">Las IA de música de hoy, como Suno o Udio, hacen canciones completas con voz e instrumentos. Aprendieron de millones de grabaciones,
+        y por eso varias discográficas las demandaron en 2024.</p>
+    </div>
+  </section>
+
+  <!-- Paso 5: laboratorio -->
+  <section class="bloque">
+    <span class="paso">Paso 5 · Laboratorio</span><span class="tiempo">4 min</span>
+    <h2>🔬 Dos experimentos de verdad</h2>
+    <p class="intro">Dos páginas gratis, sin crear cuenta. Funcionan mejor en una computadora y con el volumen alto.</p>
+    <div class="rejilla dos" style="align-items:start">
+      <div class="tarjeta externa">
+        <h3>🎤 Blob Opera · 2 min</h3>
+        <p>Cuatro manchas que cantan ópera. Su voz la crea una IA entrenada con grabaciones de cuatro cantantes de ópera de verdad.</p>
+        <a class="btn naranja" href="https://artsandculture.google.com/experiment/blob-opera/AAHWrq360NcGbw" target="_blank" rel="noopener">Abrir Blob Opera ↗</a>
+        <ol style="margin:0">
+          <li>Pulsa <strong>Play game</strong>.</li>
+          <li>Arrastra una mancha <strong>hacia arriba o abajo</strong>: cambia la nota. Hacia adelante o atrás: cambia la vocal.</li>
+          <li>Mueve una sola: ¡las otras tres la acompañan con armonía solas!</li>
+        </ol>
+      </div>
+      <div class="tarjeta externa">
+        <h3>🧑 ¿Cuál cara es real? · 2 min</h3>
+        <p>La página muestra dos caras: una es una foto de una persona y la otra la inventó una IA. Toca la que creas real.</p>
+        <a class="btn naranja" href="https://www.whichfaceisreal.com/" target="_blank" rel="noopener">Abrir Which Face Is Real ↗</a>
+        <ol style="margin:0">
+          <li>Jueguen cinco rondas y lleven la cuenta de aciertos.</li>
+          <li>Busquen pistas: el fondo, las orejas, los aretes, el pelo, los dientes.</li>
+          <li>Estas caras falsas son de 2019. Las IA de hoy son mucho mejores.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Misión 5: caza errores -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mErrores">
+      <span class="estado-mision">Misión 5</span>
+      <h2>🔍 Caza los errores <span class="tiempo">6 min</span></h2>
+      <p>Las IA que dibujan cometen errores típicos, porque aprenden cómo se <strong>ven</strong> las cosas, no cómo <strong>funcionan</strong>.
+        En esta ilustración hay <strong>seis errores de IA</strong>. Toca cada uno.</p>
+      <div class="escena" id="escena"></div>
+      <div class="hallados" id="hallados"></div>
+      <div id="salidaErrores"></div>
+      <details class="pista-resp"><summary>Necesito una pista</summary>
+        <p style="margin:6px 0 0">Cuenta: dedos, lentes de los anteojos, colas. Lee: el letrero y el reloj. Y fíjate hacia dónde está el sol y hacia dónde van las sombras.</p></details>
+      <p style="font-size:14px;color:var(--suave);margin:8px 0 0">Ilustración hecha para el juego, con los errores que más se veían en las imágenes de IA.</p>
+    </div>
+  </section>
+
+  <!-- Misión 6: qué harías -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mSituaciones">
+      <span class="estado-mision">Misión 6</span>
+      <h2>🤔 ¿Qué harías? <span class="tiempo">4 min</span></h2>
+      <p>Hoy es facilísimo crear un audio, una foto o un video falso. A eso se le llama [[ultrafalso o deepfake|deepfake]]. Elige qué harías en cada caso.</p>
+      <div id="situaciones"></div>
+      <div id="resSituaciones"></div>
+    </div>
+  </section>
+
+  <!-- Paso 6: vida y trabajo -->
+  <section class="bloque">
+    <span class="paso">Paso 6 · En la vida y en el trabajo</span><span class="tiempo">2 min</span>
+    <h2>💼 ¿Para qué se usa?</h2>
+    <div class="flujo">
+      <div class="tarjeta"><div class="grande">🏠</div><h3>Ver antes de hacer</h3><p>Arquitectos y diseñadores muestran cómo quedaría una casa, un afiche o un producto antes de fabricarlo.</p></div>
+      <div class="tarjeta"><div class="grande">🌎</div><h3>Doblaje y traducción</h3><p>Un video traducido a otro idioma, con la voz original de quien habla.</p></div>
+      <div class="tarjeta"><div class="grande">💙</div><h3>Devolver la voz</h3><p>Personas con enfermedades que les quitarán el habla graban su voz antes, para que una IA siga hablando como ellas.</p></div>
+      <div class="tarjeta"><div class="grande">📚</div><h3>Aprender</h3><p>Ilustrar un cuento, crear un mapa para una exposición o escuchar un tema leído en voz alta.</p></div>
+    </div>
+    <p class="aviso info">🧭 Lo que sigue siendo tuyo: la idea, el gusto para elegir y la responsabilidad. Si usas IA en un trabajo, dilo, y di qué parte es tuya. A eso le llaman
+      ser [[transparente]]. Algunas imágenes traen además una [[marca de agua invisible|marca]] que delata que las hizo una IA.</p>
+  </section>
+
+  <!-- Conversemos -->
+  <section class="bloque">
+    <span class="paso">Paso 7 · Conversemos</span><span class="tiempo">2 min</span>
+    <h2>🗣️ Conversemos</h2>
+    <div class="tarjeta narrow">
+      <ol class="lista-limpia">
+        <li>Si una IA dibuja con tu pedido, ¿quién es el [[autor]] del dibujo: tú, la IA o la empresa?</li>
+        <li>¿Está bien que una IA aprenda de los dibujos de un artista sin pedirle permiso?</li>
+        <li>¿Por qué un video falso puede hacer daño aunque sea «una broma»?</li>
+        <li>Si una IA compone una canción que te emociona, ¿eso es arte?</li>
+        <li>¿Qué cosa creativa nunca le dejarías hacer a una IA?</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Reto y sello -->
+  <section class="bloque">
+    <span class="paso">Paso 8 · Para la semana</span><span class="tiempo">2 min</span>
+    <h2>🎯 Reto de la semana</h2>
+    <div class="rejilla dos">
+      <div class="tarjeta">
+        <h3>La palabra clave + el dibujo dictado</h3>
+        <p><strong>1. La palabra clave:</strong> en familia, elijan una palabra secreta para emergencias. No la escriban en el celular ni la cuenten a nadie más.</p>
+        <p><strong>2. El dibujo dictado:</strong> que cada uno describa un dibujo a otra persona de la casa, que lo dibuja sin mirar. Gana quien logre el dibujo más parecido
+          con <strong>menos palabras</strong>. ¡Eso es escribir buenos pedidos!</p>
+        <p><strong>Extra, con un adulto:</strong> hagan un pequeño concierto en Blob Opera, o pídanle a una IA de imágenes, con la cuenta de un adulto, el dibujo de la misión 2
+          que más les gustó. ¿Salió como lo imaginaban?</p>
+        <p style="font-size:15px;color:var(--suave);margin:0">Las herramientas que crean imágenes y voces suelen pedir al menos 13 años. Úsenlas acompañados, y nunca con fotos o voces de otras personas sin su permiso.</p>
+      </div>
+      <div class="tarjeta grande-sello">
+        <h3>🛂 Sella tu pasaporte</h3>
+        <div class="sello" id="selloClase"><div><span class="ico">·</span>Clase 4</div></div>
+        <p id="textoSello" style="margin:0;color:var(--suave)"></p>
+        <button class="btn verde" id="botonSello" disabled>Sellar mi pasaporte</button>
+        <a href="index.html">Volver a las puertas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diccionario -->
+  <section class="bloque" id="diccionario">
+    <span class="paso">Para consultar</span>
+    <h2>📖 Diccionario de la clase</h2>
+    <p class="intro">Todas las palabras nuevas de hoy. Toca una para ver qué significa.</p>
+    <div class="diccionario" id="listaDicc"></div>
+  </section>
+</main>
+
+<footer class="contenedor">Clase 4 · Curso familiar de IA. Las demostraciones de la página son simulaciones hechas para aprender.</footer>
+
+<script src="comun/pasaporte.js"></script>
+<script src="comun/clase.js"></script>
+<script>
+const CLASE = "clase-4";
+
+/* ---------- Diccionario ---------- */
+const DICC = {
+  generativa: { ico: "✨", t: "IA generativa", e: "IA que crea cosas nuevas: textos, imágenes, voces, música o videos.", i: "ChatGPT es IA generativa de texto. Las que dibujan, como DALL·E o Midjourney, son IA generativa de imágenes." },
+  patron: { ico: "🔁", t: "Patrón", e: "Algo que se repite y permite adivinar o imitar: los gatos tienen orejas puntiagudas, el cielo suele ir arriba.", i: "Una IA que dibuja aprende millones de patrones de forma, color y estilo, y los combina de maneras nuevas." },
+  pixel: { ico: "🟦", t: "Píxel", e: "Cada cuadradito de color que forma una imagen digital.", i: "Una foto de celular tiene millones de píxeles, y cada uno se guarda como tres números: cuánto rojo, verde y azul tiene." },
+  ruido: { ico: "🌫️", t: "Ruido", e: "Puntos de colores al azar, sin ningún dibujo, como la nieve de un televisor sin señal.", i: "En la difusión, el ruido es el punto de partida: un montón de píxeles sorteados que la IA va ordenando." },
+  difusion: { ico: "🧽", t: "Difusión", e: "Método con el que muchas IA dibujan: parten de ruido y lo limpian paso a paso hasta que aparece una imagen.", i: "Para aprender, se ensucian fotos de verdad con ruido y la IA practica el camino de vuelta. La usan Stable Diffusion y DALL·E 3, entre otras." },
+  prompt: { ico: "⌨️", t: "Pedido (prompt)", e: "Lo que le escribes a una IA para que cree algo.", i: "Un buen pedido de imagen dice quién, qué hace, dónde, cuándo y en qué estilo. Lo que no dices, la IA lo decide sola." },
+  estilo: { ico: "🖌️", t: "Estilo", e: "La manera en que está hecha una imagen: foto, acuarela, lápiz, dibujo animado, píxeles…", i: "Pedir «al estilo de» un artista vivo es un tema delicado: su estilo es parte de su trabajo." },
+  parametro: { ico: "🎚️", t: "Parámetro", e: "Cada uno de los números que la IA ajusta al entrenar. Es otro nombre para los pesos de la clase 2.", i: "Stable Diffusion, una IA de imágenes de 2022, tenía cerca de mil millones de parámetros." },
+  sintesis: { ico: "🔊", t: "Voz sintética", e: "Una voz creada por una computadora a partir de un texto.", i: "También se llama «texto a voz». Las primeras, de hace décadas, sonaban a robot; las de hoy son difíciles de distinguir de una persona." },
+  neuronal: { ico: "🧠", t: "Voz neuronal", e: "Una voz sintética hecha con una red neuronal que aprendió escuchando a personas de verdad.", i: "Por eso suena natural: aprendió dónde se respira, qué palabras se alargan y cómo sube el tono en una pregunta." },
+  clonacion: { ico: "🧬", t: "Clonar una voz", e: "Hacer que una IA hable con la voz de una persona real, usando grabaciones suyas.", i: "Algunos sistemas necesitan solo unos segundos de audio. Sirve para devolverle la voz a quien la perdió, pero también para estafas." },
+  deepfake: { ico: "🎭", t: "Ultrafalso (deepfake)", e: "Un video, foto o audio falso hecho con IA para que parezca que una persona real dijo o hizo algo.", i: "La palabra mezcla «deep learning» (aprendizaje profundo) y «fake» (falso). Hacer uno de otra persona sin permiso puede ser un delito." },
+  marca: { ico: "💧", t: "Marca de agua invisible", e: "Una señal escondida dentro de una imagen o un audio que indica que lo hizo una IA.", i: "Google la llama SynthID. Hay además «credenciales de contenido» que guardan quién creó un archivo y cómo. No todas las IA las usan." },
+  autor: { ico: "©️", t: "Derechos de autor", e: "Las reglas que protegen a quien crea algo: un dibujo, una foto, una canción o un libro.", i: "En muchos países, una imagen hecha solo por una IA no tiene autor protegido. Y hay juicios para decidir si las empresas podían entrenar con obras ajenas." },
+  transparente: { ico: "🪟", t: "Ser transparente", e: "Contar con claridad cómo hiciste algo, por ejemplo que usaste IA y para qué parte.", i: "Muchas escuelas y empresas ya piden decir cuándo se usó IA en un trabajo." }
+};
+
+const MISIONES = [
+  { id: "ruido", nombre: "Del ruido a la imagen", caja: "mRuido" },
+  { id: "pedido", nombre: "Pídeselo bien", caja: "mPedido" },
+  { id: "voz", nombre: "Haz hablar a Bit", caja: "mVoz" },
+  { id: "musica", nombre: "El compositor de patrones", caja: "mMusica" },
+  { id: "errores", nombre: "Caza los errores", caja: "mErrores" },
+  { id: "situaciones", nombre: "¿Qué harías?", caja: "mSituaciones" }
+];
+const lograr = Clase.lograr;
+Clase.iniciar({ clase: CLASE, icono: "🎨", misiones: MISIONES, diccionario: DICC });
+
+/* ---------- Utilidades ---------- */
+const $ = id => document.getElementById(id);
+// Números al azar repetibles (misma semilla, mismo resultado)
+function rng(semilla) {
+  let a = semilla >>> 0;
+  return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const azar = lista => lista[Math.floor(Math.random() * lista.length)];
+function pintarTareas(id, lista, hechas) {
+  $(id).innerHTML = lista.map(t => `<li class="${hechas[t.id] ? "ok" : ""}">${hechas[t.id] ? "✅" : "⬜"} ${t.txt}</li>`).join("");
+}
+
+/* ---------- Misión 1: del ruido a la imagen ---------- */
+const COLORES_PX = { ".": [223, 233, 255], K: [40, 40, 50], O: [242, 155, 56], G: [62, 170, 90], P: [240, 130, 160], W: [255, 255, 255],
+  R: [214, 69, 69], C: [120, 90, 70], Y: [250, 214, 110], B: [70, 120, 220], D: [140, 90, 50], L: [120, 200, 110], N: [130, 85, 45], M: [90, 150, 70] };
+const DIBUJOS = {
+  gato: ["................", "..K..........K..", "..KK........KK..", "..KOK......KOK..", "..KOOKKKKKKOOK..", "..KOOOOOOOOOOK..", ".KOOOOOOOOOOOOK.", ".KOOGGOOOOGGOOK.",
+         ".KOOGKOOOOGKOOK.", ".KOOOOOOOOOOOOK.", ".KOOOOOPPOOOOOK.", ".KWOOOKKKKOOOWK.", "..KOOOOKKOOOOK..", "...KOOOOOOOOK...", "....KKKKKKKK....", "................"],
+  casa: ["................", ".......RR.......", "......RRRR...CC.", ".....RRRRRR..CC.", "....RRRRRRRR.CC.", "...RRRRRRRRRRCC.", "..RRRRRRRRRRRRR.", "...YYYYYYYYYYY..",
+         "...YBBYYYYYBBY..", "...YBBYYYYYBBY..", "...YYYYYDDYYYY..", "...YYYYYDDYYYY..", "...YYYYYDDYYYY..", "GGGGGGGGGGGGGGGG", "GGGGGGGGGGGGGGGG", "................"],
+  cohete: [".......RR.......", "......RWWR......", "......WWWW......", ".....WWWWWW.....", ".....WWBBWW.....", ".....WBBBBW.....", ".....WBBBBW.....", ".....WWBBWW.....",
+           ".....WWWWWW.....", "....RWWWWWWR....", "...RRWWWWWWRR...", "...RR.WWWW.RR...", "...R..OYYO..R...", ".......YO.......", "......O..O......", "................"],
+  arbol: ["................", "......GGGG......", "....GGGGGGGG....", "...GGGGLGGGGG...", "..GGGLGGGGGLGG..", "..GGGGGGGGGGGG..", ".GGGLGGGGGGGGGG.", ".GGGGGGGLGGGGGG.",
+          "..GGGGGGGGGGGG..", "...GGGGGGGGGG...", ".....GGNNGG.....", ".......NN.......", ".......NN.......", "......NNNN......", "...MMMMMMMMMM...", "................"],
+  pez: ["................", "................", ".......BBB......", ".....BBBBBB.....", "...BBBBBBBBB..B.", "..BBWKBBBBBBBBB.", ".BBBKKBBBBBBBB..", "BBBBBBBBBBBBBB..",
+        ".BBBBBBBBBBBBB..", "..BBBBBBBBBBBBB.", "...BBBBBBBBB..B.", ".....BBBBBB.....", ".......BBB......", "................", "................", "................"]
+};
+const NOMBRES = { gato: "🐱 Gato", casa: "🏠 Casa", cohete: "🚀 Cohete", arbol: "🌳 Árbol", pez: "🐟 Pez" };
+const PASOS = 10;
+// Cada dibujo como 16 × 16 colores
+function pixeles(nombre) {
+  return DIBUJOS[nombre].flatMap(fila => fila.padEnd(16, ".").slice(0, 16).split("").map(c => COLORES_PX[c] || COLORES_PX["."]));
+}
+// Promedio por bloques: al principio solo se ven manchas grandes
+function bloques(px, tam) {
+  if (tam === 1) return px;
+  const out = new Array(256);
+  for (let by = 0; by < 16; by += tam) for (let bx = 0; bx < 16; bx += tam) {
+    const s = [0, 0, 0];
+    for (let y = by; y < by + tam; y++) for (let x = bx; x < bx + tam; x++) { const c = px[y * 16 + x]; s[0] += c[0]; s[1] += c[1]; s[2] += c[2]; }
+    const m = s.map(v => v / (tam * tam));
+    for (let y = by; y < by + tam; y++) for (let x = bx; x < bx + tam; x++) out[y * 16 + x] = m;
+  }
+  return out;
+}
+function ruidoBase(semilla) { const r = rng(semilla); return Array.from({ length: 256 }, () => [r() * 255, r() * 255, r() * 255]); }
+function pintarRuido(nombre, paso, ruido) {
+  const ctx = $("lienzoRuido").getContext("2d"), img = ctx.createImageData(16, 16);
+  const tam = paso <= 2 ? 4 : paso <= 5 ? 2 : 1;
+  const meta = bloques(pixeles(nombre), tam), a = Math.pow(1 - paso / PASOS, 2.2);
+  for (let i = 0; i < 256; i++) for (let k = 0; k < 3; k++) img.data[i * 4 + k] = meta[i][k] * (1 - a) + ruido[i][k] * a;
+  for (let i = 0; i < 256; i++) img.data[i * 4 + 3] = 255;
+  ctx.putImageData(img, 0, 0);
+  $("medidorRuido").style.width = `${a * 100}%`;
+  $("textoRuido").textContent = `Ruido: ${Math.round(a * 100)} % · Paso ${paso} de ${PASOS}`;
+}
+const ORDEN = ["cohete", "gato", "arbol", "pez", "casa"];
+let ronda = 0, paso = 0, aciertos = 0, puntos = 0, resuelta = false, semillaRonda = 11;
+let ruidoActual = ruidoBase(semillaRonda);
+function nuevaRonda() {
+  const nombre = ORDEN[ronda % ORDEN.length];
+  paso = 0; resuelta = false; semillaRonda = 11 + ronda * 7; ruidoActual = ruidoBase(semillaRonda);
+  const otras = Object.keys(DIBUJOS).filter(n => n !== nombre).sort(() => Math.random() - .5).slice(0, 3);
+  const ops = [nombre, ...otras].sort(() => Math.random() - .5);
+  $("opcionesRuido").innerHTML = ops.map(n => `<button class="btn sec" data-n="${n}">${NOMBRES[n]}</button>`).join("");
+  $("salidaRuido").innerHTML = "";
+  $("limpiar").disabled = false;
+  pintarRuido(nombre, paso, ruidoActual);
+}
+function marcador() { $("marcadorRuido").textContent = `Dibujos adivinados: ${aciertos} de 3 · Puntos: ${puntos}`; }
+async function revelar(nombre, ruido, desde) {
+  for (let p = desde; p <= PASOS; p++) { pintarRuido(nombre, p, ruido); await new Promise(r => setTimeout(r, 120)); }
+}
+$("limpiar").addEventListener("click", () => {
+  if (resuelta || paso >= PASOS) return;
+  paso++;
+  pintarRuido(ORDEN[ronda % ORDEN.length], paso, ruidoActual);
+  if (paso >= PASOS) $("limpiar").disabled = true;
+});
+$("opcionesRuido").addEventListener("click", async (e) => {
+  const b = e.target.closest("button[data-n]");
+  if (!b || resuelta) return;
+  const nombre = ORDEN[ronda % ORDEN.length];
+  if (b.dataset.n !== nombre) {
+    b.disabled = true;
+    $("salidaRuido").innerHTML = `<p class="aviso mal">No es ${NOMBRES[b.dataset.n].slice(2).toLowerCase()}. Limpia otro paso y mira de nuevo las manchas de color.</p>`;
+    return;
+  }
+  resuelta = true;
+  const gano = PASOS - paso;
+  aciertos++; puntos += gano;
+  $("limpiar").disabled = true;
+  $("opcionesRuido").querySelectorAll("button").forEach(x => x.disabled = true);
+  $("salidaRuido").innerHTML = `<p class="aviso ok">🎯 ¡Era ${NOMBRES[nombre].slice(2).toLowerCase()}! Lo adivinaste en el paso ${paso}: ganas ${gano} punto${gano === 1 ? "" : "s"}.</p>`;
+  marcador();
+  await revelar(nombre, ruidoActual, paso);
+  if (aciertos >= 3) {
+    $("salidaRuido").insertAdjacentHTML("beforeend", `<p class="aviso info">¡Misión lograda! Fíjate: las manchas grandes de color aparecieron primero y los detalles al final. Así trabaja la difusión.</p>
+      <button class="btn sec" id="otraRonda">Jugar otra</button>`);
+    $("mismoRuido").classList.remove("oculto");
+    lograr("ruido");
+  } else {
+    $("salidaRuido").insertAdjacentHTML("beforeend", `<button class="btn" id="otraRonda">Siguiente dibujo →</button>`);
+  }
+});
+$("salidaRuido").addEventListener("click", (e) => { if (e.target.id === "otraRonda") { ronda++; nuevaRonda(); } });
+// El mismo ruido con distintos pedidos
+$("pedidosRuido").innerHTML = ["gato", "cohete", "casa"].map(n => `<button class="btn sec" data-p="${n}">Pedido: «${NOMBRES[n].slice(2).toLowerCase()}»</button>`).join("");
+$("pedidosRuido").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-p]");
+  if (b) revelar(b.dataset.p, ruidoBase(99), 0);
+});
+marcador();
+nuevaRonda();
+
+/* ---------- Escenas dibujadas (misión 2 y juego de entrada) ---------- */
+const OPCIONES = {
+  sujeto: { nombre: "Quién", valores: { gato: "🐱 un gato", perro: "🐶 un perro", robot: "🤖 un robot", dino: "🦖 un dinosaurio" } },
+  lugar: { nombre: "Dónde", valores: { playa: "🏖️ en la playa", bosque: "🌲 en el bosque", luna: "🌕 en la Luna", ciudad: "🏙️ en la ciudad" } },
+  hora: { nombre: "Cuándo", valores: { dia: "☀️ de día", tarde: "🌇 al atardecer", noche: "🌙 de noche" } },
+  estilo: { nombre: "Estilo", valores: { animado: "🖍️ dibujo animado", pixel: "👾 píxeles", acuarela: "🎨 acuarela", lapiz: "✏️ lápiz" } }
+};
+const EMOJI = { gato: "🐱", perro: "🐶", robot: "🤖", dino: "🦖" };
+function dibujarEscena(lienzo, e, semilla = 5) {
+  const W = lienzo.width, H = lienzo.height;
+  const base = document.createElement("canvas"); base.width = W; base.height = H;
+  const c = base.getContext("2d"), r = rng(semilla);
+  // Cielo
+  const cielos = { dia: ["#79c7ff", "#e3f5ff"], tarde: ["#ff8a5c", "#ffd59a"], noche: ["#0b1d4a", "#33477f"] };
+  const cielosLuna = { dia: ["#2b3a7a", "#8aa0e0"], tarde: ["#3a1b3a", "#c8607a"], noche: ["#03050f", "#141a3a"] };
+  const [c1, c2] = (e.lugar === "luna" ? cielosLuna : cielos)[e.hora];
+  const g = c.createLinearGradient(0, 0, 0, H * .7); g.addColorStop(0, c1); g.addColorStop(1, c2);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  if (e.hora === "noche") { c.fillStyle = "#fff"; for (let i = 0; i < 40; i++) c.fillRect(r() * W, r() * H * .6, 2, 2); }
+  // Sol, Luna o Tierra
+  if (e.lugar === "luna" && e.hora === "noche") { c.font = "44px serif"; c.fillText("🌍", W - 70, 56); }
+  else if (e.hora === "dia") { c.fillStyle = "#ffd93b"; c.beginPath(); c.arc(W - 50, 46, 24, 0, 7); c.fill(); }
+  else if (e.hora === "tarde") { c.fillStyle = "#ff6b3b"; c.beginPath(); c.arc(W * .7, H * .62, 34, 0, 7); c.fill(); }
+  else if (e.lugar !== "luna") { c.fillStyle = "#f4f1d0"; c.beginPath(); c.arc(W - 52, 46, 20, 0, 7); c.fill(); c.fillStyle = c1; c.beginPath(); c.arc(W - 44, 40, 18, 0, 7); c.fill(); }
+  // Suelo según el lugar
+  const suelo = H * .68;
+  if (e.lugar === "playa") {
+    c.fillStyle = e.hora === "noche" ? "#1c3d6e" : "#2f8fd8"; c.fillRect(0, suelo - 24, W, 26);
+    c.fillStyle = e.hora === "noche" ? "#8a7a55" : "#f3d9a0"; c.fillRect(0, suelo, W, H - suelo);
+    c.font = "40px serif"; c.fillText("🌴", 18, suelo + 8);
+  } else if (e.lugar === "bosque") {
+    c.fillStyle = e.hora === "noche" ? "#1f3a2a" : "#4caf50"; c.fillRect(0, suelo, W, H - suelo);
+    c.font = "46px serif"; [10, 60, 250, 300].forEach((x, i) => c.fillText("🌲", x, suelo + 4 - (i % 2) * 14));
+  } else if (e.lugar === "luna") {
+    c.fillStyle = "#a9a9b8"; c.fillRect(0, suelo, W, H - suelo);
+    c.fillStyle = "#8c8c9c"; [[60, suelo + 30, 22], [290, suelo + 44, 16], [200, suelo + 60, 10]].forEach(([x, y, rr]) => { c.beginPath(); c.ellipse(x, y, rr, rr / 2.5, 0, 0, 7); c.fill(); });
+  } else {
+    c.fillStyle = e.hora === "noche" ? "#202339" : "#59607e";
+    [[0, 70, 60], [62, 100, 50], [250, 90, 56], [310, 60, 50]].forEach(([x, h, w]) => {
+      c.fillRect(x, suelo - h, w, h);
+      c.fillStyle = e.hora === "noche" ? "#ffd75e" : "#c9d3f0";
+      for (let y = suelo - h + 10; y < suelo - 10; y += 16) for (let xx = x + 8; xx < x + w - 8; xx += 14) if (r() > .35) c.fillRect(xx, y, 6, 8);
+      c.fillStyle = e.hora === "noche" ? "#202339" : "#59607e";
+    });
+    c.fillStyle = "#7b7f8f"; c.fillRect(0, suelo, W, H - suelo);
+  }
+  // Protagonista
+  c.font = "96px serif"; c.textAlign = "center"; c.textBaseline = "alphabetic";
+  c.fillText(EMOJI[e.sujeto], W / 2, H - 22);
+  // Estilo
+  const ctx = lienzo.getContext("2d");
+  ctx.clearRect(0, 0, W, H); ctx.filter = "none"; ctx.imageSmoothingEnabled = true;
+  if (e.estilo === "pixel") {
+    const chico = document.createElement("canvas"); chico.width = W / 8; chico.height = H / 8;
+    chico.getContext("2d").drawImage(base, 0, 0, chico.width, chico.height);
+    ctx.imageSmoothingEnabled = false; ctx.drawImage(chico, 0, 0, W, H);
+  } else if (e.estilo === "acuarela") {
+    ctx.fillStyle = "#fbf6ec"; ctx.fillRect(0, 0, W, H);
+    ctx.filter = "blur(3px) saturate(1.3)"; ctx.globalAlpha = .85; ctx.drawImage(base, 0, 0); ctx.globalAlpha = 1; ctx.filter = "none";
+    const rr = rng(semilla + 3); ctx.fillStyle = "rgba(255,255,255,.18)";
+    for (let i = 0; i < 70; i++) { ctx.beginPath(); ctx.arc(rr() * W, rr() * H, 3 + rr() * 9, 0, 7); ctx.fill(); }
+  } else if (e.estilo === "lapiz") {
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+    ctx.filter = "grayscale(1) contrast(1.5) brightness(1.15)"; ctx.drawImage(base, 0, 0); ctx.filter = "none";
+    ctx.strokeStyle = "rgba(60,60,60,.16)"; ctx.lineWidth = 1;
+    for (let x = -H; x < W; x += 7) { ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(x + H, 0); ctx.stroke(); }
+  } else {
+    ctx.drawImage(base, 0, 0);
+    ctx.strokeStyle = "#1f2340"; ctx.lineWidth = 6; ctx.strokeRect(3, 3, W - 6, H - 6);
+  }
+}
+dibujarEscena($("lienzoSecreto"), { sujeto: "perro", lugar: "playa", hora: "tarde", estilo: "animado" }, 21);
+
+/* ---------- Misión 2: pídeselo bien ---------- */
+const RETOS = [
+  { sujeto: "robot", lugar: "luna", hora: "noche", estilo: "pixel" },
+  { sujeto: "dino", lugar: "bosque", hora: "dia", estilo: "acuarela" },
+  { sujeto: "gato", lugar: "ciudad", hora: "tarde", estilo: "lapiz" }
+];
+let reto = 0, intentos = 0;
+$("campos").innerHTML = Object.entries(OPCIONES).map(([k, o]) => `<div class="campo"><label for="c_${k}"><strong>${o.nombre}</strong></label>
+  <select id="c_${k}" data-k="${k}"><option value="">— no lo digo —</option>${Object.entries(o.valores).map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</select></div>`).join("");
+function elegidos() { const e = {}; Object.keys(OPCIONES).forEach(k => e[k] = $("c_" + k).value); return e; }
+function textoPedido(e) {
+  const partes = Object.keys(OPCIONES).filter(k => e[k]).map(k => OPCIONES[k].valores[e[k]].replace(/^\S+\s/, ""));
+  if (!partes.length) return "«» (todavía no pediste nada)";
+  let t = Object.keys(OPCIONES).filter(k => e[k] && k !== "estilo").map(k => OPCIONES[k].valores[e[k]].replace(/^\S+\s/, "")).join(" ");
+  if (e.estilo) t += (t ? ", " : "") + "estilo " + OPCIONES.estilo.valores[e.estilo].replace(/^\S+\s/, "");
+  return "«" + t.charAt(0).toUpperCase() + t.slice(1) + "»";
+}
+function pintarReto() {
+  $("tituloReto").textContent = `Reto ${reto + 1} de ${RETOS.length} · La imagen que imaginas`;
+  dibujarEscena($("lienzoMeta"), RETOS[reto], 40 + reto);
+  const ctx = $("lienzoIA").getContext("2d"); ctx.filter = "none"; ctx.fillStyle = "#f1eee8"; ctx.fillRect(0, 0, 360, 240);
+  ctx.fillStyle = "#5b6080"; ctx.font = "16px system-ui"; ctx.textAlign = "center"; ctx.fillText("Arma tu pedido y pulsa Generar", 180, 124);
+  Object.keys(OPCIONES).forEach(k => $("c_" + k).value = "");
+  $("pedidoTexto").textContent = textoPedido(elegidos());
+  intentos = 0;
+}
+$("campos").addEventListener("change", () => $("pedidoTexto").textContent = textoPedido(elegidos()));
+$("generar").addEventListener("click", () => {
+  if (reto >= RETOS.length) return;
+  const e = elegidos(), final = {}, sola = [];
+  Object.keys(OPCIONES).forEach(k => {
+    if (e[k]) final[k] = e[k];
+    else { final[k] = azar(Object.keys(OPCIONES[k].valores)); sola.push(OPCIONES[k].valores[final[k]].replace(/^\S+\s/, "")); }
+  });
+  intentos++;
+  dibujarEscena($("lienzoIA"), final, 40 + reto);
+  const meta = RETOS[reto];
+  const igual = Object.keys(OPCIONES).every(k => final[k] === meta[k]);
+  const dicho = Object.keys(OPCIONES).every(k => e[k] === meta[k]);
+  let msg = sola.length ? `<p class="aviso info">🎲 Lo que no dijiste lo eligió la IA sola: <strong>${sola.join(", ")}</strong>.</p>` : "";
+  if (igual && dicho) {
+    msg += `<p class="aviso ok">🎯 ¡Igualita! Lo lograste en ${intentos} intento${intentos === 1 ? "" : "s"}, porque tu pedido decía todo lo importante.</p>`;
+    reto++;
+    if (reto >= RETOS.length) { msg += `<p class="aviso info">¡Misión lograda! Un buen pedido dice quién, dónde, cuándo y en qué estilo.</p>`; lograr("pedido"); }
+    else msg += `<button class="btn" id="sigReto">Siguiente reto →</button>`;
+  } else if (igual) {
+    msg += `<p class="aviso ok">😮 ¡Salió igual, pero por suerte! Si generas otra vez, puede cambiar. Completa el pedido para que salga siempre.</p>`;
+  } else {
+    const malos = Object.keys(OPCIONES).filter(k => e[k] && e[k] !== meta[k]).map(k => OPCIONES[k].nombre.toLowerCase());
+    msg += `<p class="aviso mal">Todavía no es la imagen que imaginas.${malos.length ? ` Revisa: <strong>${malos.join(", ")}</strong>.` : " Di más cosas en tu pedido."}</p>`;
+  }
+  $("salidaPedido").innerHTML = msg;
+});
+$("salidaPedido").addEventListener("click", (e) => { if (e.target.id === "sigReto") { $("salidaPedido").innerHTML = ""; pintarReto(); } });
+pintarReto();
+
+/* ---------- Misión 3: haz hablar a Bit ---------- */
+const TAREAS_VOZ = [
+  { id: "hablar", txt: "Haz que Bit diga una frase tuya" },
+  { id: "raton", txt: "Voz de ratón: tono 1.6 o más" },
+  { id: "gigante", txt: "Voz de gigante: tono 0.4 o menos" },
+  { id: "rapido", txt: "Trabalenguas a toda velocidad: 1.8 o más" }
+];
+const hechasVoz = {};
+pintarTareas("vozTareas", TAREAS_VOZ, hechasVoz);
+const hayVoz = "speechSynthesis" in window;
+let voces = [];
+function cargarVoces() {
+  const todas = speechSynthesis.getVoices();
+  voces = todas.filter(v => /^es/i.test(v.lang));
+  if (!voces.length && todas.length) {
+    voces = todas;
+    $("avisoVoz").innerHTML = `<p class="aviso info">Esta computadora no tiene voces en español, así que Bit hablará con acento en inglés. En Chrome suelen aparecer voces «Google español».</p>`;
+  } else if (voces.length) $("avisoVoz").innerHTML = "";
+  voces.sort((a, b) => /natural|online/i.test(b.name) - /natural|online/i.test(a.name));
+  $("voces").innerHTML = voces.map((v, i) => `<option value="${i}">${v.name.replace(/^Microsoft\s/, "")} (${v.lang})</option>`).join("");
+}
+if (hayVoz) { cargarVoces(); speechSynthesis.addEventListener("voiceschanged", cargarVoces); }
+else $("avisoVoz").innerHTML = `<p class="aviso mal">Este navegador no trae voz sintética. Ábrelo en Chrome o Edge en una computadora.</p>`;
+$("tono").addEventListener("input", () => $("tonoVal").textContent = (+$("tono").value).toFixed(1));
+$("velocidad").addEventListener("input", () => $("velVal").textContent = (+$("velocidad").value).toFixed(1));
+$("hablar").addEventListener("click", () => {
+  if (!hayVoz) return;
+  speechSynthesis.cancel();
+  const texto = $("textoVoz").value.trim() || "Escribe algo para que lo lea.";
+  const u = new SpeechSynthesisUtterance(texto);
+  const v = voces[+$("voces").value]; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "es-ES";
+  u.pitch = +$("tono").value; u.rate = +$("velocidad").value;
+  speechSynthesis.speak(u);
+  const original = texto === "Hola, soy Bit. Vivo en un celular y hoy aprendí a hablar.";
+  if (!original) hechasVoz.hablar = true;
+  if (u.pitch >= 1.6) hechasVoz.raton = true;
+  if (u.pitch <= 0.4) hechasVoz.gigante = true;
+  if (u.rate >= 1.8) hechasVoz.rapido = true;
+  pintarTareas("vozTareas", TAREAS_VOZ, hechasVoz);
+  if (original && !hechasVoz.hablar) $("avisoVoz").innerHTML = `<p class="aviso info">¡Bien! Ahora cambia el texto por una frase tuya.</p>`;
+  else $("avisoVoz").innerHTML = "";
+  if (TAREAS_VOZ.every(t => hechasVoz[t.id])) {
+    $("avisoVoz").innerHTML = `<p class="aviso ok">🎯 ¡Misión lograda! Cambiando dos números, la misma voz pasó de ratón a gigante. Una voz de IA moderna ajusta miles de números como esos.</p>`;
+    lograr("voz");
+  }
+});
+$("parar").addEventListener("click", () => hayVoz && speechSynthesis.cancel());
+
+/* ---------- Misión 4: el compositor de patrones ---------- */
+// Escala de do mayor, de sol grave a la aguda
+const ESCALA = ["G3", "A3", "B3", "C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5"];
+const FREC = { G3: 196.0, A3: 220.0, B3: 246.94, C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.0, A4: 440.0, B4: 493.88, C5: 523.25 };
+const NOTA_ES = { G3: "sol", A3: "la", B3: "si", C4: "do", D4: "re", E4: "mi", F4: "fa", G4: "sol", A4: "la", B4: "si", C5: "do" };
+const COLOR_NOTA = { G3: "#7a4fd1", A3: "#3a5bd9", B3: "#8e5bd9", C4: "#d64545", D4: "#ef7d1a", E4: "#e0a800", F4: "#1f9d6b", G4: "#2bb3c0", A4: "#3a5bd9", B4: "#8e5bd9", C5: "#d64545" };
+const CANCIONES = {
+  estrellita: { t: "⭐ Estrellita", n: "C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4 G4 G4 F4 F4 E4 E4 D4 G4 G4 F4 F4 E4 E4 D4 C4 C4 G4 G4 A4 A4 G4 F4 F4 E4 E4 D4 D4 C4" },
+  martinillo: { t: "🔔 Martinillo", n: "C4 D4 E4 C4 C4 D4 E4 C4 E4 F4 G4 E4 F4 G4 G4 A4 G4 F4 E4 C4 G4 A4 G4 F4 E4 C4 C4 G3 C4 C4 G3 C4" },
+  alegria: { t: "🎻 Himno de la alegría", n: "E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4 D4 D4 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4 C4 C4" },
+  cumple: { t: "🎂 Cumpleaños feliz", n: "G3 G3 A3 G3 C4 B3 G3 G3 A3 G3 D4 C4 G3 G3 G4 E4 C4 B3 A3 F4 F4 E4 C4 D4 C4" }
+};
+$("canciones").innerHTML = Object.entries(CANCIONES).map(([k, s], i) =>
+  `<label><input type="checkbox" value="${k}" ${i === 0 ? "checked" : ""}> ${s.t}</label>`).join("");
+const TAREAS_MUS = [
+  { id: "oir", txt: "Escucha una canción original" },
+  { id: "una", txt: "Compón aprendiendo de una sola canción" },
+  { id: "mezcla", txt: "Compón mezclando dos canciones o más" }
+];
+const hechasMus = {};
+pintarTareas("musicaTareas", TAREAS_MUS, hechasMus);
+let audio = null, melodia = [], sonando = false;
+function elegidas() { return [...$("canciones").querySelectorAll("input:checked")].map(x => x.value); }
+async function tocar(notas, marcar) {
+  if (sonando) return;
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  await audio.resume();
+  sonando = true;
+  const dur = 0.32;
+  notas.forEach((n, i) => {
+    const t0 = audio.currentTime + 0.05 + i * dur;
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = "triangle"; o.frequency.value = FREC[n];
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.25, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t0 + dur * 0.95);
+    o.connect(g).connect(audio.destination); o.start(t0); o.stop(t0 + dur);
+    if (marcar) setTimeout(() => {
+      document.querySelectorAll("#rollo .col").forEach((c, j) => c.classList.toggle("sonando", j === i));
+    }, (0.05 + i * dur) * 1000);
+  });
+  setTimeout(() => { sonando = false; document.querySelectorAll("#rollo .col").forEach(c => c.classList.remove("sonando")); }, (0.1 + notas.length * dur) * 1000);
+}
+function pintarRollo(notas) {
+  $("rollo").innerHTML = notas.map(n => `<div class="col">${ESCALA.slice().reverse().map(f => `<i style="background:${f === n ? COLOR_NOTA[n] : "transparent"}"></i>`).join("")}</div>`).join("");
+  $("notasTxt").textContent = notas.map(n => NOTA_ES[n]).join(" · ");
+}
+function componer(lista) {
+  const cuentas = {}, inicios = [];
+  lista.forEach(k => {
+    const n = CANCIONES[k].n.split(" ");
+    inicios.push(n[0]);
+    for (let i = 0; i < n.length - 1; i++) { cuentas[n[i]] = cuentas[n[i]] || {}; cuentas[n[i]][n[i + 1]] = (cuentas[n[i]][n[i + 1]] || 0) + 1; }
+  });
+  const out = [azar(inicios)];
+  while (out.length < 15) {
+    const sig = cuentas[out[out.length - 1]];
+    if (!sig) { out.push(azar(inicios)); continue; }
+    let r = Math.random() * Object.values(sig).reduce((a, b) => a + b, 0);
+    for (const [n, c] of Object.entries(sig)) { r -= c; if (r <= 0) { out.push(n); break; } }
+  }
+  out.push("C4");
+  return out;
+}
+$("oirOriginal").addEventListener("click", () => {
+  const lista = elegidas();
+  if (!lista.length) { $("salidaMusica").innerHTML = `<p class="aviso mal">Marca al menos una canción.</p>`; return; }
+  const notas = CANCIONES[lista[0]].n.split(" ").slice(0, 16);
+  pintarRollo(notas); tocar(notas, true);
+  hechasMus.oir = true; pintarTareas("musicaTareas", TAREAS_MUS, hechasMus);
+  $("salidaMusica").innerHTML = `<p class="aviso info">Escuchas el comienzo de ${CANCIONES[lista[0]].t.slice(2)}. Ahora pide una melodía nueva.</p>`;
+});
+$("componer").addEventListener("click", () => {
+  const lista = elegidas();
+  if (!lista.length) { $("salidaMusica").innerHTML = `<p class="aviso mal">Marca al menos una canción para que tenga de dónde aprender.</p>`; return; }
+  melodia = componer(lista);
+  pintarRollo(melodia); tocar(melodia, true);
+  $("oirNueva").disabled = false;
+  if (lista.length === 1) hechasMus.una = true; else hechasMus.mezcla = true;
+  pintarTareas("musicaTareas", TAREAS_MUS, hechasMus);
+  $("salidaMusica").innerHTML = `<p class="aviso info">${lista.length === 1
+    ? "Suena parecida a la original, porque solo conoce sus patrones."
+    : "Mezcla los patrones de varias canciones: por eso suena a algo nuevo."} Pulsa otra vez y saldrá otra distinta: cada nota es un sorteo.</p>`;
+  if (TAREAS_MUS.every(t => hechasMus[t.id])) {
+    $("salidaMusica").insertAdjacentHTML("beforeend", `<p class="aviso ok">🎯 ¡Misión lograda! Compusiste melodías que nadie había tocado antes, con el mismo truco de la siguiente palabra.</p>`);
+    lograr("musica");
+  }
+});
+$("oirNueva").addEventListener("click", () => melodia.length && tocar(melodia, true));
+pintarRollo(Array(16).fill(""));
+
+/* ---------- Misión 5: caza los errores ---------- */
+const ERRORES = [
+  { id: "dedos", x: 196, y: 186, r: 34, n: "🖐️ Seis dedos", e: "La mano tiene seis dedos. La IA vio millones de manos en mil posiciones, pero nadie le enseñó a contar los dedos." },
+  { id: "letrero", x: 580, y: 165, r: 130, ry: 30, n: "🔤 Letrero raro", e: "El letrero dice «PANADƎRIИA». La IA copia la forma de las letras, pero no sabe escribir palabras: por eso los textos salían con letras raras." },
+  { id: "reloj", x: 330, y: 150, r: 44, n: "🕐 Reloj con 13", e: "El reloj tiene un 13. La IA sabe cómo se ve un reloj, no cómo funciona." },
+  { id: "sombra", x: 150, y: 445, r: 76, ry: 28, n: "☀️ Sombra al revés", e: "El sol está a la izquierda, así que las sombras van a la derecha, como la del árbol. La de la persona va hacia el sol: imposible." },
+  { id: "colas", x: 660, y: 400, r: 90, ry: 52, n: "🐕 Perro con dos colas", e: "El perro tiene dos colas. La IA mezcla partes que vio muchas veces sin revisar si el animal tiene sentido." },
+  { id: "lentes", x: 240, y: 130, r: 32, n: "👓 Anteojos de tres lentes", e: "Los anteojos tienen tres lentes. Las IA solían agregar o fundir piezas pequeñas: aretes, botones, dedos." }
+];
+$("escena").innerHTML = `<svg viewBox="0 0 800 500" role="img" aria-label="Ilustración de una calle con errores escondidos">
+  <rect width="800" height="330" fill="#bfe3ff"/><rect y="330" width="800" height="170" fill="#d8d2c4"/>
+  <g fill="#ffd93b"><circle cx="70" cy="70" r="32"/></g>
+  <g stroke="#ffd93b" stroke-width="5" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const t = a * Math.PI / 180; return `<line x1="${70 + Math.cos(t) * 42}" y1="${70 + Math.sin(t) * 42}" x2="${70 + Math.cos(t) * 56}" y2="${70 + Math.sin(t) * 56}"/>`; }).join("")}</g>
+  <ellipse cx="162" cy="352" rx="58" ry="10" fill="rgba(0,0,0,.18)"/>
+  <rect x="96" y="230" width="20" height="120" fill="#8b5a2b"/><circle cx="106" cy="210" r="50" fill="#3faa5a"/><circle cx="76" cy="236" r="32" fill="#3faa5a"/><circle cx="138" cy="236" r="32" fill="#3faa5a"/>
+  <rect x="420" y="110" width="350" height="230" fill="#e8b07a"/><rect x="440" y="135" width="280" height="56" rx="10" fill="#7b3f1d"/>
+  <text x="580" y="175" text-anchor="middle" font-family="Georgia, serif" font-size="32" font-weight="700" fill="#ffe7b0">PANADƎRIИA</text>
+  <rect x="445" y="215" width="140" height="95" fill="#9fd3ff" stroke="#7b3f1d" stroke-width="6"/><text x="515" y="275" text-anchor="middle" font-size="40">🥐🍞</text>
+  <rect x="630" y="215" width="80" height="125" fill="#7b3f1d"/><circle cx="695" cy="280" r="5" fill="#ffd93b"/>
+  <rect x="326" y="190" width="8" height="150" fill="#555"/><circle cx="330" cy="150" r="42" fill="#fff" stroke="#333" stroke-width="5"/>
+  ${[13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n, i) => { const t = (i * 30 - 90) * Math.PI / 180; return `<text x="${330 + Math.cos(t) * 31}" y="${155 + Math.sin(t) * 31}" text-anchor="middle" font-size="11" font-weight="700" fill="#333">${n}</text>`; }).join("")}
+  <line x1="330" y1="150" x2="330" y2="126" stroke="#333" stroke-width="4" stroke-linecap="round"/><line x1="330" y1="150" x2="348" y2="160" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="150" cy="445" rx="72" ry="13" fill="rgba(0,0,0,.18)"/>
+  <rect x="215" y="215" width="54" height="120" rx="20" fill="#3a5bd9"/><rect x="220" y="330" width="18" height="110" fill="#1f2340"/><rect x="246" y="330" width="18" height="110" fill="#1f2340"/>
+  <circle cx="242" cy="140" r="38" fill="#f1c7a3"/><path d="M204 132 q38 -50 76 0 q-10 -38 -38 -40 q-28 2 -38 40z" fill="#5a3a22"/>
+  <g fill="none" stroke="#1f2340" stroke-width="3"><circle cx="222" cy="140" r="9"/><circle cx="242" cy="136" r="9"/><circle cx="262" cy="140" r="9"/></g>
+  <path d="M230 160 q12 10 24 0" stroke="#7b3f1d" stroke-width="3" fill="none"/>
+  <line x1="236" y1="226" x2="196" y2="194" stroke="#f1c7a3" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="194" cy="186" r="14" fill="#f1c7a3"/>
+  <g stroke="#f1c7a3" stroke-width="6" stroke-linecap="round">${[-62, -38, -14, 10, 34, 58].map(a => { const t = (a - 90) * Math.PI / 180; return `<line x1="${194 + Math.cos(t) * 10}" y1="${186 + Math.sin(t) * 10}" x2="${194 + Math.cos(t) * 28}" y2="${186 + Math.sin(t) * 28}"/>`; }).join("")}</g>
+  <ellipse cx="690" cy="452" rx="60" ry="9" fill="rgba(0,0,0,.18)"/>
+  <rect x="600" y="390" width="90" height="40" rx="18" fill="#c98b4a"/><circle cx="600" cy="385" r="22" fill="#c98b4a"/><ellipse cx="588" cy="368" rx="7" ry="14" fill="#8a5a2b"/>
+  <circle cx="594" cy="382" r="3" fill="#1f2340"/><circle cx="580" cy="390" r="4" fill="#1f2340"/>
+  <rect x="610" y="425" width="10" height="25" fill="#c98b4a"/><rect x="672" y="425" width="10" height="25" fill="#c98b4a"/>
+  <path d="M688 400 q30 -30 24 -48" stroke="#c98b4a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M688 410 q34 -6 46 -30" stroke="#c98b4a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <g id="marcasError"></g>
+</svg>`;
+const hallados = {};
+function pintarHallados() {
+  $("hallados").innerHTML = ERRORES.map(er => `<span class="${hallados[er.id] ? "ok" : ""}">${hallados[er.id] ? er.n : "❓ Error escondido"}</span>`).join("");
+}
+pintarHallados();
+$("escena").querySelector("svg").addEventListener("click", (ev) => {
+  const svg = ev.currentTarget, p = svg.createSVGPoint();
+  p.x = ev.clientX; p.y = ev.clientY;
+  const q = p.matrixTransform(svg.getScreenCTM().inverse());
+  const er = ERRORES.find(x => ((q.x - x.x) / x.r) ** 2 + ((q.y - x.y) / (x.ry || x.r)) ** 2 <= 1);
+  if (!er) { $("salidaErrores").innerHTML = `<p class="aviso mal">Ahí todo parece normal. Sigue buscando.</p>`; return; }
+  if (hallados[er.id]) return;
+  hallados[er.id] = true;
+  $("marcasError").insertAdjacentHTML("beforeend", `<ellipse cx="${er.x}" cy="${er.y}" rx="${er.r}" ry="${er.ry || er.r}" fill="none" stroke="#d64545" stroke-width="5" stroke-dasharray="10 6"/>`);
+  pintarHallados();
+  const n = Object.keys(hallados).length;
+  $("salidaErrores").innerHTML = `<p class="aviso ok">🎯 ${er.e} (${n} de ${ERRORES.length})</p>`;
+  if (n === ERRORES.length) {
+    $("salidaErrores").insertAdjacentHTML("beforeend", `<p class="aviso info">¡Misión lograda! Ojo: las IA de hoy ya casi no cometen estos errores. Por eso la mejor pista no está en la imagen,
+      sino en preguntarse <strong>de dónde viene</strong> y si alguna fuente confiable la muestra también.</p>`);
+    lograr("errores");
+  }
+});
+
+/* ---------- Misión 6: ¿qué harías? ---------- */
+const SITUACIONES = [
+  { p: "📱 Te llega un audio con la voz de tu tía: «Estoy en problemas, mándame dinero ya y no le digas a nadie».",
+    o: ["Mando el dinero rápido: es su voz.", "Cuelgo, aviso a mis papás y la llamamos a su número de siempre, o le pedimos la palabra clave.", "Le respondo con mis datos para ayudarla."], r: 1,
+    e: "La voz se puede copiar con pocos segundos de audio. La prisa y el «no le digas a nadie» son señales típicas de estafa." },
+  { p: "🎬 Ves un video de un futbolista famoso diciendo algo increíble.",
+    o: ["Lo comparto de inmediato: es buenísimo.", "Lo creo, porque se ve real.", "Antes de compartirlo, busco si lo cuentan medios confiables o la cuenta oficial del futbolista."], r: 2,
+    e: "Si solo aparece en un video viral y en ningún medio serio, probablemente es falso." },
+  { p: "🖼️ Hiciste con IA la imagen de portada de tu trabajo de ciencias.",
+    o: ["Escribo debajo «Imagen creada con IA».", "No digo nada; nadie se va a dar cuenta.", "Digo que la dibujé yo."], r: 0,
+    e: "Usar IA no es trampa si lo dices con claridad y si tu profesor lo permite. Lo que no está bien es hacerla pasar por tuya." },
+  { p: "😂 Un compañero propone hacer una foto falsa de otro, en una situación vergonzosa, «solo de broma».",
+    o: ["Me río y la comparto en el grupo.", "No participo, le digo que eso hace daño y, si la comparten, aviso a un adulto.", "La guardo pero no la comparto."], r: 1,
+    e: "Una foto falsa puede humillar a alguien aunque todos sepan que es falsa. En muchos países, además, es un delito." },
+  { p: "🎤 Quieres una canción con la voz de tu cantante favorito para un video tuyo.",
+    o: ["Uso una IA que copia su voz; total, es para mí.", "Uso mi propia voz o música libre, porque su voz es suya y no me dio permiso.", "Copio la voz y digo que es él de verdad."], r: 1,
+    e: "La voz de una persona es parte de su identidad. Copiarla sin permiso no está bien, y hacerla pasar por real es todavía peor." },
+  { p: "🏷️ Una imagen en una red social no tiene ninguna etiqueta de «hecha con IA».",
+    o: ["Entonces es real seguro.", "No lo sé todavía: la falta de etiqueta no prueba nada, así que miro de dónde viene.", "Es falsa seguro."], r: 1,
+    e: "Muchas IA no ponen etiquetas, y las etiquetas se pueden borrar. Una etiqueta ayuda, pero su ausencia no prueba que sea real." }
+];
+const resSit = {};
+$("situaciones").innerHTML = SITUACIONES.map((s, i) => `<div class="situacion" data-i="${i}"><strong>${i + 1}. ${s.p}</strong>
+  <div class="ops">${s.o.map((o, j) => `<button type="button" data-j="${j}">${o}</button>`).join("")}</div><div class="exp"></div></div>`).join("");
+$("situaciones").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-j]");
+  if (!b) return;
+  const d = b.closest(".situacion"), i = +d.dataset.i, s = SITUACIONES[i];
+  if (i in resSit) return;
+  resSit[i] = +b.dataset.j === s.r;
+  d.querySelectorAll("button").forEach((x, j) => { x.disabled = true; if (j === s.r) x.classList.add("bien"); });
+  if (!resSit[i]) b.classList.add("malo");
+  d.querySelector(".exp").innerHTML = `<p class="aviso ${resSit[i] ? "ok" : "mal"}" style="margin:8px 0 0">${resSit[i] ? "🎯" : "🤔"} ${s.e}</p>`;
+  if (Object.keys(resSit).length === SITUACIONES.length) {
+    const bien = Object.values(resSit).filter(Boolean).length;
+    $("resSituaciones").innerHTML = `<p class="aviso info">Elegiste la mejor opción en ${bien} de ${SITUACIONES.length} casos. La regla de oro: si algo te da prisa, miedo o rabia, para y verifica antes de actuar o compartir. ¡Baja a sellar tu pasaporte!</p>`;
+    lograr("situaciones");
+  }
+});
+</script>
+</body>
+</html>
