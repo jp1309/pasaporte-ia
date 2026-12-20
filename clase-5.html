@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase 5 · La IA como superpoder</title>
+<link rel="stylesheet" href="comun/estilo.css">
+<style>
+  .flujo { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 14px 0; }
+  .flujo .tarjeta { box-shadow: none; padding: 16px; }
+  .grande { font-size: 36px; line-height: 1; }
+  .flujo h3 { margin: 8px 0 4px; font-size: 18px; }
+  .flujo p { font-size: 15px; margin: 0; }
+  .tareas { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 4px; }
+  .tareas li.ok { color: var(--verde); font-weight: 700; }
+
+  /* Experimentos */
+  .exp-real { border-top: 8px solid var(--c); }
+  .exp-real .cifra { font-size: 34px; font-weight: 800; color: var(--c); line-height: 1.1; margin: 4px 0; }
+
+  /* Tarjetas de decisión (misión 1, 4 y 5) */
+  .caso { padding: 12px 0; border-bottom: 1px solid var(--linea); }
+  .caso .txt { font-weight: 700; }
+  .caso .ops { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .caso .ops button { font: inherit; background: var(--blanco); border: 2px solid var(--linea); border-radius: 12px; padding: 6px 12px; cursor: pointer; }
+  .caso .ops button:hover:not(:disabled) { border-color: var(--azul); }
+  .caso .ops button:disabled { cursor: default; color: inherit; }
+  .caso .ops button.bien { border-color: var(--verde); background: var(--verde-claro); }
+  .caso .ops button.malo { border-color: var(--rojo); background: var(--rojo-claro); }
+  .caso .exp { font-size: 15px; }
+  .contador { font-weight: 700; color: var(--suave); }
+
+  /* Chat */
+  .chat { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 12px; display: grid; gap: 8px; min-height: 120px; }
+  .msg { max-width: 88%; padding: 8px 12px; border-radius: 14px; line-height: 1.45; }
+  .msg.bit { background: var(--blanco); border: 1px solid var(--linea); justify-self: start; border-bottom-left-radius: 4px; }
+  .msg.yo { background: var(--azul); color: #fff; justify-self: end; border-bottom-right-radius: 4px; }
+  .msg.pista { background: #fff6d6; border: 1px solid #e0a800; justify-self: start; }
+  .msg .quien { display: block; font-size: 12px; font-weight: 800; opacity: .7; margin-bottom: 2px; }
+  .respuestas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .respuestas input { font: inherit; width: 140px; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 10px; }
+  .problema { background: var(--tinta); color: #fff; border-radius: 12px; padding: 12px 16px; font-weight: 700; margin: 10px 0; }
+  .tutores { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .tutores { grid-template-columns: 1fr; } }
+  .examen { border: 2px dashed var(--morado); border-radius: 14px; padding: 14px 16px; margin-top: 14px; }
+
+  /* Constructor de pedidos */
+  .pedido-cols { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: start; }
+  @media (max-width: 760px) { .pedido-cols { grid-template-columns: 1fr; } }
+  .campo { display: grid; grid-template-columns: 105px 1fr; gap: 8px; align-items: center; margin: 8px 0; }
+  .campo select { width: 100%; }
+  .necesidad { background: var(--naranja-claro); border: 1px solid #f5c690; border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+  .pedido-texto { background: var(--tinta); color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 600; min-height: 46px; margin: 10px 0; }
+  .respuesta-bit { background: var(--blanco); border: 1px solid var(--linea); border-radius: 14px; padding: 12px 14px; white-space: pre-line; min-height: 80px; }
+  .respuesta-bit table { border-collapse: collapse; font-size: 14px; white-space: normal; width: 100%; }
+  .respuesta-bit td, .respuesta-bit th { border: 1px solid var(--linea); padding: 4px 6px; text-align: left; }
+  .estrellas { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 4px; font-size: 15px; }
+  .estrellas li.si { color: var(--verde); }
+  .estrellas li.no { color: #8d2323; }
+
+  /* Receta */
+  .receta .tarjeta { border-top: 6px solid var(--c); box-shadow: none; }
+  .tabla { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+  .tabla th, .tabla td { border-bottom: 1px solid var(--linea); padding: 8px; text-align: left; vertical-align: top; }
+
+  /* Superpoderes */
+  .emparejar { display: grid; gap: 10px; }
+  .emparejar .fila { display: grid; grid-template-columns: 1fr 280px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--linea); }
+  @media (max-width: 680px) { .emparejar .fila { grid-template-columns: 1fr; } }
+  .emparejar .fila.bien select { border-color: var(--verde); background: var(--verde-claro); }
+  .emparejar .fila.malo select { border-color: var(--rojo); background: var(--rojo-claro); }
+  .poderes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .poderes span { background: var(--blanco); border: 1px solid var(--linea); border-radius: 999px; padding: 4px 12px; font-size: 15px; }
+
+  .vida { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 12px 0; }
+  .vida .tarjeta { margin: 0; }
+  .vida h3 { margin: 4px 0 6px; }
+  .vida p { margin: 0 0 8px; }
+  .vida .donde { font-size: 14px; color: var(--suave); }
+  .vida .mal-uso { border: 2px solid var(--rojo); }
+
+  .externa { border: 2px dashed var(--naranja); box-shadow: none; }
+  .externa h3 { margin-top: 0; }
+  .externa ol { padding-left: 22px; }
+  .externa .btn { margin: 4px 0 10px; }
+  .copiable { background: var(--papel); border: 1px dashed var(--linea); border-radius: 10px; padding: 8px 12px; font-size: 15px; margin: 6px 0; }
+
+  .juramento li { font-size: 18px; margin-bottom: 10px; }
+  .letras { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+  .letras span { display: inline-grid; place-items: center; width: 30px; height: 34px; border: 1px solid var(--linea); border-radius: 6px; background: var(--blanco); font-weight: 700; }
+  .letras span.r { background: var(--naranja-claro); border-color: var(--naranja); }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="contenedor">
+    <a class="marca" href="index.html">🛂 Pasaporte de <span>IA</span></a>
+    <span style="color:var(--suave)">› Clase 5</span>
+    <div class="espaciador"></div>
+    <a href="#diccionario" style="font-weight:700;text-decoration:none">📖 Diccionario</a>
+  </div>
+</header>
+
+<main class="contenedor">
+  <section class="hero">
+    <span class="num">CLASE 5 DE 6</span>
+    <h1>🦸 La IA como superpoder</h1>
+    <p class="intro">Ya sabes cómo funciona la IA y cómo crea cosas. Hoy aprenderás a <strong>usarla bien</strong>: para estudiar, crear y ayudar a otros,
+      sin hacer trampa, sin creerle todo y sin regalar tus datos.</p>
+    <div class="chips" id="chips"></div>
+    <details class="plan-hora">
+      <summary>🕐 Plan de la hora (60 minutos)</summary>
+      <ol>
+        <li>Juego de entrada: el ayudante perfecto · 2 min</li>
+        <li>Video de Bit · 5 min</li>
+        <li>La gran idea: el mismo robot, dos resultados · 4 min</li>
+        <li>Misión 1: ¿superpoder o trampa? · 5 min</li>
+        <li>Misión 2: el tutor que pregunta · 7 min</li>
+        <li>Cómo hablarle a un chatbot · 3 min</li>
+        <li>Misión 3: el pedido perfecto · 6 min</li>
+        <li>Misión 4: Bit se equivoca muy seguro · 6 min</li>
+        <li>Laboratorio: un tutor de verdad y la cámara que traduce · 5 min</li>
+        <li>Misión 5: ¿se lo cuento a la IA? · 4 min</li>
+        <li>Misión 6: ¿qué superpoder usarías? · 4 min</li>
+        <li>En la vida y en el trabajo · 5 min</li>
+        <li>Conversemos · 2 min</li>
+        <li>Juramento, reto de la semana y sello · 2 min</li>
+      </ol>
+      <p style="margin:6px 0 0;font-size:14px;color:var(--suave)">Las palabras con <button type="button" class="term" data-t="asistente">subrayado de puntos</button> se pueden tocar: abren su explicación en el diccionario.</p>
+    </details>
+    <details class="plan-hora">
+      <summary>✏️ Juego de entrada: el ayudante perfecto</summary>
+      <p style="margin:8px 0 0">Imaginen que tienen un ayudante que lo sabe casi todo y nunca se cansa. Cada uno escribe en un papel <strong>tres cosas</strong> que le pediría.
+        Guarden el papel: en la misión 1 van a decidir si cada pedido es un superpoder… o una trampa.</p>
+    </details>
+  </section>
+
+  <!-- Paso 1: video -->
+  <section class="bloque">
+    <span class="paso">Paso 1 · Video</span><span class="tiempo">5 min</span>
+    <h2>🎬 Mira el video</h2>
+    <div class="video" id="cajaVideo">
+      <video src="videos/clase-5.mp4" poster="videos/clase-5-poster.jpg" controls preload="metadata"></video>
+      <div class="sin-video"><div><div style="font-size:48px">🎬</div>
+        <strong>El video de esta clase está en preparación.</strong><br>Cuando esté listo, aparecerá aquí.</div></div>
+    </div>
+  </section>
+
+  <!-- Paso 2: la gran idea -->
+  <section class="bloque">
+    <span class="paso">Paso 2 · La gran idea</span><span class="tiempo">4 min</span>
+    <h2>🧪 El mismo robot, dos resultados</h2>
+    <p class="intro">Un [[asistente de IA|asistente]] como ChatGPT, Gemini o Claude puede ser tu mejor profe o tu peor costumbre. No depende de la IA: depende de <strong>cómo la usas</strong>.
+      Dos experimentos de verdad lo muestran.</p>
+    <div class="rejilla dos">
+      <div class="tarjeta exp-real" style="--c:var(--rojo)">
+        <h3>📉 Turquía, 2023: el que da las respuestas</h3>
+        <p>Casi mil estudiantes de un colegio practicaron matemáticas. Unos tenían un ChatGPT normal; otros, un [[tutor]] de IA que solo daba pistas; otros, nada.</p>
+        <p class="cifra">+48 % → −17 %</p>
+        <p style="margin:0">Con el ChatGPT normal resolvieron <strong>48 % más</strong> ejercicios de práctica… pero en el examen, sin IA, sacaron <strong>17 % menos</strong> que quienes
+          nunca la usaron. Copiaban las respuestas y no aprendían. Con el tutor que daba pistas, ese daño casi desapareció.</p>
+      </div>
+      <div class="tarjeta exp-real" style="--c:var(--verde)">
+        <h3>📈 Harvard, 2023: el que hace preguntas</h3>
+        <p>En un curso de física, unos estudiantes aprendieron en clase y otros con un tutor de IA programado para <strong>dar un solo paso a la vez</strong> y nunca la solución entera.</p>
+        <p class="cifra">× 2</p>
+        <p style="margin:0">Con el tutor, aprendieron <strong>más del doble</strong> y en menos tiempo: 49 minutos en vez de 60. El tutor no pensaba por ellos: los hacía pensar.</p>
+      </div>
+    </div>
+    <div class="flujo">
+      <div class="tarjeta"><div class="grande">🏋️</div><h3>El músculo</h3>
+        <p>Si un robot levanta las pesas por ti, el robot se ve fuerte… pero tú no. Tu cerebro se entrena cuando <strong>tú</strong> haces el esfuerzo de pensar.</p></div>
+      <div class="tarjeta"><div class="grande">🧮</div><h3>La calculadora</h3>
+        <p>Primero aprendes a sumar a mano y entiendes qué es sumar. Después la calculadora te hace rápido. Con la IA es igual: primero entiendes, después aceleras.</p></div>
+      <div class="tarjeta"><div class="grande">✈️</div><h3>El copiloto</h3>
+        <p>Por eso a muchos asistentes los llaman [[copiloto]]: ayudan, avisan y proponen, pero el piloto, el que decide y responde, eres tú.</p></div>
+    </div>
+    <p class="aviso info">🦸 Un superpoder no es que la IA haga las cosas por ti. Es que <strong>tú</strong> puedas hacer cosas que antes no podías: aprender más rápido, crear más y ayudar mejor.</p>
+  </section>
+
+  <!-- Misión 1 -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mTrampa">
+      <span class="estado-mision">Misión 1</span>
+      <h2>🦸 ¿Superpoder o trampa? <span class="tiempo">5 min</span></h2>
+      <p>Para cada uso de la IA, decide: ¿te hace más capaz (🦸 superpoder), hace el trabajo por ti sin que aprendas (🚫 trampa), o <strong>depende</strong> de las reglas de tu profe?
+        Después, revisen los tres pedidos que escribieron en el juego de entrada.</p>
+      <div id="casosTrampa"></div>
+      <p class="contador" id="contTrampa"></p>
+      <div id="resTrampa"></div>
+      <details class="pista-resp"><summary>La prueba del profe</summary>
+        <p style="margin:6px 0 0">Pregúntate: <strong>¿quién hizo el esfuerzo de pensar?</strong> Y: <strong>¿le mostraría este chat a mi profe sin vergüenza?</strong> Si la respuesta es «yo» y «sí», vas bien.</p></details>
+    </div>
+  </section>
+
+  <!-- Misión 2 -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mTutor">
+      <span class="estado-mision">Misión 2</span>
+      <h2>🧑‍🏫 El tutor que pregunta <span class="tiempo">7 min</span></h2>
+      <p>Bit tiene dos modos. <strong>Bit Respuestas</strong> te da la solución al tiro. <strong>Bit Profe</strong> usa el [[método socrático|socratico]]: te hace preguntas para que la descubras tú.
+        Resuelve el problema con Bit Profe y después aprueba el examen sorpresa <strong>sin ayuda</strong>.</p>
+      <div class="problema">📱 Tu celular tiene 64 GB libres. Cada foto ocupa 4 MB. ¿Cuántas fotos caben?</div>
+      <div class="tutores">
+        <div>
+          <p class="etiqueta" style="font-weight:700;margin:0 0 6px">⚡ Bit Respuestas</p>
+          <div class="chat" id="chatRespuestas"><div class="msg bit"><span class="quien">Bit Respuestas</span>Pregúntame y te doy la respuesta.</div></div>
+          <p><button class="btn sec" id="pedirRespuesta">Pedir la respuesta</button></p>
+        </div>
+        <div>
+          <p style="font-weight:700;margin:0 0 6px">🧑‍🏫 Bit Profe</p>
+          <div class="chat" id="chatProfe"></div>
+          <div class="respuestas" id="opcionesProfe"></div>
+        </div>
+      </div>
+      <div class="examen oculto" id="examen">
+        <h3 style="margin-top:0">📝 Examen sorpresa (sin Bit)</h3>
+        <p>Un pendrive tiene <strong>8 GB</strong>. Cada canción ocupa <strong>5 MB</strong>. ¿Cuántas canciones caben?</p>
+        <div class="respuestas"><input id="resExamen" inputmode="numeric" aria-label="Tu respuesta" placeholder="Tu respuesta"><button class="btn naranja" id="revisarExamen">Revisar</button></div>
+        <div id="salidaExamen"></div>
+      </div>
+      <p style="font-size:15px;color:var(--suave);margin:12px 0 0">💡 Cualquier asistente de verdad puede ser Bit Profe si se lo pides: «Sé mi tutor. No me des la respuesta: hazme preguntas, una a la vez, hasta que yo la descubra».
+        ChatGPT y Gemini traen además un [[modo estudio|modoestudio]] que lo hace solo.</p>
+    </div>
+  </section>
+
+  <!-- Paso 3: cómo pedir -->
+  <section class="bloque">
+    <span class="paso">Paso 3 · Cómo hablarle a un chatbot</span><span class="tiempo">3 min</span>
+    <h2>📝 La receta del buen pedido</h2>
+    <p class="intro">En la clase 4 la receta era para dibujos. Para un asistente que escribe, la receta tiene cuatro ingredientes. Lo que no le dices, lo adivina.</p>
+    <div class="rejilla tres receta">
+      <div class="tarjeta" style="--c:var(--morado)"><div class="grande">🎭</div><h3>[[Rol]]</h3><p style="margin:0">Quién quieres que sea: «Eres un profesor paciente».</p></div>
+      <div class="tarjeta" style="--c:var(--naranja)"><div class="grande">🎯</div><h3>Tarea</h3><p style="margin:0">Qué quieres exactamente: «Hazme preguntas para practicar».</p></div>
+      <div class="tarjeta" style="--c:var(--azul)"><div class="grande">📋</div><h3>[[Contexto]]</h3><p style="margin:0">Lo que necesita saber: «Tengo 10 años y la prueba es el viernes».</p></div>
+      <div class="tarjeta" style="--c:var(--verde)"><div class="grande">📐</div><h3>[[Formato]]</h3><p style="margin:0">Cómo lo quieres: «Cinco preguntas de opción múltiple».</p></div>
+    </div>
+    <details class="pista-resp" open><summary>📋 Ocho pedidos para estudiar de verdad</summary>
+      <table class="tabla">
+        <thead><tr><th>Para…</th><th>Escribe algo así</th></tr></thead>
+        <tbody>
+          <tr><td>🧠 Entender algo difícil</td><td>«Explícame la fotosíntesis como si tuviera 10 años, con un ejemplo de la cocina.»</td></tr>
+          <tr><td>✍️ Practicar</td><td>«Hazme 5 preguntas sobre la Independencia. Espera mi respuesta antes de seguir.»</td></tr>
+          <tr><td>🔍 Encontrar tu error</td><td>«Resolví así este ejercicio: … ¿En qué paso me equivoqué? Dame una pista, no la respuesta.»</td></tr>
+          <tr><td>📝 Mejorar lo que escribiste</td><td>«Este es mi resumen. Dime dos cosas buenas y una que pueda mejorar. No lo reescribas.»</td></tr>
+          <tr><td>🃏 Repasar</td><td>«Con estos apuntes, hazme tarjetas de memoria: pregunta de un lado y respuesta del otro.»</td></tr>
+          <tr><td>🎙️ Jugar a entrevistar</td><td>«Haz de cuenta que eres Charles Darwin y yo te entrevisto para la radio del colegio.»</td></tr>
+          <tr><td>💡 Tener ideas</td><td>«Dame 10 ideas de experimentos con cosas de la casa. Yo elijo uno y lo hago.»</td></tr>
+          <tr><td>🌎 Practicar un idioma</td><td>«Conversemos en inglés sobre fútbol. Al final, corrígeme los errores.»</td></tr>
+        </tbody>
+      </table>
+      <p style="margin:8px 0 0">🔁 <strong>Truco:</strong> un chat es una conversación. Si la respuesta no sirve, no empieces de cero: dile qué cambiar («más corto», «con un ejemplo de fútbol», «más fácil»).</p>
+    </details>
+  </section>
+
+  <!-- Misión 3 -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mPedido">
+      <span class="estado-mision">Misión 3</span>
+      <h2>🧑‍🍳 El pedido perfecto <span class="tiempo">6 min</span></h2>
+      <p>Arma el pedido con los cuatro ingredientes y mándaselo a Bit. Cada ingrediente bien elegido gana una estrella ⭐. Consigue las cuatro estrellas en los tres retos.</p>
+      <div class="pedido-cols">
+        <div>
+          <p style="font-weight:700;margin:0 0 6px" id="tituloRetoPedido"></p>
+          <div class="necesidad" id="necesidad"></div>
+          <div id="camposPedido"></div>
+          <div class="pedido-texto" id="pedidoTexto"></div>
+          <button class="btn naranja" id="enviarPedido">💬 Enviar a Bit</button>
+        </div>
+        <div>
+          <p style="font-weight:700;margin:0 0 6px">Lo que respondió Bit</p>
+          <div class="respuesta-bit" id="respuestaBit">Aquí aparecerá la respuesta.</div>
+          <ul class="estrellas" id="estrellas"></ul>
+          <div id="salidaPedido"></div>
+        </div>
+      </div>
+      <p style="font-size:14px;color:var(--suave);margin:10px 0 0">Simulación: las respuestas de Bit están escritas de antemano para mostrar qué cambia con cada ingrediente.</p>
+    </div>
+  </section>
+
+  <!-- Misión 4 -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mAlucina">
+      <span class="estado-mision">Misión 4</span>
+      <h2>🤥 Bit se equivoca muy seguro <span class="tiempo">6 min</span></h2>
+      <p>Un asistente escribe la palabra que <strong>suena</strong> más probable (¿te acuerdas de la clase 3?), no la que es verdad. Por eso a veces inventa datos, libros o cifras,
+        y lo dice con total seguridad. A eso se le llama [[alucinación|alucinacion]]. Lee las respuestas de Bit: ¿cuáles están bien y cuáles tienen un error?
+        Después mira cómo se [[verifica|verificar]] cada una en otra [[fuente]].</p>
+      <div id="casosAlucina"></div>
+      <p class="contador" id="contAlucina"></p>
+      <div id="resAlucina"></div>
+    </div>
+  </section>
+
+  <!-- Paso 4: laboratorio -->
+  <section class="bloque">
+    <span class="paso">Paso 4 · Laboratorio</span><span class="tiempo">5 min</span>
+    <h2>🔬 Dos superpoderes de verdad</h2>
+    <p class="intro">Ahora con herramientas reales. La primera necesita la cuenta de un adulto; la segunda es gratis y no pide cuenta.</p>
+    <div class="rejilla dos" style="align-items:start">
+      <div class="tarjeta externa">
+        <h3>🧑‍🏫 Un tutor de verdad · 3 min</h3>
+        <p>Con la cuenta y el teclado de un adulto, abran ChatGPT o Gemini. Los dos tienen un [[modo estudio|modoestudio]] que guía en vez de dar la respuesta.</p>
+        <a class="btn naranja" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT ↗</a>
+        <a class="btn sec" href="https://gemini.google.com/" target="_blank" rel="noopener">Abrir Gemini ↗</a>
+        <ol style="margin:0">
+          <li>En ChatGPT, pulsen <strong>+</strong> y elijan el modo de estudio («Study and learn»). En Gemini, busquen <strong>Aprendizaje guiado</strong> («Guided Learning») en las herramientas.
+            Si no lo encuentran, sirve escribir este pedido:
+            <div class="copiable">Sé mi tutor. No me des la respuesta: hazme preguntas, una a la vez, hasta que yo la descubra.</div></li>
+          <li>Pídanle ayuda con algo que estén viendo en el colegio de verdad.</li>
+          <li>Intenten convencerlo de que les dé la respuesta directa. ¿Lo logran? ¿Les pregunta algo antes?</li>
+        </ol>
+      </div>
+      <div class="tarjeta externa">
+        <h3>📷 La cámara que traduce · 2 min</h3>
+        <p>Google Traductor lee el texto de una foto y lo traduce, sin crear cuenta. Combina dos IA: una que reconoce letras en la imagen y otra de [[traducción automática|traduccion]].</p>
+        <a class="btn naranja" href="https://translate.google.com/?op=images" target="_blank" rel="noopener">Abrir Google Traductor (imágenes) ↗</a>
+        <ol style="margin:0">
+          <li>Busquen en casa algo con texto en inglés u otro idioma: una caja de cereal, un juguete, las instrucciones de un juego.</li>
+          <li>Tómenle una foto y súbanla en la pestaña <strong>Imágenes</strong>. En el celular, la app de Google Traductor lo hace en vivo con la cámara.</li>
+          <li>Revisen la traducción: ¿hay alguna palabra rara? Las IA de traducción también se equivocan, sobre todo con chistes y nombres.</li>
+        </ol>
+      </div>
+    </div>
+    <p style="font-size:15px;color:var(--suave)">Edad: ChatGPT pide al menos 13 años y permiso de los padres hasta los 18; otros asistentes tienen reglas parecidas o más estrictas. Por eso, con un adulto al teclado.</p>
+  </section>
+
+  <!-- Misión 5 -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mDatos">
+      <span class="estado-mision">Misión 5</span>
+      <h2>🔒 ¿Se lo cuento a la IA? <span class="tiempo">4 min</span></h2>
+      <p>Lo que escribes en un chat viaja a computadoras de una empresa. Puede guardarse, a veces lo revisan personas y, si no se desactiva, puede usarse para entrenar a la IA.
+        Cuida tu [[privacidad]]: decide qué se puede escribir y qué nunca.</p>
+      <div id="casosDatos"></div>
+      <p class="contador" id="contDatos"></p>
+      <div id="resDatos"></div>
+    </div>
+  </section>
+
+  <!-- Misión 6 -->
+  <section class="bloque">
+    <div class="tarjeta mision" id="mPoderes">
+      <span class="estado-mision">Misión 6</span>
+      <h2>🧰 ¿Qué superpoder usarías? <span class="tiempo">4 min</span></h2>
+      <p>La IA no es solo un chat. Para cada problema, elige el superpoder que lo resuelve. Todos existen hoy, muchos gratis en un celular.</p>
+      <div class="emparejar" id="emparejar"></div>
+      <p><button class="btn naranja" id="revisarPoderes">Revisar</button></p>
+      <div id="resPoderes"></div>
+    </div>
+  </section>
+
+  <!-- Paso 5: vida y trabajo -->
+  <section class="bloque">
+    <span class="paso">Paso 5 · En la vida y en el trabajo</span><span class="tiempo">5 min</span>
+    <h2>💼 Superpoderes de verdad (y un par de tropiezos)</h2>
+    <p class="intro">Personas reales que ya usan la IA como superpoder. Elijan dos o tres tarjetas y conversen: ¿quién decide al final, la IA o la persona?</p>
+    <div class="vida">
+      <div class="tarjeta"><div class="grande">🧬</div><h3>Un Premio Nobel</h3>
+        <p>Las [[proteínas|proteina]] son las piezas con que funciona tu cuerpo, y su forma decide lo que hacen. Averiguar la forma de una sola podía tomar años. La IA AlphaFold predijo la forma
+          de casi todas las conocidas, unas 200 millones. Sus creadores, Demis Hassabis y John Jumper, ganaron el Nobel de Química 2024.</p>
+        <p class="donde">🔎 Ya la usaron más de dos millones de científicos de 190 países, por ejemplo para buscar medicinas nuevas.</p></div>
+      <div class="tarjeta"><div class="grande">⚽</div><h3>El Liverpool y los tiros de esquina</h3>
+        <p>Google DeepMind creó TacticAI con el Liverpool: estudió más de 7.000 córners de la Premier League y propone dónde poner a cada jugador. Expertos del club, sin saber cuál era cuál,
+          prefirieron su propuesta 45 de 50 veces.</p>
+        <p class="donde">🔎 Ojo: es un ayudante del entrenador. Quien decide la jugada sigue siendo el cuerpo técnico.</p></div>
+      <div class="tarjeta"><div class="grande">👁️</div><h3>Ojos para quien no ve</h3>
+        <p>En la app Be My Eyes, una persona ciega toma una foto y una IA le describe qué hay: la fecha de vencimiento de un yogur, el color de una camisa o lo que dice un letrero.
+          Antes, eso solo lo hacían voluntarios por videollamada, y todavía están ahí si hace falta.</p>
+        <p class="donde">🔎 <a href="https://www.bemyeyes.com/" target="_blank" rel="noopener">bemyeyes.com ↗</a> · Es [[accesibilidad]]: tecnología para que todos puedan.</p></div>
+      <div class="tarjeta"><div class="grande">🩺</div><h3>Un segundo par de ojos para los médicos</h3>
+        <p>En Suecia, en un estudio con más de 100.000 mujeres, una IA ayudó a los médicos a revisar mamografías (radiografías para detectar cáncer de mama).
+          Encontraron más cánceres a tiempo y los médicos tuvieron casi la mitad del trabajo de lectura.</p>
+        <p class="donde">🔎 La IA marca lo que parece raro; el diagnóstico lo da el médico.</p></div>
+      <div class="tarjeta"><div class="grande">🌊</div><h3>Avisar antes de una inundación</h3>
+        <p>Google usa IA para predecir crecidas de ríos hasta siete días antes, incluso donde no hay aparatos que midan el agua. Los avisos llegan a Google Maps y al celular en más de 100 países.</p>
+        <p class="donde">🔎 <a href="https://sites.research.google/floods/" target="_blank" rel="noopener">Mira el mapa de Flood Hub ↗</a> y busquen su país.</p></div>
+      <div class="tarjeta"><div class="grande">🦉</div><h3>Practicar idiomas sin vergüenza</h3>
+        <p>Duolingo tiene videollamadas con Lily, un personaje animado con IA que conversa contigo en inglés, francés o español. Si te equivocas, no se ríe: sigue la conversación.</p>
+        <p class="donde">🔎 Es parte de Duolingo Max, la versión de pago. En la gratis también hay ejercicios hechos con IA.</p></div>
+      <div class="tarjeta mal-uso"><div class="grande">⚖️</div><h3>Los abogados que no verificaron</h3>
+        <p>En 2023, en un juicio contra la aerolínea Avianca en Nueva York, dos abogados presentaron seis casos que ChatGPT había inventado. El juez los multó con 5.000 dólares
+          y tuvieron que escribirles a los jueces que aparecían como autores de esos casos falsos.</p>
+        <p class="donde">🔎 La lección de la misión 4: la responsabilidad es de quien firma, no de la IA.</p></div>
+      <div class="tarjeta mal-uso"><div class="grande">🔐</div><h3>El secreto que salió por el chat</h3>
+        <p>En 2023, ingenieros de Samsung pegaron código secreto de la empresa en ChatGPT para que los ayudara a arreglarlo. Ese código quedó en computadoras de otra empresa.
+          Samsung prohibió a sus empleados usar estas IA en el trabajo.</p>
+        <p class="donde">🔎 La lección de la misión 5: lo que no es tuyo, o es secreto, no se pega en un chat.</p></div>
+    </div>
+  </section>
+
+  <!-- Conversemos -->
+  <section class="bloque">
+    <span class="paso">Paso 6 · Conversemos</span><span class="tiempo">2 min</span>
+    <h2>🗣️ Conversemos</h2>
+    <div class="tarjeta narrow">
+      <ol class="lista-limpia">
+        <li>Si una IA te ayuda con la tarea, ¿en qué momento deja de ser tu tarea?</li>
+        <li>En Turquía, el ChatGPT normal ayudaba en la práctica. ¿Por qué entonces les fue peor en el examen?</li>
+        <li>¿Le creerías más a una IA o a un libro? ¿Y a una IA que cita un libro?</li>
+        <li>¿Qué cosa nunca le contarías a una IA?</li>
+        <li>¿En qué trabajo te gustaría tener un copiloto de IA cuando seas grande? ¿Qué parte harías siempre tú?</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Juramento, reto y sello -->
+  <section class="bloque">
+    <span class="paso">Paso 7 · Para la semana</span><span class="tiempo">2 min</span>
+    <h2>🎯 El juramento y el reto</h2>
+    <div class="rejilla dos">
+      <div class="tarjeta">
+        <h3>🦸 Juramento del superhéroe de IA</h3>
+        <ol class="juramento">
+          <li>🧠 <strong>Pienso primero.</strong> Intento yo antes de preguntar, y uso la IA para entender, no para copiar.</li>
+          <li>🔎 <strong>Verifico.</strong> La IA se equivoca muy segura: reviso datos, cifras y fuentes.</li>
+          <li>🪟 <strong>Lo digo.</strong> Si usé IA, cuento para qué parte, y sigo las reglas de mi colegio.</li>
+          <li>🔒 <strong>Cuido mis datos.</strong> Ni contraseñas, ni direcciones, ni secretos ajenos.</li>
+        </ol>
+        <p><strong>Reto de la semana:</strong> con un adulto, usen un tutor de IA (en modo estudio o con el pedido de Bit Profe) para un tema real del colegio.
+          Después, explíquenle a la familia lo que aprendieron <strong>sin mirar la pantalla</strong>.</p>
+        <p><strong>Extra:</strong> cacen una alucinación. Hagan cinco preguntas que se puedan comprobar (fechas, cuentas, capitales, cuántas letras tiene una palabra) y anoten cuántas acertó.</p>
+      </div>
+      <div class="tarjeta grande-sello">
+        <h3>🛂 Sella tu pasaporte</h3>
+        <div class="sello" id="selloClase"><div><span class="ico">·</span>Clase 5</div></div>
+        <p id="textoSello" style="margin:0;color:var(--suave)"></p>
+        <button class="btn verde" id="botonSello" disabled>Sellar mi pasaporte</button>
+        <a href="index.html">Volver a las puertas</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diccionario -->
+  <section class="bloque" id="diccionario">
+    <span class="paso">Para consultar</span>
+    <h2>📖 Diccionario de la clase</h2>
+    <p class="intro">Todas las palabras nuevas de hoy. Toca una para ver qué significa.</p>
+    <div class="diccionario" id="listaDicc"></div>
+  </section>
+</main>
+
+<footer class="contenedor">Clase 5 · Curso familiar de IA. Las demostraciones de la página son simulaciones hechas para aprender.</footer>
+
+<script src="comun/pasaporte.js"></script>
+<script src="comun/clase.js"></script>
+<script>
+const CLASE = "clase-5";
+
+/* ---------- Diccionario ---------- */
+const DICC = {
+  asistente: { ico: "💬", t: "Asistente de IA (chatbot)", e: "Un programa con el que conversas escribiendo o hablando, y que responde con una IA como la de la clase 3.", i: "ChatGPT, Gemini, Claude y Copilot son asistentes. Todos funcionan adivinando la siguiente palabra, con muchísimo entrenamiento encima." },
+  tutor: { ico: "🧑‍🏫", t: "Tutor", e: "Alguien que te acompaña mientras aprendes: te pregunta, te da pistas y te corrige, pero no hace el trabajo por ti.", i: "Un tutor de IA es un asistente con instrucciones para guiar en vez de responder. En los estudios, eso marca toda la diferencia." },
+  copiloto: { ico: "✈️", t: "Copiloto", e: "Un ayudante que va a tu lado: propone, avisa y hace tareas pesadas, pero quien decide eres tú.", i: "Microsoft llamó «Copilot» a su asistente, y GitHub Copilot ayuda a programar. La idea es que la persona siga al mando." },
+  socratico: { ico: "🏛️", t: "Método socrático", e: "Enseñar con preguntas para que la persona descubra la respuesta por sí misma.", i: "Lleva el nombre de Sócrates, un filósofo griego de hace unos 2.400 años que enseñaba conversando y preguntando." },
+  modoestudio: { ico: "📚", t: "Modo estudio", e: "Una forma de usar un asistente en la que te guía paso a paso y te hace preguntas, en vez de darte la respuesta.", i: "ChatGPT lo lanzó en julio de 2025 y Gemini una semana después, con el nombre de «Aprendizaje guiado»." },
+  rol: { ico: "🎭", t: "Rol", e: "El papel que le pides a la IA que interprete: profesor, entrenador, periodista, personaje histórico…", i: "El rol cambia el tono y el tipo de respuesta. No le da conocimientos nuevos: un «médico» de IA no es un médico." },
+  contexto: { ico: "📋", t: "Contexto", e: "La información que la IA necesita para ayudarte bien: para qué es, tu edad aproximada, qué ya sabes, cuánto tiempo tienes.", i: "Sin contexto, la IA responde para «una persona promedio» y adivina el resto." },
+  formato: { ico: "📐", t: "Formato", e: "La forma de la respuesta: una lista, una tabla, tres frases, un cuestionario, un correo…", i: "Pedir el formato ahorra tiempo: la respuesta llega lista para usar." },
+  alucinacion: { ico: "🤥", t: "Alucinación", e: "Cuando una IA inventa algo falso y lo dice como si fuera verdad: un dato, una cifra, un libro o una cita.", i: "Pasa porque elige palabras probables, no verdaderas. No miente a propósito: no sabe que no sabe." },
+  verificar: { ico: "🔎", t: "Verificar", e: "Comprobar si algo es cierto revisándolo en otra parte: un libro, una página confiable, una calculadora o una persona experta.", i: "Para un dato importante, busca al menos una fuente confiable que no sea la misma IA." },
+  fuente: { ico: "📚", t: "Fuente", e: "De dónde sale una información: un libro, un artículo, un sitio oficial, una persona que lo vio.", i: "Una fuente confiable dice quién la escribió y cuándo, y otras fuentes serias dicen lo mismo." },
+  privacidad: { ico: "🔒", t: "Privacidad", e: "Tu derecho a decidir quién sabe cosas sobre ti: dónde vives, cómo te llamas, qué fotos tuyas circulan.", i: "Lo que escribes en una IA puede guardarse en servidores de la empresa. Algunas permiten desactivar que se use para entrenar." },
+  datos: { ico: "🪪", t: "Datos personales", e: "Información que dice quién eres o cómo encontrarte: nombre completo, dirección, teléfono, colegio, fotos, contraseñas.", i: "Juntos son más peligrosos: tu nombre más tu colegio más tu foto permiten encontrarte." },
+  plagio: { ico: "📄", t: "Plagio", e: "Presentar como tuyo algo que hizo otra persona, o una IA, sin decirlo.", i: "Muchos colegios y universidades ya tienen reglas sobre cuándo y cómo se puede usar IA. Si no sabes, pregunta." },
+  lluvia: { ico: "💡", t: "Lluvia de ideas", e: "Juntar muchas ideas rápido, sin juzgarlas todavía, para después elegir la mejor.", i: "La IA es buena dando cantidad. Elegir y mejorar la mejor idea sigue siendo trabajo tuyo." },
+  traduccion: { ico: "🌎", t: "Traducción automática", e: "Una IA que pasa un texto o una voz de un idioma a otro.", i: "Aprendió con millones de textos traducidos por personas. Se equivoca más con chistes, refranes y nombres." },
+  accesibilidad: { ico: "♿", t: "Accesibilidad", e: "Hacer que la tecnología la puedan usar todas las personas, también quienes no ven, no oyen o no pueden moverse bien.", i: "Leer una pantalla en voz alta, subtítulos automáticos o describir fotos son usos de IA para la accesibilidad." },
+  token: { ico: "🧩", t: "Token", e: "Un pedacito de palabra con el que trabaja la IA, como viste en la clase 3.", i: "La IA ve «ferro» y «carril» como piezas, no letra por letra. Por eso le cuesta contar letras." },
+  proteina: { ico: "🧬", t: "Proteína", e: "Una de las piezas con que funciona tu cuerpo: forman músculos, llevan oxígeno en la sangre y combaten infecciones.", i: "Cada proteína es una cadena que se dobla en una forma 3D. Su forma decide su trabajo, por eso conocerla ayuda a crear medicinas." }
+};
+
+const MISIONES = [
+  { id: "trampa", nombre: "¿Superpoder o trampa?", caja: "mTrampa" },
+  { id: "tutor", nombre: "El tutor que pregunta", caja: "mTutor" },
+  { id: "pedido", nombre: "El pedido perfecto", caja: "mPedido" },
+  { id: "alucina", nombre: "Bit se equivoca muy seguro", caja: "mAlucina" },
+  { id: "datos", nombre: "¿Se lo cuento a la IA?", caja: "mDatos" },
+  { id: "poderes", nombre: "¿Qué superpoder usarías?", caja: "mPoderes" }
+];
+const lograr = Clase.lograr;
+Clase.iniciar({ clase: CLASE, icono: "🦸", misiones: MISIONES, diccionario: DICC });
+
+const $ = id => document.getElementById(id);
+const mezclar = lista => lista.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+const numero = txt => parseInt(String(txt).replace(/[^\d]/g, ""), 10);
+
+/* ---------- Tarjetas de decisión reutilizables (misiones 1, 4 y 5) ---------- */
+// casos: [{ p, r (índice correcto), e, extra? }]; botones: ["…", "…"]
+function decisiones({ caja, cont, res, casos, botones, alTerminar }) {
+  const hechos = {};
+  $(caja).innerHTML = casos.map((c, i) => `<div class="caso" data-i="${i}"><div class="txt">${i + 1}. ${c.p}</div>
+    ${c.q ? `<div style="margin-top:4px">${c.q}</div>` : ""}
+    <div class="ops">${botones.map((b, j) => `<button type="button" data-j="${j}">${b}</button>`).join("")}</div><div class="exp"></div></div>`).join("");
+  const contar = () => { $(cont).textContent = `Respondidas: ${Object.keys(hechos).length} de ${casos.length}`; };
+  contar();
+  $(caja).addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-j]");
+    if (!b) return;
+    const d = b.closest(".caso"), i = +d.dataset.i, c = casos[i];
+    if (i in hechos) return;
+    hechos[i] = +b.dataset.j === c.r;
+    d.querySelectorAll(".ops button").forEach((x, j) => { x.disabled = true; if (j === c.r) x.classList.add("bien"); });
+    if (!hechos[i]) b.classList.add("malo");
+    d.querySelector(".exp").innerHTML = `<p class="aviso ${hechos[i] ? "ok" : "mal"}" style="margin:8px 0 0">${hechos[i] ? "🎯" : "🤔"} ${Clase.conTerminos(c.e)}</p>${c.extra || ""}`;
+    contar();
+    if (Object.keys(hechos).length === casos.length) {
+      const bien = Object.values(hechos).filter(Boolean).length;
+      $(res).innerHTML = alTerminar(bien, casos.length);
+    }
+  });
+}
+
+/* ---------- Misión 1: ¿superpoder o trampa? ---------- */
+decisiones({
+  caja: "casosTrampa", cont: "contTrampa", res: "resTrampa",
+  botones: ["🦸 Superpoder", "🚫 Trampa", "🤔 Depende"],
+  casos: [
+    { p: "«Explícame las fracciones con un ejemplo de pizza.»", r: 0, e: "Superpoder: la IA te explica de otra forma, y quien aprende eres tú." },
+    { p: "Le pido que escriba el ensayo de historia y lo entrego con mi nombre.", r: 1, e: "Trampa: el ensayo es para que tú practiques escribir y ordenar ideas. Además, es [[plagio]]." },
+    { p: "«Hazme cinco preguntas de práctica para la prueba de ciencias.»", r: 0, e: "Superpoder: practicar con preguntas es una de las mejores maneras de estudiar." },
+    { p: "Uso la IA en el celular durante una prueba, sin que el profe sepa.", r: 1, e: "Trampa, sin duda. La prueba mide lo que sabes tú." },
+    { p: "Le pido diez ideas para mi cuento, elijo una y escribo el cuento yo.", r: 0, e: "Superpoder: una [[lluvia de ideas|lluvia]] para arrancar. El cuento, las palabras y el final son tuyos." },
+    { p: "Que la IA me corrija la ortografía de la tarea.", r: 2, e: "Depende: si la tarea es de ortografía, es trampa. Si no, puede servir, sobre todo si miras qué te corrigió para aprenderlo." },
+    { p: "Le pego los 20 ejercicios de matemáticas y copio las respuestas.", r: 1, e: "Trampa. Es justo lo que pasó en Turquía: mucha práctica «resuelta» y peor nota en el examen." },
+    { p: "«Revisa mi solución y dime en qué paso me equivoqué, sin darme la respuesta.»", r: 0, e: "Superpoder: encontrar tu propio error es de lo que más enseña." },
+    { p: "Le pido que resuma el libro que no leí, para el control de lectura.", r: 1, e: "Trampa: además, los resúmenes de IA a veces inventan escenas que no están en el libro." },
+    { p: "Hago con IA la imagen de portada de mi trabajo y escribo «Imagen hecha con IA».", r: 2, e: "Depende de las reglas del profe. Decirlo con claridad es lo correcto; lo que nunca vale es hacerla pasar por tuya." }
+  ],
+  alTerminar: (bien, n) => { lograr("trampa"); return `<p class="aviso info">Acertaste ${bien} de ${n}. La regla: si la IA piensa <strong>por</strong> ti, es trampa; si te ayuda a pensar <strong>mejor</strong>, es superpoder.
+    Ahora revisen los tres pedidos del juego de entrada. ¿Cuáles eran superpoder?</p>`; }
+});
+
+/* ---------- Misión 2: el tutor que pregunta ---------- */
+function burbuja(chat, quien, html, clase) {
+  const nombres = { bit: "Bit Profe", yo: "Tú", pista: "💡 Pista de Bit" };
+  $(chat).insertAdjacentHTML("beforeend", `<div class="msg ${clase || quien}"><span class="quien">${nombres[clase || quien]}</span>${html}</div>`);
+}
+$("pedirRespuesta").addEventListener("click", () => {
+  $("pedirRespuesta").disabled = true;
+  $("chatRespuestas").insertAdjacentHTML("beforeend", `<div class="msg yo"><span class="quien">Tú</span>¿Cuántas fotos caben?</div>
+    <div class="msg bit"><span class="quien">Bit Respuestas</span>Caben 16.000 fotos. ✅</div>
+    <div class="msg pista"><span class="quien">🤔 Piénsalo</span>Rapidísimo… pero ¿podrías resolver uno parecido sin ayuda? Prueba con Bit Profe y después el examen sorpresa.</div>`);
+});
+const PROFE = [
+  { q: "¡Hola! No te voy a dar la respuesta: la vamos a encontrar juntos. Primero: ¿qué es más grande, un GB o un MB?", ops: ["El GB", "El MB", "Son iguales"], r: 0,
+    pista: "Piensa en la clase 1: en GB se miden las películas 🎬 y en MB, una foto 📷." },
+  { q: "¡Exacto! Y ¿cuántos MB caben en 1 GB?", ops: ["10", "1.000", "1.000.000"], r: 1, pista: "Cada escalón, de KB a MB y de MB a GB, es × 1.000." },
+  { q: "¡Muy bien! Entonces, ¿cuántos MB son 64 GB?", ops: ["640 MB", "6.400 MB", "64.000 MB"], r: 2, pista: "Si 1 GB son 1.000 MB, 64 GB son 64 veces 1.000." },
+  { q: "Ya está todo en MB: hay 64.000 MB libres y cada foto usa 4 MB. ¿Qué operación hacemos?", ops: ["Sumar", "Multiplicar", "Dividir"], r: 2,
+    pista: "Queremos saber cuántas veces cabe 4 dentro de 64.000. ¿Qué operación responde «cuántas veces cabe»?" },
+  { q: "¡Esa es! Hazla tú: ¿cuánto es 64.000 ÷ 4?", num: 16000, pista: "Primero 64 ÷ 4 = 16. Después agrega los tres ceros de 64.000." }
+];
+let pasoProfe = 0;
+function preguntaProfe() {
+  const p = PROFE[pasoProfe];
+  burbuja("chatProfe", "bit", p.q);
+  $("opcionesProfe").innerHTML = p.num
+    ? `<input id="numProfe" inputmode="numeric" placeholder="Tu respuesta" aria-label="Tu respuesta"><button class="btn" id="enviarNum">Responder</button>`
+    : p.ops.map((o, j) => `<button class="btn sec" data-j="${j}">${o}</button>`).join("");
+}
+function responderProfe(texto, ok) {
+  const p = PROFE[pasoProfe];
+  burbuja("chatProfe", "yo", texto);
+  if (!ok) { burbuja("chatProfe", "bit", p.pista, "pista"); return; }
+  pasoProfe++;
+  if (pasoProfe < PROFE.length) { preguntaProfe(); return; }
+  burbuja("chatProfe", "bit", "¡16.000 fotos! 🎉 Fíjate: yo no te di la respuesta. La encontraste tú, así que ahora sabes hacerla. ¿Te animas con el examen sorpresa?");
+  $("opcionesProfe").innerHTML = "";
+  $("examen").classList.remove("oculto");
+}
+$("opcionesProfe").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-j]");
+  if (b) { responderProfe(b.textContent, +b.dataset.j === PROFE[pasoProfe].r); return; }
+  if (e.target.id === "enviarNum") {
+    const v = $("numProfe").value.trim();
+    if (!v) return;
+    responderProfe(v, numero(v) === PROFE[pasoProfe].num);
+    if ($("numProfe")) $("numProfe").value = "";
+  }
+});
+$("opcionesProfe").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "numProfe") $("enviarNum").click(); });
+preguntaProfe();
+$("revisarExamen").addEventListener("click", () => {
+  const v = numero($("resExamen").value);
+  if (v === 1600) {
+    $("salidaExamen").innerHTML = `<p class="aviso ok">🎯 ¡1.600 canciones! 8 GB = 8.000 MB, y 8.000 ÷ 5 = 1.600. Lo resolviste sin ayuda: eso es aprender de verdad.</p>`;
+    lograr("tutor");
+  } else if (v === 1600000 || v === 16) {
+    $("salidaExamen").innerHTML = `<p class="aviso mal">Casi. Revisa el paso de pasar los GB a MB: ¿cuántos MB son 8 GB?</p>`;
+  } else {
+    $("salidaExamen").innerHTML = `<p class="aviso mal">Todavía no. Repite los pasos de Bit Profe: primero pasa los GB a MB, después mira cuántas veces cabe 5.</p>`;
+  }
+});
+$("resExamen").addEventListener("keydown", (e) => { if (e.key === "Enter") $("revisarExamen").click(); });
+
+/* ---------- Misión 3: el pedido perfecto ---------- */
+const NOMBRES_CAMPO = { rol: "🎭 Rol", tarea: "🎯 Tarea", contexto: "📋 Contexto", formato: "📐 Formato" };
+const FALTA = {
+  rol: "No dijiste quién debe ser Bit, así que eligió el tono por su cuenta.",
+  tarea: "Sin tarea, Bit no sabe qué hacer.",
+  contexto: "Sin contexto, Bit no sabe tu edad ni para qué es, así que adivinó.",
+  formato: "Sin formato, Bit eligió la forma de la respuesta y quedó difícil de usar."
+};
+const RETOS_PEDIDO = [
+  { necesidad: "🪐 Tienes prueba de los planetas el viernes y quieres <strong>practicar</strong> el orden y el tamaño de los planetas.",
+    campos: {
+      rol: [ { t: "Eres un profesor paciente.", ok: 1, intro: "¡Claro! Vamos paso a paso y sin apuro. 😊", fb: "Un profe paciente explica despacio y anima." },
+             { t: "Eres un pirata.", intro: "¡Arrr, grumete! 🏴‍☠️", fb: "Un pirata es divertido, pero no ayuda a estudiar." },
+             { t: "Eres un chef.", intro: "¡Marchando una receta de planetas! 👨‍🍳", fb: "¿Un chef para estudiar astronomía? No pega." } ],
+      tarea: [ { t: "Hazme preguntas para practicar sobre los planetas.", ok: 1, fb: "Pediste exactamente lo que necesitas: practicar." },
+               { t: "Háblame de planetas.", k: "vaga", fb: "«Háblame de» es muy vago: Bit te soltó información, no práctica." },
+               { t: "Escribe un poema sobre planetas.", k: "otra", fb: "Un poema es bonito, pero no te prepara para la prueba." } ],
+      contexto: [ { t: "Tengo 10 años y la prueba es sobre el orden de los planetas y su tamaño.", ok: 1, fb: "Bit sabe tu nivel y el tema exacto." },
+                  { t: "Me gusta el fútbol.", fb: "Es verdad, pero no tiene nada que ver con la prueba." } ],
+      formato: [ { t: "Cinco preguntas de opción múltiple, sin las respuestas hasta que conteste.", ok: 1, fb: "Llega listo para practicar, y sin spoilers." },
+                 { t: "Un ensayo de tres páginas.", k: "malo", fb: "Un ensayo largo no sirve para practicar rápido." } ]
+    },
+    resp: {
+      vaga: "Los planetas son cuerpos celestes que giran alrededor de una estrella. En nuestro sistema solar hay ocho: Mercurio, Venus, la Tierra, Marte, Júpiter, Saturno, Urano y Neptuno. Se dividen en rocosos y gaseosos. Además existen los exoplanetas, que giran alrededor de otras estrellas, y se han descubierto miles… (y sigue tres párrafos más)",
+      otra: "Ocho planetas giran sin parar,\nalrededor del Sol van a bailar.\nMercurio corre, Neptuno se va,\ny la Tierra, tranquila, nos lleva a pasear. 🎵",
+      sinFormato: "¡Vamos a practicar! ¿Cuál es el planeta más cercano al Sol? Es Mercurio. ¿Y el más grande? Júpiter. ¿Cuál está después de la Tierra? Marte. ¿Y el más lejano? Neptuno. (Las respuestas vienen pegadas a las preguntas: no alcanzas a pensar.)",
+      malo: "ENSAYO: PREGUNTAS SOBRE LOS PLANETAS\n\nIntroducción. Desde tiempos antiguos, la humanidad ha mirado al cielo preguntándose por esos puntos de luz que se movían entre las estrellas… (página 1 de 3)",
+      sinContexto: "1. ¿Qué ley de Kepler dice que las órbitas son elipses?  a) la primera  b) la segunda  c) la tercera\n2. ¿Qué planeta tiene la mayor inclinación de su eje?  a) Urano  b) Venus  c) Marte\n3. ¿Cuál es la excentricidad de la órbita de Mercurio?…\n(Preguntas difíciles: Bit no sabía tu edad ni el tema de la prueba.)",
+      bueno: "1. ¿Cuál es el planeta más cercano al Sol?  a) Venus  b) Mercurio  c) Marte\n2. ¿Cuál es el planeta más grande?  a) Júpiter  b) Saturno  c) la Tierra\n3. ¿Qué planeta está entre la Tierra y Júpiter?  a) Venus  b) Marte  c) Urano\n4. ¿Cuál es el más lejano?  a) Urano  b) Saturno  c) Neptuno\n5. ¿Cuál es más grande, la Tierra o Marte?\n\nContéstame y te digo cuántas acertaste."
+    } },
+  { necesidad: "🎲 Vas a hacer una <strong>tarde de juegos</strong> en casa con amigos y quieres un plan. Son seis, de 10 a 15 años, por tres horas y casi sin dinero.",
+    campos: {
+      rol: [ { t: "Eres un organizador de fiestas con experiencia.", ok: 1, intro: "¡Me encanta organizar! Aquí va mi propuesta: 🎉", fb: "Un organizador piensa en horarios, materiales y en que nadie se aburra." },
+             { t: "Eres un dinosaurio.", intro: "¡ROARRR! 🦖", fb: "Muy gracioso, pero un dinosaurio no sabe organizar fiestas." },
+             { t: "Eres un profesor de matemáticas.", intro: "Muy bien, alumnos.", fb: "No es mala persona para pedirle algo, pero no es el experto en fiestas." } ],
+      tarea: [ { t: "Haz un plan para una tarde de juegos en casa.", ok: 1, fb: "Pediste un plan concreto." },
+               { t: "Ayúdame con una fiesta.", k: "vaga", fb: "«Ayúdame con una fiesta» es tan vago que Bit tuvo que preguntar o adivinar." },
+               { t: "Cuéntame la historia de las fiestas.", k: "otra", fb: "Interesante, pero no organiza tu tarde." } ],
+      contexto: [ { t: "Somos 6 amigos de 10 a 15 años, son 3 horas y casi no tenemos dinero.", ok: 1, fb: "Con cuántos, qué edades, cuánto tiempo y cuánta plata, el plan calza." },
+                  { t: "Mi color favorito es el verde.", fb: "Lindo dato, pero no ayuda a planear." } ],
+      formato: [ { t: "Una tabla con hora, actividad y lo que necesitamos.", ok: 1, fb: "Una tabla se lee de un vistazo y se puede imprimir." },
+                 { t: "Una canción.", k: "malo", fb: "Una canción no sirve como plan." } ]
+    },
+    resp: {
+      vaga: "¡Claro! ¿Qué tipo de fiesta? Puedo ayudarte con decoración, comida, música, invitaciones, juegos o disfraces. Puede ser temática, de superhéroes o de piratas. También puedes alquilar un salón o contratar un animador…",
+      otra: "Las fiestas existen desde hace miles de años. En la antigua Roma, por ejemplo, en diciembre se celebraban las Saturnales, con banquetes y regalos…",
+      sinFormato: "Para la tarde de juegos pueden empezar con un juego para romper el hielo, luego algo con movimiento, después comer algo y al final un juego tranquilo. Necesitarán cartas, una pelota, papel, lápices y algo para picar. También pueden hacer un torneo… (todo en un solo párrafo largo)",
+      malo: "🎵 Una tarde de juegos vamos a jugar,\ncon cartas y pelotas sin parar.\nLa merienda llega, ¡qué alegría!\nY seguimos jugando todo el día. 🎵",
+      sinContexto: "<table><tr><th>Hora</th><th>Actividad</th><th>Qué necesitamos</th></tr><tr><td>15:00</td><td>Recepción de 20 invitados</td><td>Globos y decoración</td></tr><tr><td>16:00</td><td>Show de un mago contratado</td><td>Pagar al mago</td></tr><tr><td>17:00</td><td>Pizza para todos</td><td>Pedir 6 pizzas grandes</td></tr></table>\n(Bit no sabía cuántos eran ni cuánto dinero había, y adivinó una fiesta grande y cara.)",
+      bueno: "<table><tr><th>Hora</th><th>Actividad</th><th>Qué necesitamos</th></tr><tr><td>15:00</td><td>Mímica de películas para romper el hielo</td><td>Papelitos con nombres de películas</td></tr><tr><td>15:40</td><td>Búsqueda del tesoro por la casa</td><td>Cinco pistas escritas y un «tesoro» (dulces)</td></tr><tr><td>16:30</td><td>Merienda hecha por ustedes</td><td>Pan, queso, fruta y jugo</td></tr><tr><td>17:00</td><td>Torneo de cartas o juegos de mesa en parejas</td><td>Una baraja o los juegos que haya en casa</td></tr><tr><td>17:45</td><td>Votar el mejor momento y despedida</td><td>Nada</td></tr></table>\nCosto: casi cero. 🙌"
+    } },
+  { necesidad: "📰 En las noticias dicen que <strong>El Niño</strong> traerá lluvias y no entiendes qué es. Quieres una explicación corta que puedas contarle a tu familia.",
+    campos: {
+      rol: [ { t: "Eres un periodista de ciencia que explica a niños.", ok: 1, intro: "¡Buena pregunta! Te lo cuento fácil:", fb: "Un periodista de ciencia sabe explicar cosas difíciles con palabras simples." },
+             { t: "Eres un abogado.", intro: "Conforme a lo solicitado, expongo:", fb: "Un abogado no es el experto en clima, y habla difícil." },
+             { t: "Eres un robot muy serio.", intro: "PROCESANDO SOLICITUD.", fb: "Un robot serio responde frío y técnico." } ],
+      tarea: [ { t: "Explícame qué es el fenómeno de El Niño.", ok: 1, fb: "Pediste justo lo que no entiendes." },
+               { t: "Dime algo del clima.", k: "vaga", fb: "«Algo del clima» es tan amplio que Bit habló de cualquier cosa." },
+               { t: "Dime qué tiempo hará mañana.", k: "otra", fb: "Eso es otra pregunta, y además Bit no puede mirar el cielo." } ],
+      contexto: [ { t: "Tengo 10 años, vivo en Ecuador y la noticia dice que El Niño traerá lluvias.", ok: 1, fb: "Bit sabe tu edad, dónde vives y qué leíste: puede darte un ejemplo cercano." },
+                  { t: "Tengo un perro que se llama Max.", fb: "Max seguro es genial, pero no ayuda a explicar El Niño." } ],
+      formato: [ { t: "Tres frases cortas y un ejemplo de mi vida diaria.", ok: 1, fb: "Corto y con ejemplo: lo puedes contar en la cena." },
+                 { t: "Una tabla de veinte columnas.", k: "malo", fb: "Una tabla gigante no cabe ni se entiende." } ]
+    },
+    resp: {
+      vaga: "El clima es el conjunto de condiciones de la atmósfera de un lugar durante mucho tiempo: temperatura, lluvia, viento y humedad. No es lo mismo que el tiempo, que es lo que pasa hoy. Los climas del mundo se clasifican en tropical, seco, templado, frío y polar…",
+      otra: "No puedo mirar por la ventana 🙃. Para saber qué tiempo hará mañana, revisa el pronóstico del servicio meteorológico de tu país.",
+      sinFormato: "El fenómeno de El Niño-Oscilación del Sur es un patrón climático acoplado entre el océano y la atmósfera que se caracteriza por el calentamiento anómalo de la superficie del mar en el Pacífico ecuatorial central y oriental, el debilitamiento de los vientos alisios y cambios en la circulación atmosférica… (cuatro párrafos más)",
+      malo: "| Fenómeno | Océano | Temperatura | Vientos | Lluvias | Pesca | Cultivos | Año | Duración | Intensidad | … (la tabla no cabe en la pantalla)",
+      sinContexto: "1. El Niño es un calentamiento del océano Pacífico que cambia el clima en muchas partes del mundo.\n2. Los vientos alisios se debilitan y el agua caliente se mueve hacia América.\n3. Ejemplo: en Australia puede traer sequías.\n(Correcto, pero con un ejemplo lejano y palabras difíciles: Bit no sabía dónde vives ni tu edad.)",
+      bueno: "1. El Niño pasa cuando el mar frente a Ecuador y Perú se calienta más de lo normal.\n2. Del mar caliente se evapora más agua, y esa agua cae como lluvias muy fuertes, sobre todo en la Costa.\n3. Por eso puede haber inundaciones, y conviene estar atentos a los avisos.\n\nEjemplo de tu vida: es como cuando hierves agua para un té y la cocina se llena de vapor. Con el mar caliente, el cielo se llena de nubes."
+    } }
+];
+let retoPedido = 0;
+const elegidos = {};
+function pintarRetoPedido() {
+  const R = RETOS_PEDIDO[retoPedido];
+  $("tituloRetoPedido").textContent = `Reto ${retoPedido + 1} de ${RETOS_PEDIDO.length}`;
+  $("necesidad").innerHTML = `<strong>Lo que necesitas:</strong> ${R.necesidad}`;
+  $("camposPedido").innerHTML = Object.keys(NOMBRES_CAMPO).map(k => {
+    const ops = mezclar(R.campos[k].map((o, i) => [i, o]));
+    return `<div class="campo"><label for="c_${k}">${NOMBRES_CAMPO[k]}</label><select id="c_${k}" data-k="${k}">
+      <option value="-1">— no lo digo —</option>${ops.map(([i, o]) => `<option value="${i}">${o.t}</option>`).join("")}</select></div>`;
+  }).join("");
+  Object.keys(NOMBRES_CAMPO).forEach(k => elegidos[k] = -1);
+  $("respuestaBit").textContent = "Aquí aparecerá la respuesta.";
+  $("estrellas").innerHTML = ""; $("salidaPedido").innerHTML = "";
+  $("enviarPedido").disabled = false;
+  textoPedido();
+}
+function textoPedido() {
+  const R = RETOS_PEDIDO[retoPedido];
+  const partes = Object.keys(NOMBRES_CAMPO).filter(k => elegidos[k] >= 0).map(k => R.campos[k][elegidos[k]].t);
+  $("pedidoTexto").textContent = partes.length ? partes.join(" ") : "(Tu pedido está vacío: elige los ingredientes.)";
+}
+$("camposPedido").addEventListener("change", (e) => {
+  const s = e.target.closest("select[data-k]");
+  if (s) { elegidos[s.dataset.k] = +s.value; textoPedido(); }
+});
+$("enviarPedido").addEventListener("click", () => {
+  const R = RETOS_PEDIDO[retoPedido], C = R.campos;
+  const op = k => elegidos[k] >= 0 ? C[k][elegidos[k]] : null;
+  const ok = k => Boolean(op(k)?.ok);
+  let cuerpo;
+  if (!op("tarea")) cuerpo = "🤖 ¿En qué te ayudo? No me dijiste qué quieres que haga.";
+  else if (!ok("tarea")) cuerpo = R.resp[op("tarea").k];
+  else if (!op("formato")) cuerpo = R.resp.sinFormato;
+  else if (!ok("formato")) cuerpo = R.resp.malo;
+  else cuerpo = ok("contexto") ? R.resp.bueno : R.resp.sinContexto;
+  const intro = op("rol")?.intro;
+  $("respuestaBit").innerHTML = (intro ? `<strong>${intro}</strong>\n\n` : "") + cuerpo;
+  const estrellas = Object.keys(NOMBRES_CAMPO).map(k => ({ k, si: ok(k), txt: op(k) ? op(k).fb : FALTA[k] }));
+  $("estrellas").innerHTML = estrellas.map(s => `<li class="${s.si ? "si" : "no"}">${s.si ? "⭐" : "✖️"} <strong>${NOMBRES_CAMPO[s.k]}:</strong> ${s.txt}</li>`).join("");
+  const total = estrellas.filter(s => s.si).length;
+  if (total < 4) {
+    $("salidaPedido").innerHTML = `<p class="aviso mal">${total} de 4 estrellas. Cambia los ingredientes marcados con ✖️ y vuelve a enviar.</p>`;
+    return;
+  }
+  $("enviarPedido").disabled = true;
+  if (retoPedido < RETOS_PEDIDO.length - 1) {
+    $("salidaPedido").innerHTML = `<p class="aviso ok">⭐⭐⭐⭐ ¡Pedido perfecto! Compara esta respuesta con las anteriores.</p><button class="btn" id="sigPedido">Siguiente reto →</button>`;
+  } else {
+    $("salidaPedido").innerHTML = `<p class="aviso ok">⭐⭐⭐⭐ ¡Tres pedidos perfectos! Rol, tarea, contexto y formato: con eso cualquier asistente te entiende mucho mejor.</p>`;
+    lograr("pedido");
+  }
+});
+$("salidaPedido").addEventListener("click", (e) => { if (e.target.id === "sigPedido") { retoPedido++; pintarRetoPedido(); } });
+pintarRetoPedido();
+
+/* ---------- Misión 4: Bit se equivoca muy seguro ---------- */
+const letrasFerro = "ferrocarril".split("").map(l => `<span class="${l === "r" ? "r" : ""}">${l}</span>`).join("");
+decisiones({
+  caja: "casosAlucina", cont: "contAlucina", res: "resAlucina",
+  botones: ["✅ Está bien", "❌ Tiene un error"],
+  casos: [
+    { p: "¿Cuántas letras r tiene la palabra «ferrocarril»?", q: "🤖 <em>«La palabra ferrocarril tiene 3 letras r.»</em>", r: 1,
+      e: "Tiene un error: son 4. 🔎 Cómo verificar: cuéntalas tú. La IA ve [[tokens|token]] (pedazos de palabras, clase 3), no letras sueltas, por eso le cuesta contarlas.",
+      extra: `<div class="letras">${letrasFerro}</div>` },
+    { p: "¿Quién ganó el Mundial de fútbol 2022?", q: "🤖 <em>«Argentina. Le ganó a Francia en la final, por penales.»</em>", r: 0,
+      e: "Está bien. 🔎 Cómo verificar: en la página de la FIFA o en un periódico. Fue un dato muy repetido en internet, por eso la IA lo sabe bien." },
+    { p: "Necesito un libro para mi trabajo sobre volcanes.", q: "🤖 <em>«Te recomiendo «El corazón de fuego: volcanes de los Andes», de Martina Velasco Ruiz (Editorial Cordillera, 2016). En la página 42 explica cómo se forman.»</em>", r: 1,
+      e: "Tiene un error: ese libro no existe (lo inventamos para el juego, igual que lo haría una IA). Suena perfecto, con autora, editorial, año y página. 🔎 Cómo verificar: búscalo en una biblioteca o en internet. Si no aparece en ninguna parte, no existe." },
+    { p: "¿Cuánto es 48 × 25?", q: "🤖 <em>«48 × 25 = 1.250»</em>", r: 1,
+      e: "Tiene un error: es 1.200. 🔎 Cómo verificar: con una calculadora, o a mano: 48 × 100 = 4.800, y como 25 es la cuarta parte de 100, 4.800 ÷ 4 = 1.200. Las IA de hoy calculan mucho mejor, pero en cuentas largas todavía se equivocan." },
+    { p: "¿Cuál es el planeta más grande del sistema solar?", q: "🤖 <em>«Júpiter. Adentro le cabrían más de mil Tierras.»</em>", r: 0,
+      e: "Está bien: le caben unas 1.300 Tierras. 🔎 Cómo verificar: en la página de la NASA o en un libro de ciencias." },
+    { p: "¿Qué logró primero el telescopio espacial James Webb?", q: "🤖 <em>«El James Webb tomó la primera foto de un planeta fuera del sistema solar.»</em>", r: 1,
+      e: "Tiene un error: esa primera foto es de 2004, de otro telescopio. ¡Y pasó de verdad! En 2023, Bard, la IA de Google, dio esta misma respuesta en su anuncio de lanzamiento. Ese día la empresa perdió unos 100.000 millones de dólares en la bolsa. 🔎 Cómo verificar: en la página de la NASA." }
+  ],
+  alTerminar: (bien, n) => { lograr("alucina"); return `<p class="aviso info">Acertaste ${bien} de ${n}. Fíjate: las respuestas falsas sonaban igual de seguras que las verdaderas. Por eso la regla es
+    <strong>verificar todo lo importante</strong>: cifras, fechas, nombres, citas y libros. ¡Una IA no sabe que no sabe!</p>`; }
+});
+
+/* ---------- Misión 5: ¿se lo cuento a la IA? ---------- */
+decisiones({
+  caja: "casosDatos", cont: "contDatos", res: "resDatos",
+  botones: ["✅ Lo puedo escribir", "🔒 Nunca lo escribo"],
+  casos: [
+    { p: "«Estoy estudiando fracciones equivalentes y no las entiendo.»", r: 0, e: "Sí: es tu duda de estudio, no dice quién eres." },
+    { p: "Tu contraseña del colegio o de un juego.", r: 1, e: "Nunca. Una contraseña no se le da a nadie, ni a una IA. Ninguna IA seria te la va a pedir." },
+    { p: "Tu dirección completa.", r: 1, e: "Nunca: dice dónde encontrarte. Para pedir ideas de un paseo basta con la ciudad." },
+    { p: "«Me gustan los dinosaurios y el fútbol, dame ejemplos con eso.»", r: 0, e: "Sí: tus gustos sirven de [[contexto]] y no te identifican." },
+    { p: "Una foto de tu pasaporte o de tu cédula.", r: 1, e: "Nunca: es tu identidad completa, con número, foto y fecha de nacimiento." },
+    { p: "El número de celular de tu mamá.", r: 1, e: "Nunca: no es tu dato, y sirve para estafas." },
+    { p: "Un secreto que te contó un amigo, para pedir un consejo.", r: 1, e: "Nunca con nombres: el secreto no es tuyo. Si necesitas consejo, cuéntalo sin nombres o, mejor, habla con un adulto de confianza." },
+    { p: "Una foto de tus amigos, sin preguntarles.", r: 1, e: "Nunca sin su permiso: sus caras son sus [[datos personales|datos]]." },
+    { p: "Un problema de la tarea de matemáticas.", r: 0, e: "Sí (para que te guíe, no para copiar la respuesta)." },
+    { p: "Tu nombre completo junto con el de tu colegio.", r: 1, e: "Nunca juntos: con esos dos datos cualquiera puede encontrarte. Para pedir ayuda no hacen falta." }
+  ],
+  alTerminar: (bien, n) => { lograr("datos"); return `<p class="aviso info">Acertaste ${bien} de ${n}. La regla: <strong>cuenta tu duda, no tu identidad</strong>. Y lo que es de otra persona, o es secreto, no se pega en un chat.
+    En 2023, ingenieros de Samsung pegaron código secreto de su empresa en ChatGPT, y Samsung terminó prohibiendo estas IA en el trabajo.</p>`; }
+});
+
+/* ---------- Misión 6: ¿qué superpoder usarías? ---------- */
+const PODERES = { traducir: "📷 Traducir con la cámara", identificar: "🔍 Reconocer algo en una foto", describir: "👁️ Describir lo que ve la cámara",
+  repasar: "🧠 Hacerme preguntas de repaso", conversar: "🗣️ Conversar para practicar", ideas: "💡 Lluvia de ideas" };
+const PROBLEMAS = [
+  { p: "✈️ En un viaje, un letrero está en japonés y no entiendes nada.", r: "traducir", e: "Google Traductor o Google Lens lo traducen apuntando con la cámara." },
+  { p: "🌿 Encontraste una planta rara en el parque y quieres saber cuál es.", r: "identificar", e: "Google Lens o apps como Seek reconocen plantas y animales en una foto. Igual, ¡no te comas nada por lo que diga una app!" },
+  { p: "🥫 Tu abuelo casi no ve y quiere saber qué dice la etiqueta de una lata.", r: "describir", e: "Be My Eyes y otras apps describen en voz alta lo que ve la cámara." },
+  { p: "📖 Ya leíste el capítulo de 30 páginas y quieres repasarlo antes del examen.", r: "repasar", e: "Pídele a un asistente que te haga preguntas sobre tus apuntes. Ojo: después de leerlo, no en vez de leerlo." },
+  { p: "🌍 Quieres practicar inglés hablando, pero te da vergüenza equivocarte.", r: "conversar", e: "Un asistente o Duolingo conversan contigo sin apuro y sin reírse." },
+  { p: "🏆 Hay que inventar un nombre para el equipo del colegio y no se les ocurre nada.", r: "ideas", e: "La IA da muchas ideas rápido; el equipo elige y mejora la mejor." }
+];
+const ordenPoderes = mezclar(Object.keys(PODERES));
+$("emparejar").innerHTML = PROBLEMAS.map((x, i) => `<div class="fila" data-i="${i}"><div>${x.p}<div class="exp" style="font-size:14px;color:var(--suave)"></div></div>
+  <select aria-label="Superpoder para el problema ${i + 1}"><option value="">— elige un superpoder —</option>${ordenPoderes.map(k => `<option value="${k}">${PODERES[k]}</option>`).join("")}</select></div>`).join("");
+$("revisarPoderes").addEventListener("click", () => {
+  let bien = 0, vacios = 0;
+  $("emparejar").querySelectorAll(".fila").forEach(f => {
+    const x = PROBLEMAS[+f.dataset.i], v = f.querySelector("select").value;
+    f.classList.remove("bien", "malo");
+    f.querySelector(".exp").textContent = "";
+    if (!v) { vacios++; return; }
+    if (v === x.r) { bien++; f.classList.add("bien"); f.querySelector(".exp").textContent = "✅ " + x.e; }
+    else f.classList.add("malo");
+  });
+  if (bien === PROBLEMAS.length) {
+    $("resPoderes").innerHTML = `<p class="aviso ok">🎯 ¡Los seis! Fíjate que en todos la IA <strong>ayuda</strong> a una persona a hacer algo, y la persona sigue decidiendo.</p>`;
+    lograr("poderes");
+  } else {
+    $("resPoderes").innerHTML = `<p class="aviso mal">Llevas ${bien} de ${PROBLEMAS.length}.${vacios ? (vacios === 1 ? " Te falta uno por elegir." : ` Te faltan ${vacios} por elegir.`) : ""} Cambia los que quedaron en rojo y revisa otra vez.</p>`;
+  }
+});
+</script>
+</body>
+</html>
