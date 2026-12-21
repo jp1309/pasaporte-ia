@@ -112,7 +112,7 @@ Insiste en algo honesto: **todavía no se sabe qué significan las codas**. La I
 
 ### 8 · El cielo
 
-Conecta con la clase 5: el aviso de inundaciones es la misma jugada, **predecir**. Después abran los papeles del juego de entrada: ¿cuántos lugares acertaron? ¿Cuál no se les había ocurrido?
+Conecta con la clase 5: el aviso de inundaciones es la misma jugada, **predecir**. Después cierren la gira con los papeles del juego de entrada (tarjeta «Fin de la gira»): lean los papeles y comparen con las seis paradas (cancha, calle, laboratorio, historia, mar, cielo). Si alguien escribió una, se lleva el punto. Lo normal es que hayan escrito apps que usan a diario (YouTube, TikTok, mapas, filtros): también tienen IA, y sirven para mostrar que la gira enseñó la IA que no se ve desde el celular. Cierre: cada uno elige la parada que menos se imaginaba y cuenta qué le sorprendió.
 
 ### 9 · El piloto eres tú · Misión 5
 
