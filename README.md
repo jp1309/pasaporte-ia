@@ -12,7 +12,7 @@ Cada clase tiene un video introductorio, una página interactiva con misiones y 
 | 3 | ¿Cómo «piensa» ChatGPT? | Lista (página, guía y video) |
 | 4 | IA que crea: imágenes, voz y música | Lista (página, guía y video) |
 | 5 | La IA como superpoder | Lista (página, guía y video) |
-| 6 | IA con cabeza: ética, seguridad y futuro | Lista (página, guía y video) |
+| 6 | La IA en acción: la gira de Bit y tu propio juego | Página y guía listas; video en preparación |
 
 ## Estructura
 

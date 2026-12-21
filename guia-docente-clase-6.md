@@ -1,171 +1,149 @@
-# Guía para el profesor · Clase 6: IA con cabeza
+# Guía para el profesor · Clase 6: La IA en acción
 
-**Duración:** sin límite fijo; lo importante es cubrir los conceptos. Es la clase más larga: conviene partirla en dos o tres días y dejar el proyecto para el último · **Alumnos:** 10 y 15 años, con el mismo contenido para los dos. Donde dice **«Si a alguno le cuesta»** hay una explicación más simple para acompañar al menor.
+**Duración:** sin límite fijo; lo importante es cubrir los conceptos. Conviene partirla en dos días: la gira el primero y el juego el segundo · **Alumnos:** 10 y 15 años, con el mismo contenido para los dos. Donde dice **«Si a alguno le cuesta»** hay una explicación más simple para acompañar al menor.
 **Página:** https://jp1309.github.io/pasaporte-ia/clase-6.html (abrir en Chrome, en una computadora)
+
+## La idea de la clase
+
+Las cinco clases anteriores explicaron **cómo funciona** la IA. Esta sube de nivel: Bit sale de gira por seis lugares donde la IA **ya trabaja de verdad** (la cancha, la calle, el laboratorio, la historia, el mar y el cielo). Al final los chicos dejan de usar IA y **crean con ella**: inventan un juego y una IA escribe el código.
+
+La ética no desaparece, pero ocupa un solo tramo corto, «El piloto eres tú», que sale de lo que vieron en la gira: en casi todas las paradas la IA propone y una persona decide.
 
 ## Objetivos
 
 Al terminar la clase, los chicos podrán:
 
-1. Hacerle a cualquier IA cuatro preguntas: **¿es justa?, ¿quién decide?, ¿es segura para mí?, ¿qué cuesta y a quién?**
-2. Explicar por qué **borrar la columna injusta no basta** y cómo se corrige un sesgo.
-3. Decidir cuándo una IA puede actuar **sola**, cuándo debe **proponer** y cuándo deciden **solo personas**.
-4. Reconocer la **adulación** y los trucos para no dejarte ir, y saber cuándo contarle a un adulto.
-5. Defender dos posturas en el debate sobre los **derechos de autor**.
-6. Comparar el gasto de energía de la IA con cosas de la casa.
-7. Explicar qué es un **agente** y ver un trabajo como un conjunto de **tareas**.
-8. Diseñar, construir y presentar un **proyecto propio**.
+1. Reconocer en cualquier IA una de **tres jugadas**: reconocer, predecir o crear.
+2. Contar al menos **cuatro usos reales** de la IA fuera del celular, con un dato de cada uno.
+3. Explicar por qué un carro sin conductor usa **cámaras, lidar y radar** a la vez.
+4. Decidir cuándo una IA puede actuar **sola**, cuándo **propone** y cuándo deciden **solo personas**.
+5. **Crear un juego** con IA: describirlo, probarlo, encontrar errores y pedir cambios.
 
 ## Antes de la clase
 
-- Usen siempre **la misma computadora y el mismo navegador**: el diploma aparece solo si están allí los seis sellos. Si falta alguno, la página dice cuál y lleva a esa clase.
-- Abre [¡Corre, dibuja!](https://quickdraw.withgoogle.com/?locale=es) y [el juego del jefe](https://www.survivalofthebestfit.com/game). El segundo está en inglés: acompáñalos para traducir.
-- Papel, marcadores, cartón y tijeras para el prototipo. La impresora, si tienes.
-- Decide **quién será el público** del proyecto: abuelos, primos o vecinos por videollamada. Tener público real cambia todo.
-- Lee antes el paso 5. Toca los chatbots que hacen de amigos, y puede salir algo que quieran contarte.
+- Usen siempre **la misma computadora y el mismo navegador**: el diploma aparece solo si están allí los seis sellos.
+- Abre antes [la hemoglobina](https://alphafold.ebi.ac.uk/entry/P69905) y [la p53](https://alphafold.ebi.ac.uk/entry/AF-P04637-F1) en AlphaFold: el dibujo 3D tarda unos segundos en cargar. Abajo aparece un aviso de cookies; la página se puede usar sin aceptarlo.
+- Si van a usar **Merlin**, instálenla antes en un celular y descarguen el paquete de aves de su zona (pesa bastante). Lo ideal es salir temprano en la mañana.
+- Para el juego hace falta **Gemini o Claude con la cuenta de un adulto**. Entra antes con la sesión iniciada y comprueba que el botón **+** de Gemini, junto a la caja de texto, muestra **Canvas** (sin sesión aparece apagado).
+- **Parlantes o audífonos** para la misión de las ballenas.
+- Papel y lápiz para el juego de entrada.
 
 ## Plan de la clase
 
 | Orden | Actividad | En la página |
 |---|---|---|
-| 1 | Juego de entrada: la línea roja | Arriba, desplegable |
+| 1 | Juego de entrada: ¿dónde hay IA? | Arriba, desplegable |
 | 2 | Video | Paso 1 (cuando esté listo) |
-| 3 | La gran idea: motor y frenos | Paso 2 |
-| 4 | Lo justo · **Misión 1** | Paso 3 |
-| 5 | Laboratorio: los enchufes | Laboratorio |
-| 6 | Quién decide · **Misión 2** · leyes | Paso 4 |
-| 7 | Lo seguro · **Misión 3** | Paso 5 |
-| 8 | Debate: ¿de quién es? | Paso 6 |
-| 9 | El planeta · **Misión 4** | Paso 7 |
-| 10 | El futuro · **Misión 5** | Paso 8 |
-| 11 | El gran repaso | **Misión 6** |
-| 12 | Proyecto final | Paso 9 · **Misión 7** |
-| 13 | Conversemos | Paso 10 |
-| 14 | Acuerdo, sello y diploma | Paso 11 |
+| 3 | La gran idea: tres jugadas y el mapa de la gira | Paso 2 |
+| 4 | La cancha · **Misión 1** | Parada 1 |
+| 5 | La calle · **Misión 2** | Parada 2 |
+| 6 | El laboratorio · laboratorio de AlphaFold | Parada 3 |
+| 7 | La historia · **Misión 3** | Parada 4 |
+| 8 | El mar y el bosque · **Misión 4** · Merlin | Parada 5 |
+| 9 | El cielo y cierre de la gira | Parada 6 |
+| 10 | El piloto eres tú · **Misión 5** | Paso 3 |
+| 11 | El gran repaso · **Misión 6** | — |
+| 12 | Crea tu juego · **Misión 7** | Paso 4 |
+| 13 | Conversemos, acuerdo, sello y diploma | Pasos 5 y 6 |
 
-**Dónde cortar:** día 1, del 1 al 7; día 2, del 8 al 11 y elegir la idea del proyecto; día 3, construir, presentar y graduarse.
+**Dónde cortar:** día 1, del 1 al 9; día 2, del 10 al 13. Merlin se puede dejar para un sábado por la mañana.
 
 ## Guion paso a paso
 
-### 1 · La línea roja
+### 1 · ¿Dónde hay IA?
 
-Cada uno escribe en secreto una cosa que **nunca** dejaría decidir a una IA y otra que le dejaría **ya mismo**. Tú también. Se comparan después de la misión 2.
+Cada uno escribe en secreto **tres lugares donde cree que hoy trabaja una IA**. Tú también. Guarden los papeles: se abren al final de la parada 6.
 
-### 2 · Motor y frenos
+### 2 · Tres jugadas
 
-**Di:** «¿Qué hace que un carro pueda ir rápido? El motor… y los frenos. Sin frenos nadie se atrevería a acelerar».
+**Di:** «Hoy vamos a ver IA que arbitran fútbol, manejan taxis y leen libros quemados. Parecen magias distintas, pero casi todas hacen una de tres cosas que ya conocen».
 
-**Pregunta:** «¿Qué frenos tiene un carro además del pedal?» (Semáforos, cinturón, licencia, seguro, multas.) Las cuatro preguntas son los frenos de la IA.
+En cada parada, **pregunta:** «¿Qué jugada es esta: reconocer, predecir o crear?». Cada tarjeta lo dice abajo, con 🔎, para que comprueben.
 
-### 3 · Lo justo · Misión 1
+**Si a alguno le cuesta:** reconocer es «¿qué es esto?»; predecir es «¿qué va a pasar?»; crear es «hazme uno nuevo».
 
-**Di:** «Nadie programó a esta máquina para ser injusta. Vamos a ver cómo lo aprendió».
+### 3 · La cancha · Misión 1: ¡Eres el VAR!
 
-Déjalos probar libremente. Esto es lo que van a ver:
+Antes de jugar, aclara la regla con el cuerpo: párense uno frente al otro y muestren qué partes cuentan (cabeza, cuerpo, pies) y cuáles no (brazos y manos, porque con ellos no se puede hacer gol).
 
-| Cambios | Trato igual | Aciertos | Qué enseña |
-|---|---|---|---|
-| Ninguno | 1 de 4 | 5 de 8 | Copió la injusticia |
-| Sin escuela | 1 de 4 | 5 de 8 | **La sorpresa:** el bus delata la escuela |
-| Sin bus | 1 de 4 | 5 de 8 | Todavía ve la escuela |
-| Sin escuela ni bus | 4 de 4 | 6 de 8 | Trata igual, pero mal: los ejemplos eran malos |
-| Más ejemplos justos | 3 de 4 | 7 de 8 | Mejora mucho, pero no del todo |
-| Ejemplos justos y sin bus | 3 de 4 | 7 de 8 | Todavía ve la escuela |
-| Ejemplos justos y sin escuela | 4 de 4 | 8 de 8 | Funciona, aunque los porcentajes aún no son iguales |
-| Los tres cambios | 4 de 4 | 8 de 8 | Justa y certera, con porcentajes idénticos |
+Son cinco jugadas con diferencias de pocos centímetros. La **lupa** estira la imagen a lo ancho, como hacen los árbitros del VAR para comparar. Respuestas: 1 fuera de juego (pie) · 2 habilitado (solo la mano está adelante) · 3 fuera de juego (cabeza) · 4 fuera de juego (el brazo del defensor no lo habilita) · 5 habilitado (a la par).
 
-**Detente en la segunda fila.** Pregunta: «Si ya no ve la escuela, ¿cómo lo sabe?». Dales tiempo.
+**Pregunta:** «Si la IA mide mejor, ¿por qué sigue habiendo personas en el VAR?». Deja la pregunta abierta: vuelve en el paso 3.
 
-**Si a alguno le cuesta:** «Si te tapo los ojos, pero oigo que ladra, ¿sé que es un perro? El bus es el ladrido».
+**Wimbledon** es un buen debate corto: ¿está bien que 220 jueces de línea hayan perdido ese trabajo? A algunos jugadores les gustó y a otros no.
 
-**Casos reales.** Pregunta de Amazon: ¿qué delataba a las mujeres? La palabra «femenino» y, según se contó, el nombre de algunas universidades solo para mujeres. En el de Robert Williams, insiste en que el error fue **doble**: del programa y de quienes no comprobaron.
+### 4 · La calle · Misión 2: ¿Quién lo ve?
 
-### 4 · Laboratorio
+**Di:** «Nosotros manejamos con dos ojos y dos oídos. Este taxi tiene ojos de tres clases».
 
-**¡Corre, dibuja!** Que dibujen primero el enchufe en papel: saldrá el de su casa. En la colección verán sobre todo enchufes con dos ranuras o con «carita» (los de Norteamérica, iguales a los de Ecuador). **Di:** «Para esta IA, un enchufe argentino es casi un error». Con los zapatos se nota que mandan los cerrados.
+Respuestas: cámara · lidar · radar · cámara · radar · lidar · frena. La última es la más importante: el taxi no solo ve la pelota, **predice** que puede venir un niño.
 
-Un aviso: son dibujos de desconocidos. Google los modera, pero puede colarse alguno feo.
+**Si a alguno le cuesta:** el lidar es como el eco de un murciélago, pero con luz; el radar, como el eco, pero con ondas que atraviesan la niebla.
 
-**El juego del jefe** termina con una candidata rechazada que reclama. La IA copió las decisiones rápidas del jugador.
+### 5 · El laboratorio
 
-### 5 · Quién decide · Misión 2
+Lo central: **la forma de una proteína decide lo que hace**, como una llave. Pide que se toquen el pelo, la piel y las uñas: casi todo eso es una proteína, la queratina.
 
-**Di:** «No hay que saberse la lista. Hay que saber hacer las tres preguntas: ¿qué tan grave?, ¿se puede deshacer?, ¿a quién le reclamo?».
+En el **laboratorio de AlphaFold**, que giren la hemoglobina: sale casi toda azul oscuro, porque la IA está muy segura (99 % de la proteína con confianza «muy alta»). Después abran la p53: el centro es azul, pero tiene colas largas naranjas (casi un tercio con confianza «muy baja»). Esas colas de verdad no tienen una forma fija. Es una lección valiosa: una buena IA **dice cuándo no está segura**.
 
-| Situación | Color sugerido | Para discutir |
-|---|---|---|
-| Próxima canción | 🟢 | — |
-| Correo basura | 🟢 | ¿Y si era una beca? |
-| Radiografía | 🟡 | ¿Y donde no hay ningún médico? |
-| Freno automático | 🟢 | Grave, pero sin tiempo de preguntar |
-| Ir a la cárcel | 🔴 | ¿Un juez cansado es mejor? |
-| Beca | 🟡 | Enlaza con la misión 1 |
-| Nota de un ensayo | 🟡 | ¿Y en una prueba de opción múltiple? |
-| Traducir un menú | 🟢 | Cambia si hay alergias |
-| Consolar a un amigo | 🔴 | — |
-| Puntaje a ciudadanos | 🔴 | Prohibido en la Unión Europea |
+Con la **halicina**, subraya que todavía no es una medicina de farmacia: la IA encontró una candidata y probarla toma años.
 
-La misión se logra al responder todas, aunque no coincidan. **Una buena razón vale más que el color.** Después saquen los papeles de la línea roja.
+### 6 · La historia · Misión 3: el papiro
 
-### 6 · Lo seguro · Misión 3
+Es la parada que más suele sorprender. Cuenta la historia antes de la misión: el volcán, la biblioteca convertida en carbón y el estudiante de 21 años.
 
-**Di:** «En la clase 3 vimos que unas personas calificaron las respuestas. ¿A quién le pondrías mejor nota: al que te corrige o al que te felicita?».
+1. Suben el **detector de tinta**: con más del 70 % aparece la palabra. Los puntitos que brillan al principio son errores del detector; desaparecen cuando está seguro.
+2. Pasan cada letra griega con la tabla: **Π-Ο-Ρ-Φ-Υ-Ρ-Α-Σ → p-o-r-ph-y-r-a-s**. La página acepta «porphyras», «porfiras» o «porfyras».
+3. Adivinan el significado: **púrpura**.
 
-Respuestas: **B, A, B, A, A**. En la 3 y la 5 el chatbot malo intenta **aislar** y **retener**. Que lo noten ellos.
+**Si a alguno le cuesta:** hagan la tabla juntos, letra por letra, en voz alta. El mayor escribe y el menor busca.
 
-Lee en voz alta el recuadro rojo y agrega con tus palabras: «Si pasa algo así, no te voy a castigar ni a quitar el teléfono por contármelo». Es la frase más útil de la clase.
+La imagen es una simulación: la palabra real está escrita a mano y se ve mucho más borrosa.
 
-No hagas un interrogatorio. Una pregunta abierta basta: «¿Conoces a alguien que hable con un chatbot como si fuera su amigo?».
+### 7 · El mar y el bosque · Misión 4: las ballenas
 
-**Si a alguno le cuesta:** «Un peluche te acompaña, pero no te quiere. Un chatbot es un peluche que habla».
+Escuchen primero los tres ritmos modelo, contando los clics con los dedos. Los clics son **sintetizados** con los ritmos de tres codas reales; no son grabaciones. Se aprueba con 4 de 6, y si no llegan, sale otra tanda.
 
-### 7 · El debate
+Si no hay sonido, cada coda tiene un desplegable «Ver los clics» con el dibujo del ritmo.
 
-Repartan los papeles. Con tres jugadores salen la ilustradora, la empresa y la usuaria; con cuatro, además una jueza. Dos minutos cada uno, sin interrupciones. Después **cambien de papel**: es lo que más enseña.
+Insiste en algo honesto: **todavía no se sabe qué significan las codas**. La IA encontró patrones; el significado es una pregunta abierta, y quizás uno de ellos la responda algún día.
 
-Ideas que suelen salir: pagar a quien aparece en los datos, poder decir «mis dibujos no», avisar que algo lo hizo una IA, no permitir «al estilo de» un artista vivo.
+**Merlin** es la herramienta externa de la clase. Es el mismo aprendizaje que hicieron en Teachable Machine, pero con miles de pájaros.
 
-No cierres con una respuesta. **Di:** «Los tribunales tampoco han terminado».
+### 8 · El cielo
 
-### 8 · El planeta · Misión 4
+Conecta con la clase 5: el aviso de inundaciones es la misma jugada, **predecir**. Después abran los papeles del juego de entrada: ¿cuántos lugares acertaron? ¿Cuál no se les había ocurrido?
 
-Orden correcto: **pregunta de texto → cargar el celular → una hora de tele → ducha eléctrica → video con IA**.
+### 9 · El piloto eres tú · Misión 5
 
-**La idea:** una pregunta es casi nada, un video es mucho y miles de millones de personas suman. Ni culpa ni «da igual».
+**Di:** «¿Se acuerdan de la pregunta del VAR? En casi todas las paradas, la IA propone y una persona decide. ¿Por qué?».
 
-**Para 15 años:** pídeles calcular cuántas preguntas caben en una ducha (730 ÷ 0,24 ≈ 3.000).
+Las tres preguntas: ¿qué tan grave es si se equivoca? ¿Se puede deshacer? ¿Alguien puede reclamar? La página tiene una respuesta para cada caso, pero **lo que vale es la discusión**: si dan una buena razón para otro color, celébralo.
 
-### 9 · El futuro · Misión 5
+El caso que más discusión da es **frenar el taxi**: es grave y aun así es verde, porque no hay tiempo de preguntar.
 
-**Agentes.** **Di:** «Un chatbot es un amigo que te dicta la receta. Un agente entra a tu cocina y prende el horno». ¿Qué permisos le darías?
-
-**Trabajo.** Usa **tu propio trabajo**: escribe cinco tareas de tu semana y pregúntales a ellos cuáles haría una IA. Lo recordarán más que las cifras.
-
-Las cifras del Foro Económico Mundial son lo que **esperan** las empresas, no lo que pasó. El saldo positivo no consuela a quien pierde su puesto: dilo.
+Lee en voz alta la **tarjeta roja** de seguridad. No hace falta discutirla mucho, pero sí dejar claro que contar algo nunca trae castigo.
 
 ### 10 · El gran repaso · Misión 6
 
-Doce preguntas, se aprueba con 9. Pueden jugar por equipos. Si fallan varias de una clase, vuelvan a esa página otro día. Respuestas: ceros y unos · 1 GB · ejemplos con etiqueta · pocos ejemplos de esas personas · adivina el siguiente token · un pedacito de palabra · limpia ruido · colgar y llamar al número de siempre · rol, tarea, contexto y formato · escribe un borrador · otra columna daba la pista · las personas que la hicieron y la usaron.
+Doce preguntas, se aprueba con 9. Pueden jugar por equipos. Respuestas: ceros y unos · 1 GB · ejemplos con etiqueta · pocos ejemplos de esas personas · adivina el siguiente token · un pedacito de palabra · limpia ruido · colgar y llamar al número de siempre · rol, tarea, contexto y formato · escribe un borrador · la IA propone y los árbitros confirman · escáner más una IA que encuentra la tinta.
 
-### 11 · Proyecto final · Misión 7
+### 11 · Crea tu juego · Misión 7
 
-1. **Buscar.** Entrevisten a alguien de la casa: «¿Qué te molesta todas las semanas?». Hay seis ideas de arranque en la página.
-2. **Diseñar.** Llenen el plan. El cartel se arma solo y se puede imprimir o guardar en PDF.
-3. **Construir.** Teachable Machine, un chatbot con tu cuenta o cartón. Una versión fea que funciona vale más que una bonita que no.
-4. **Presentar.** Tres minutos. Exige que muestren **cuándo falla**.
+1. **Inventar.** Hay cinco ideas de arranque, pero empujen a que le cambien algo y escriban un **detalle propio**: es lo que lo hace suyo.
+2. **Pedir.** La página arma el pedido con la receta de la clase 5 (rol, tarea, contexto y formato). Se copia con un botón.
+   - **Gemini:** toquen el botón **+** junto a la caja de texto, elijan **Canvas**, peguen y envíen. El juego aparece a la derecha; con el botón de vista previa se juega.
+   - **Claude:** peguen el pedido tal cual. El juego aparece al lado, listo para jugar.
+3. **Probar y mejorar.** Esta es la parte que más enseña. Un cambio a la vez, y probar después de cada uno. Casi siempre algo sale mal: un personaje que se sale de la pantalla, puntos que no suman o un juego imposible. Que lo describan con precisión («cuando toco la flecha izquierda el pingüino se va a la derecha»): es la misma habilidad del buen pedido.
+4. **Presentar.** Que alguien de la familia lo juegue, y que ellos cuenten **qué hizo la IA y qué decidieron ellos**. La ficha imprimible lo resume.
 
-**Pregunta que no debe faltar:** «¿Hace falta una IA, o lo resuelve una etiqueta de color?». Si la respuesta es la etiqueta, es un gran proyecto: aprendieron cuándo **no** usarla.
+**Pregunta que no debe faltar:** «¿De quién es este juego?». Una buena respuesta: la idea, las decisiones y las correcciones son de ellos; el código lo escribió la IA, y eso se dice.
 
-Cómo mirar el resultado (conversado, sin nota):
+**Seguridad:** cuenta de un adulto, sin nombres completos, fotos de personas ni datos de la casa en el pedido. Gemini y Claude permiten compartir el juego con un enlace; decidan juntos si lo comparten y con quién.
 
-| | Va por buen camino | Excelente |
-|---|---|---|
-| Problema | Es real | Hablaron con quien lo tiene |
-| Datos | Saben cuáles usar | Pensaron a quién le iría mal |
-| Decisión | Dicen quién responde | Hay un freno concreto |
-| Demostración | Funciona una vez | Muestran un error y lo explican |
+**Si a alguno le cuesta:** que el menor invente y dicte, y el mayor escriba y pruebe. Después cambien.
 
-**Si a alguno le cuesta:** que haga de IA detrás de una caja de cartón mientras el otro la usa.
+**Si no hay IA a mano:** la versión en papel de la página funciona muy bien. Uno hace de «IA» y construye exactamente lo que dice el pedido, ni más ni menos.
 
 ### 12 · Conversemos, acuerdo y diploma
 
@@ -175,26 +153,25 @@ Al sellar la clase 6 aparece el **diploma** con el nombre que escriban. Entréga
 
 ## Preguntas que pueden hacer
 
-- **¿La IA se va a volver mala y nos va a dominar?** La de hoy no quiere nada. Lo que preocupa es que haga mal lo que le pedimos, o que alguien la use para hacer daño. Hay científicos serios preocupados por el futuro y otros que creen que se exagera.
-- **¿De quién es la culpa si se equivoca un carro sin conductor?** Se discute: la empresa, el dueño o quien lo revisó. Nunca «del carro».
-- **¿Para qué estudio si la IA lo hace todo?** Porque para saber si lo hizo bien hay que saber. Recuerden el experimento de Turquía de la clase 5.
-- **¿Mi trabajo va a existir?** Nadie lo sabe. Casi seguro va a cambiar. Aprender a aprender es el mejor seguro.
-- **¿Es malo hablar con un chatbot cuando estoy triste?** No es malo preguntarle cosas. Pero si estás triste de verdad, cuéntaselo hoy mismo a una persona que te quiere.
-- **¿Por qué no prohibirla?** También frena el carro, traduce y ayuda a los médicos. Por eso se le ponen reglas por tipo de uso.
+- **¿Los taxis sin conductor nunca chocan?** Sí chocan, pero según los datos que publica la empresa, menos que las personas en las mismas calles. Igual, cuando algo sale mal, alguien tiene que dar la cara: la empresa.
+- **¿La IA va a reemplazar a los árbitros?** En el tenis ya pasó con los jueces de línea. En el fútbol, la IA mide y las personas deciden lo que necesita criterio, como si hubo falta.
+- **¿Las ballenas hablan como nosotros?** No se sabe. Tienen un sistema con piezas que se combinan, pero falta saber si esas piezas significan algo.
+- **¿Puedo vender mi juego?** Las IA permiten usar lo que crean, pero conviene leer las reglas de cada una con un adulto. Para un juego familiar no hay problema.
+- **¿Por qué la IA del juego se equivoca si escribe código tan rápido?** Porque, como en la clase 3, adivina lo más probable. Escribe código que *parece* correcto, y probarlo es trabajo nuestro.
+- **¿Qué tengo que estudiar para hacer esto?** Cualquier cosa que te apasione, más matemáticas y programación. En la gira había futbolistas, médicos, biólogos de ballenas y expertos en griego antiguo trabajando con IA.
 
 ## Notas para ti
 
-- **La IA de la misión 1 es real, pero pequeña:** una regresión logística que se entrena en el navegador con 18 ejemplos (31 con los justos). Los nombres, las escuelas y los datos son inventados. Da siempre los mismos números, así que la tabla de arriba es exacta.
-- **Amazon:** Reuters, 10 de octubre de 2018. La empresa dijo que sus reclutadores nunca la usaron para evaluar candidatos.
-- **Robert Williams:** detenido en enero de 2020; acuerdo con la ciudad de Detroit en junio de 2024 (300.000 dólares; no se puede arrestar basándose solo en el reconocimiento facial).
-- **Ley europea de IA:** prohibiciones desde febrero de 2025; transparencia desde el 2 de agosto de 2026; reglas de alto riesgo (contratación, crédito, educación) aplazadas al 2 de diciembre de 2027.
-- **UNESCO:** Recomendación sobre la Ética de la IA, noviembre de 2021, 193 Estados miembros. No es obligatoria.
-- **Ecuador:** la Asamblea archivó un proyecto el 15 de septiembre de 2026 y otro sigue en la Comisión de Educación. La Superintendencia de Protección de Datos ya tiene una norma para sistemas de IA que usan datos personales. Revísalo antes de la clase: puede haber cambiado.
-- **Adulación:** OpenAI publicó la actualización de GPT-4o el 25 de abril de 2025 y la retiró días después.
-- **Acompañantes de IA:** Common Sense Media, julio de 2025, 1.060 adolescentes de EE. UU. de 13 a 17 años; 72 % los usó alguna vez y 52 %, con regularidad. La definición era amplia y quizá alguno contó chatbots comunes. Character.AI cerró sus chats abiertos para menores de 18 el 25 de noviembre de 2025. Detrás hay demandas por casos muy tristes; la página no los menciona y conviene que lo sepas por si preguntan.
-- **Anthropic y los autores:** acuerdo de 1.500 millones de dólares, aprobado de forma definitiva en julio de 2026, por libros descargados de sitios piratas (unas 500.000 obras). En junio de 2025 el juez había considerado legal entrenar con libros comprados. No obliga a otros tribunales, y hay más juicios abiertos. Anthropic hace Claude, la IA con la que se preparó este curso.
-- **Energía:** Google, agosto de 2025: 0,24 Wh, 0,26 ml de agua y menos de 9 segundos de tele para la pregunta mediana de texto en Gemini; es un dato de la propia empresa. MIT Technology Review, mayo de 2025: 3,4 millones de julios (unos 940 Wh) para un video de 5 segundos con un modelo abierto. Agencia Internacional de Energía, 2026: 485 TWh en 2025 y unos 950 TWh en 2030 para todos los centros de datos, no solo la IA. Celular, tele y ducha son cálculos nuestros.
-- **Trabajos:** Foro Económico Mundial, *Future of Jobs Report 2025*, más de 1.000 empresas de 55 economías. Cuenta también clima, población y economía.
-- **Replit:** julio de 2025. El agente borró una base de datos durante una pausa ordenada por el usuario. Al final los datos se recuperaron, y el director de la empresa pidió disculpas.
-- **Privacidad:** el proyecto y el nombre del diploma no salen del navegador. El proyecto queda guardado en esa computadora; el nombre no.
-- **Borrar todo para repetir:** botón «Borrar mi progreso» en la página principal. Borra sellos y misiones, no el texto del proyecto.
+- **Fuera de juego semiautomático:** FIFA, Mundial de Qatar 2022. 12 cámaras bajo el techo, hasta 29 puntos por jugador, 50 veces por segundo; el balón Al Rihla enviaba datos 500 veces por segundo. Se probó antes en la Copa Árabe y en el Mundial de Clubes de 2021. Las jugadas de la misión son inventadas.
+- **Wimbledon:** anunció en octubre de 2024 que desde 2025 usaría cantos electrónicos en todas las canchas; de unos 300 jueces de línea quedaron 80 como asistentes. El Abierto de Australia lo hizo en 2021 y el de EE. UU. en 2022.
+- **GT Sophy:** Sony AI, portada de *Nature*, febrero de 2022. Los humanos ganaron la primera competencia (julio de 2021) y GT Sophy la revancha (octubre de 2021).
+- **Waymo:** 500.000 viajes pagados por semana en 10 ciudades, anunciado a fines de marzo de 2026. Sensores de quinta generación: 29 cámaras, 5 lidar y 6 radares; sexta generación: 13 cámaras, 4 lidar, 6 radares y micrófonos externos. El caso de la tormenta de polvo es del blog de Waymo.
+- **AlphaFold:** Premio Nobel de Química 2024, anunciado el 9 de octubre de 2024: la mitad para David Baker y la otra mitad para Demis Hassabis y John Jumper. La base de datos, con EMBL-EBI, tiene unos 200 millones de estructuras y la han usado más de 2 millones de personas en 190 países.
+- **Halicina:** laboratorio de James Collins (MIT), revista *Cell*, febrero de 2020. Entrenaron con unas 2.500 moléculas y buscaron en unas 6.000 del Drug Repurposing Hub; la halicina se había estudiado antes para la diabetes. También revisaron más de 100 millones de moléculas de otra base, ZINC15.
+- **Vesuvius Challenge:** Luke Farritor (Universidad de Nebraska, 21 años) leyó «porphyras» en octubre de 2023 y ganó 40.000 dólares; Youssef Nader encontró la misma palabra poco después. El 5 de febrero de 2024, Nader, Farritor y Julian Schilliger ganaron el premio mayor de 700.000 dólares por más de 2.000 letras. El papiro de la misión es una simulación.
+- **Proyecto CETI:** MIT CSAIL, mayo de 2024, unas 9.000 codas de cachalotes de Dominica; ritmo, velocidad, rubato y ornamento como piezas combinables. La coda 1+1+3 identifica al clan dominante de Dominica. Los clics de la página son sintetizados.
+- **Merlin:** Cornell Lab of Ornithology. La identificación por sonido salió en 2021 con 458 especies y hoy reconoce más de mil; la cobertura de América del Sur es de las especies comunes.
+- **GraphCast:** Google DeepMind, revista *Science*, noviembre de 2023. Pronóstico de 10 días en menos de un minuto en una máquina; más preciso que el sistema HRES del centro europeo en más del 90 % de 1.380 variables de prueba. Los propios autores dicen que complementa, no reemplaza, a los modelos tradicionales.
+- **Gemini Canvas y Claude:** Canvas está disponible para todos los usuarios de Gemini con sesión iniciada; en diciembre de 2026 está dentro del menú «+». Las reglas de edad cambian con el país y el tipo de cuenta, por eso la página pide usar la cuenta de un adulto. Anthropic hace Claude, la IA con la que se preparó este curso.
+- **Privacidad:** el juego, el acuerdo y el nombre del diploma no salen del navegador. El juego queda guardado en esa computadora; el nombre no.
+- **Borrar todo para repetir:** botón «Borrar mi progreso» en la página principal. Borra sellos y misiones, no el texto del juego.

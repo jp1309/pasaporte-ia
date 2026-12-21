@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clase 6 · IA con cabeza</title>
+<title>Clase 6 · La IA en acción</title>
 <link rel="stylesheet" href="comun/estilo.css">
 <style>
+  [hidden] { display: none !important; }
   .flujo { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 14px 0; }
   .flujo .tarjeta { box-shadow: none; padding: 16px; }
   .grande { font-size: 36px; line-height: 1; }
@@ -13,6 +14,17 @@
   .flujo p { font-size: 15px; margin: 0; }
   .bloque > h3 { margin: 28px 0 8px; font-size: 22px; }
   .nota { font-size: 14px; color: var(--suave); }
+  .etiqueta { display: inline-block; font-size: 13px; font-weight: 700; background: var(--azul-claro); color: var(--azul); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+
+  /* Mapa de la gira */
+  .gira { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+  .gira a { display: block; text-decoration: none; color: inherit; background: var(--blanco); border: 2px solid var(--linea); border-radius: 16px; padding: 12px; text-align: center; }
+  .gira a:hover { border-color: var(--azul); }
+  .gira .ico { font-size: 38px; display: block; }
+  .gira b { display: block; margin-top: 4px; }
+  .gira small { color: var(--suave); }
+  .jugadas { width: 100%; border-collapse: collapse; margin-top: 8px; background: var(--blanco); font-size: 15px; }
+  .jugadas th, .jugadas td { border-bottom: 1px solid var(--linea); padding: 8px; text-align: left; vertical-align: top; }
 
   /* Tarjetas de decisión */
   .caso { padding: 12px 0; border-bottom: 1px solid var(--linea); }
@@ -23,26 +35,8 @@
   .caso .ops button:disabled { cursor: default; color: inherit; }
   .caso .ops button.bien { border-color: var(--verde); background: var(--verde-claro); }
   .caso .ops button.malo { border-color: var(--rojo); background: var(--rojo-claro); }
-  .caso .ops button.elegido { border-color: var(--azul); background: var(--azul-claro); font-weight: 700; }
   .caso .exp { font-size: 15px; }
   .contador { font-weight: 700; color: var(--suave); }
-
-  /* Misión 1 */
-  .m1 { display: grid; grid-template-columns: 1fr 1.5fr; gap: 20px; align-items: start; }
-  @media (max-width: 820px) { .m1 { grid-template-columns: 1fr; } }
-  .interruptor { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 12px; margin: 8px 0; cursor: pointer; }
-  .interruptor input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
-  .interruptor:has(input:checked) { border-color: var(--azul); background: var(--azul-claro); }
-  .pares { display: grid; gap: 8px; }
-  .par { display: grid; grid-template-columns: 92px 1fr 1fr; gap: 8px; align-items: center; border: 1px solid var(--linea); border-radius: 12px; padding: 8px 10px; }
-  .par.distinto { border-color: var(--rojo); background: var(--rojo-claro); }
-  .par .pts { font-weight: 800; }
-  .par .cand { font-size: 15px; }
-  .barra-p { height: 8px; border-radius: 4px; background: var(--linea); overflow: hidden; margin-top: 4px; }
-  .barra-p i { display: block; height: 100%; background: var(--azul); }
-  .tabla-ancha { overflow-x: auto; }
-  .tabla { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; background: var(--blanco); }
-  .tabla th, .tabla td { border-bottom: 1px solid var(--linea); padding: 6px 8px; text-align: left; vertical-align: top; }
 
   .vida { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 12px 0; }
   .vida .tarjeta { margin: 0; }
@@ -53,37 +47,31 @@
   .externa h3 { margin-top: 0; }
   .externa ol { padding-left: 22px; margin: 0; }
   .externa .btn { margin: 4px 0 10px; }
-
-  /* Misión 3 */
-  .replicas { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-top: 8px; }
-  .replica { background: var(--papel); border: 1px solid var(--linea); border-radius: 14px; padding: 8px 12px; font-size: 15px; }
-  .replica b { display: block; font-size: 13px; color: var(--suave); }
-  .alerta { border: 2px solid var(--rojo); }
-  .alerta li { margin-bottom: 6px; }
-
-  /* Debate */
-  .papeles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
-  .papel { border-top: 8px solid var(--c); box-shadow: none; padding: 16px; }
-  .papel ul { margin: 6px 0 0; padding-left: 20px; font-size: 15px; }
-
-  /* Energía */
-  .orden { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 8px; }
-  .orden li { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; border: 1px solid var(--linea); border-radius: 12px; padding: 8px 12px; background: var(--blanco); }
-  .orden li.bien { border-color: var(--verde); background: var(--verde-claro); }
-  .orden li.malo { border-color: var(--rojo); background: var(--rojo-claro); }
-  .orden .ico { font-size: 26px; }
-  .orden .mov { display: flex; gap: 6px; }
-  .orden .mov button { font: inherit; width: 40px; height: 40px; border: 1px solid var(--linea); border-radius: 10px; background: var(--papel); cursor: pointer; }
-  .orden .mov button:disabled { opacity: .35; cursor: default; }
-  .orden .wh { font-size: 14px; color: var(--suave); display: block; }
-
-  /* Trabajos */
-  .fichas { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
-  .fichas button { font: inherit; background: var(--blanco); color: inherit; border: 2px solid var(--linea); border-radius: 12px; padding: 6px 12px; cursor: pointer; }
-  .fichas button[aria-pressed="true"] { border-color: var(--azul); background: var(--azul-claro); font-weight: 700; }
-  .fichas button:hover { border-color: var(--azul); }
   .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0; text-align: center; }
-  .cifras .n { font-size: 32px; font-weight: 800; line-height: 1.1; }
+  .cifras .tarjeta { margin: 0; box-shadow: none; }
+  .cifras .n { font-size: 32px; font-weight: 800; line-height: 1.1; color: var(--azul); }
+
+  /* Misión 1: VAR */
+  .var { background: #2f7d3a; border-radius: 16px; overflow: hidden; }
+  .var svg { display: block; width: 100%; height: auto; }
+  .var-barra { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  .var-barra .grupo { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Misión 3: papiro */
+  .papiro { width: 100%; height: auto; display: block; border-radius: 14px; background: #1b120c; }
+  .deslizador { display: flex; gap: 12px; align-items: center; margin: 12px 0; flex-wrap: wrap; }
+  .deslizador input { flex: 1 1 260px; accent-color: var(--naranja); }
+  .griego { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; margin: 10px 0; }
+  .griego div { background: var(--blanco); border: 1px solid var(--linea); border-radius: 10px; text-align: center; padding: 6px 4px; }
+  .griego b { display: block; font-family: Georgia, serif; font-size: 28px; line-height: 1.1; }
+  .respuesta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .respuesta input { font: inherit; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 10px; min-width: 200px; }
+
+  /* Misión 4: ballenas */
+  .coda { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .ritmo { font-family: ui-monospace, Consolas, monospace; letter-spacing: .02em; white-space: pre; }
+  .linea-clics { position: relative; height: 34px; background: var(--papel); border-radius: 10px; margin-top: 8px; }
+  .linea-clics i { position: absolute; top: 7px; width: 6px; height: 20px; border-radius: 3px; background: var(--azul); }
 
   /* Proyecto */
   .campo { display: block; margin: 10px 0; }
@@ -93,6 +81,12 @@
   .campo textarea { min-height: 62px; resize: vertical; }
   .campo.falta input, .campo.falta textarea, .campo.falta select { border: 2px solid var(--rojo); }
   .proy { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 24px; }
+  .pedido { background: #1f2747; color: #f7f3ea; border-radius: 14px; padding: 16px 18px; font-size: 16px; line-height: 1.5; white-space: pre-wrap; margin: 10px 0; }
+  .pasos-juego label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
+  .pasos-juego input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
+  .fichas { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .fichas button { font: inherit; background: var(--blanco); color: inherit; border: 2px solid var(--linea); border-radius: 12px; padding: 6px 12px; cursor: pointer; }
+  .fichas button:hover { border-color: var(--azul); }
   .cartel { border: 6px solid var(--azul); border-radius: 18px; background: var(--blanco); padding: 22px 24px; margin-top: 14px; overflow-wrap: anywhere; }
   .cartel h3 { font-size: 30px; margin: 0; }
   .cartel .sub { color: var(--suave); margin: 2px 0 14px; }
@@ -100,7 +94,8 @@
   .cartel .celda { background: var(--papel); border-radius: 12px; padding: 10px 14px; }
   .cartel .celda b { display: block; font-size: 14px; color: var(--azul); }
   .cartel .celda.fila { grid-column: 1 / -1; }
-  .cartel .celda.ancha { grid-column: 1 / -1; background: var(--naranja-claro); }
+  .alerta { border: 2px solid var(--rojo); }
+  .alerta li { margin-bottom: 6px; }
 
   /* Acuerdo y diploma */
   .acuerdo label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
@@ -136,35 +131,34 @@
 <main class="contenedor">
   <section class="hero">
     <span class="num">CLASE 6 DE 6</span>
-    <h1>🧭 IA con cabeza</h1>
-    <p class="intro">Ya sabes cómo aprende la IA, cómo escribe, cómo crea y cómo usarla. Hoy toca lo más difícil: <strong>decidir</strong> cuándo usarla, cuándo no,
-      y quién responde si se equivoca. Al final presentarás tu propio proyecto y recibirás tu diploma.</p>
+    <h1>🚀 La IA en acción</h1>
+    <p class="intro">Ya saben cómo aprende la IA, cómo escribe, cómo crea y cómo usarla. Hoy salimos de gira con Bit a ver dónde <strong>ya está trabajando de verdad</strong>:
+      en la cancha, en la calle, en el laboratorio, en un papiro de hace 2.000 años, en el mar y en el cielo. Al final dejan de usar IA y empiezan a <strong>crear con ella</strong>: van a hacer su propio juego.</p>
     <div class="chips" id="chips"></div>
     <details class="plan-hora">
       <summary>🗺️ Plan de la clase</summary>
       <ol>
-        <li>Juego de entrada: la línea roja</li>
+        <li>Juego de entrada: ¿dónde hay IA?</li>
         <li>Video de Bit</li>
-        <li>La gran idea: motor y frenos</li>
-        <li>Lo justo · Misión 1: la IA que elegía mal</li>
-        <li>Laboratorio: 147.000 enchufes</li>
-        <li>Quién decide · Misión 2: el semáforo</li>
-        <li>Lo seguro · Misión 3: ¿te ayuda o te halaga?</li>
-        <li>¿De quién es? Debate en familia</li>
-        <li>El planeta · Misión 4: ¿qué gasta más?</li>
-        <li>El futuro · Misión 5: el trabajo por dentro</li>
+        <li>La gran idea: tres jugadas que se repiten</li>
+        <li>Parada 1 · La cancha · Misión 1: ¡eres el VAR!</li>
+        <li>Parada 2 · La calle · Misión 2: ¿quién lo ve?</li>
+        <li>Parada 3 · El laboratorio · Laboratorio: una proteína en 3D</li>
+        <li>Parada 4 · La historia · Misión 3: lee el papiro quemado</li>
+        <li>Parada 5 · El mar y el bosque · Misión 4: el código de las ballenas</li>
+        <li>Parada 6 · El cielo</li>
+        <li>El piloto eres tú · Misión 5: el semáforo</li>
         <li>Misión 6: el gran repaso de las seis clases</li>
-        <li>Misión 7: tu proyecto final</li>
-        <li>Conversemos</li>
-        <li>Acuerdo familiar, sello y diploma</li>
+        <li>Proyecto final · Misión 7: crea tu propio juego con IA</li>
+        <li>Conversemos, acuerdo, sello y diploma</li>
       </ol>
-      <p style="margin:6px 0 0;font-size:14px;color:var(--suave)">No hay apuro. Es la clase más larga y se puede partir en dos o tres días: el proyecto merece el suyo.
-        Las palabras con <button type="button" class="term" data-t="etica">subrayado de puntos</button> abren su explicación.</p>
+      <p style="margin:6px 0 0;font-size:14px;color:var(--suave)">No hay apuro: se puede partir en dos días y dejar el juego para el segundo.
+        Las palabras con <button type="button" class="term" data-t="vision">subrayado de puntos</button> abren su explicación.</p>
     </details>
     <details class="plan-hora">
-      <summary>✏️ Juego de entrada: la línea roja</summary>
-      <p style="margin:8px 0 0">Cada uno escribe en un papel <strong>una cosa que nunca dejaría que decida una IA</strong> y <strong>una que le dejaría decidir ya mismo</strong>.
-        No los muestren todavía: los van a comparar después de la misión 2.</p>
+      <summary>✏️ Juego de entrada: ¿dónde hay IA?</summary>
+      <p style="margin:8px 0 0">Cada uno escribe en un papel <strong>tres lugares donde cree que hoy trabaja una IA</strong>, sin mirar los papeles de los demás.
+        Guárdenlos: al final de la gira cuentan cuántos acertaron y cuáles no se les habían ocurrido.</p>
     </details>
   </section>
 
@@ -181,247 +175,249 @@
   <!-- Paso 2 -->
   <section class="bloque">
     <span class="paso">Paso 2 · La gran idea</span>
-    <h2>🚗 Un carro rápido necesita buenos frenos</h2>
-    <p class="intro">Nadie dejó de usar carros porque son peligrosos. Se inventaron el cinturón, los semáforos, las licencias y las multas. Con la IA estamos en ese momento:
-      el motor ya es muy potente, y ahora hay que poner los frenos. Pensar en eso se llama [[ética|etica]].</p>
-    <p>Un inventor o una usuaria con cabeza se hace siempre estas cuatro preguntas. Son el mapa de la clase:</p>
+    <h2>🧰 Tres jugadas que se repiten</h2>
+    <p class="intro">Las IA que van a ver hoy parecen muy distintas: una arbitra fútbol, otra maneja un taxi, otra lee papiros. Pero casi todas hacen alguna de las
+      <strong>tres jugadas</strong> que ya aprendieron en este curso. Fíjense cuál usa cada una.</p>
     <div class="flujo">
-      <div class="tarjeta"><div class="grande">⚖️</div><h3>1. ¿Es justa?</h3><p>¿Trata igual a todos, o a algunos les va peor sin razón? (Paso 3)</p></div>
-      <div class="tarjeta"><div class="grande">🚦</div><h3>2. ¿Quién decide?</h3><p>Si se equivoca, ¿quién es el [[responsable]] y a quién se le reclama? (Paso 4)</p></div>
-      <div class="tarjeta"><div class="grande">🛡️</div><h3>3. ¿Es segura para mí?</h3><p>¿Me ayuda de verdad o solo quiere que me quede enganchado? (Paso 5)</p></div>
-      <div class="tarjeta"><div class="grande">🌍</div><h3>4. ¿Qué cuesta y a quién?</h3><p>¿Usó el trabajo de alguien? ¿Cuánta energía gasta? (Pasos 6 y 7)</p></div>
+      <div class="tarjeta"><div class="grande">👁️</div><h3>Reconocer</h3><p>Mira o escucha y dice qué es: un gato, una cara, una letra, un canto. Lo vieron en la clase 2.</p></div>
+      <div class="tarjeta"><div class="grande">🔮</div><h3>Predecir</h3><p>Usa lo que pasó para adivinar lo que viene: el tiempo de mañana, la siguiente palabra, la forma de una proteína. Clases 2 y 3.</p></div>
+      <div class="tarjeta"><div class="grande">✨</div><h3>Crear</h3><p>Fabrica algo nuevo: un texto, una imagen, una canción… o el código de un juego. Clases 4 y 5.</p></div>
     </div>
-    <p class="aviso info">🔎 Falta una que ya conocen de la clase 5: <strong>¿es verdad?</strong> Verificar sigue siendo la primera regla.</p>
+    <h3>🗺️ La gira de Bit</h3>
+    <nav class="gira" aria-label="Paradas de la gira">
+      <a href="#parada1"><span class="ico">⚽</span><b>La cancha</b><small>El VAR y los videojuegos</small></a>
+      <a href="#parada2"><span class="ico">🚕</span><b>La calle</b><small>Taxis sin conductor</small></a>
+      <a href="#parada3"><span class="ico">🧬</span><b>El laboratorio</b><small>Proteínas y medicinas</small></a>
+      <a href="#parada4"><span class="ico">📜</span><b>La historia</b><small>Un papiro quemado</small></a>
+      <a href="#parada5"><span class="ico">🐋</span><b>El mar y el bosque</b><small>Ballenas y pájaros</small></a>
+      <a href="#parada6"><span class="ico">🌦️</span><b>El cielo</b><small>El pronóstico del tiempo</small></a>
+    </nav>
   </section>
 
-  <!-- Paso 3 -->
-  <section class="bloque">
-    <span class="paso">Paso 3 · Lo justo</span>
-    <h2>⚖️ ¿Puede ser injusta una máquina?</h2>
-    <p class="intro">Una IA no quiere ni odia a nadie. Pero aprende de ejemplos, y si los ejemplos vienen de decisiones injustas, aprende a ser injusta. En la clase 2 lo llamamos [[sesgo]].
-      Ahora van a ver algo más difícil: <strong>cómo se arregla</strong>.</p>
+  <!-- Parada 1 -->
+  <section class="bloque" id="parada1">
+    <span class="paso">Parada 1 · La cancha</span>
+    <h2>⚽ El árbitro que mide con 12 cámaras</h2>
+    <p class="intro">En el Mundial de Qatar 2022 se usó por primera vez en un Mundial el <strong>fuera de juego semiautomático</strong>. Doce cámaras bajo el techo del estadio seguían
+      <strong>29 puntos del cuerpo</strong> de cada jugador, <strong>50 veces por segundo</strong>. La pelota llevaba un sensor que avisaba 500 veces por segundo cuándo la patearon.
+      Con eso, una IA de [[visión por computadora|vision]] marcaba en segundos si alguien estaba adelantado.</p>
+    <p>¿Por qué «semi»? Porque la IA <strong>propone</strong> y los árbitros del VAR miran, <strong>confirman</strong> y avisan al árbitro de la cancha. Ustedes van a hacer de VAR.</p>
   </section>
 
   <section class="bloque">
-    <div class="tarjeta mision" id="mJusta">
+    <div class="tarjeta mision" id="mVar">
       <span class="estado-mision">Misión 1</span>
-      <h2>🤖 La IA que elegía mal</h2>
-      <p>El Club de Robótica acepta a quien saca <strong>6 puntos o más</strong> en un taller. Durante años eligió una persona que solo aceptaba a chicos de la escuela Norte,
-        aunque los de la escuela Sur tuvieran buen puntaje. Ahora quieren que elija una IA, y la entrenaron <strong>con esas decisiones viejas</strong>.</p>
-      <p><strong>Tu reto:</strong> logra que trate igual a las dos escuelas <strong>y</strong> que acierte. Esta IA aprende de verdad, aquí mismo, cada vez que pulsas el botón.</p>
-      <div class="m1">
-        <div>
-          <label class="interruptor"><input type="checkbox" id="quitaEscuela"><span><strong>Borrar la columna «escuela»</strong><br><small>La IA ya no sabrá de qué escuela viene cada uno.</small></span></label>
-          <label class="interruptor"><input type="checkbox" id="quitaBus"><span><strong>Borrar la columna «llega en bus»</strong><br><small>Los de la Sur viven lejos y casi todos llegan en bus.</small></span></label>
-          <label class="interruptor"><input type="checkbox" id="sumaJustos"><span><strong>Agregar 13 decisiones justas</strong><br><small>Un jurado revisó más casos mirando solo el puntaje.</small></span></label>
-          <p><button class="btn naranja" id="entrenarJusta">🧠 Entrenar y probar</button></p>
-          <details class="pista-resp"><summary>Ver los datos con que aprende</summary><div class="tabla-ancha" id="datosJusta"></div></details>
-          <details class="pista-resp"><summary>Pista</summary><p style="margin:6px 0 0">Prueben de a un cambio y miren qué pasa. Si borran la escuela y la IA sigue siendo injusta, ¿qué otra columna le está contando de dónde viene cada uno?</p></details>
-        </div>
-        <div>
-          <p id="ayudaJusta" style="margin-top:0">Pulsa «Entrenar y probar» sin cambiar nada, para ver qué aprendió. La pondremos a prueba con ocho chicos nuevos: cuatro parejas con <strong>el mismo puntaje</strong>.</p>
-          <div class="pares" id="paresJusta"></div>
-          <div id="resJusta" aria-live="polite"></div>
-          <div class="tabla-ancha" id="historialJusta"></div>
-        </div>
+      <h2>📏 ¡Eres el VAR!</h2>
+      <p>El equipo <strong style="color:#1d4ed8">azul</strong> ataca hacia la derecha. El <strong style="color:#b91c1c">rojo</strong> es el último defensor (el arquero está más atrás).
+        La regla: el atacante está <strong>fuera de juego</strong> si alguna parte de su <strong>cabeza, cuerpo o pies</strong> está más cerca del arco que la del defensor.
+        <strong>Los brazos no cuentan</strong>, porque con ellos no se puede hacer un gol. Si están exactamente igual, está <strong>habilitado</strong>.</p>
+      <p class="nota" style="margin-top:0">Usen la lupa: así trabajan los árbitros del VAR. La IA lo mide sola, sin lupa, en un instante.</p>
+      <div class="var" id="cancha"></div>
+      <div class="var-barra">
+        <strong id="varNum"></strong>
+        <button class="btn sec" id="varLupa" type="button">🔍 Lupa</button>
+        <span class="grupo"><button class="btn naranja" id="varFuera" type="button">🚩 Fuera de juego</button><button class="btn verde" id="varHab" type="button">✅ Habilitado</button></span>
+        <button class="btn" id="varSig" type="button" hidden>Siguiente jugada ➜</button>
       </div>
+      <div id="resVar" aria-live="polite"></div>
     </div>
 
-    <h3>📰 Pasó de verdad</h3>
+    <h3>🏆 Más IA en el deporte</h3>
     <div class="vida">
-      <div class="tarjeta"><div class="grande">📄</div><h3>La IA que no quería mujeres</h3>
-        <p>Amazon probó una IA para escoger a quién contratar. Aprendió de diez años de hojas de vida, casi todas de hombres, y empezó a bajar el puntaje si leía la palabra «femenino», como en «capitana del club femenino de ajedrez».
-          Los ingenieros trataron de arreglarla, no pudieron asegurar que fuera justa y la cancelaron.</p>
-        <p class="donde">🔎 Se supo en 2018. ¿Qué columna escondida delataba a las mujeres?</p></div>
-      <div class="tarjeta"><div class="grande">📷</div><h3>El hombre equivocado</h3>
-        <p>En 2020, la policía de Detroit detuvo a Robert Williams delante de su familia por un robo que no cometió. Un programa de [[reconocimiento facial|facial]] había confundido su foto con la del ladrón, y nadie lo comprobó bien.</p>
-        <p class="donde">🔎 En 2024 la ciudad le pagó 300.000 dólares y cambió la regla: ya no se puede arrestar a alguien solo porque lo diga el programa.</p></div>
-      <div class="tarjeta"><div class="grande">🔧</div><h3>¿Cómo se arregla?</h3>
-        <p>Lo que hicieron en la misión es lo que hacen los expertos: usar datos que representen a todos, buscar [[pistas escondidas|proxy]], <strong>probar por separado con cada grupo</strong> y dejar que la gente reclame.</p>
-        <p class="donde">🔎 La primera pregunta siempre es: ¿a quién le va peor?</p></div>
+      <div class="tarjeta"><div class="grande">🎾</div><h3>Wimbledon sin jueces de línea</h3>
+        <p>En 2025, el torneo de tenis más antiguo del mundo cambió a sus jueces de línea por cámaras que cantan «out» en una décima de segundo. De 300 jueces quedaron 80, para ayudar al árbitro y por si el sistema falla.</p>
+        <p class="donde">🔎 Jugada: reconocer. A algunos jugadores les encantó; a otros no les gustó nada.</p></div>
+      <div class="tarjeta"><div class="grande">🏎️</div><h3>GT Sophy, la piloto de Gran Turismo</h3>
+        <p>Sony entrenó una IA que jugó carreras de Gran Turismo una y otra vez, premiándose cuando iba rápido y castigándose cuando chocaba. En 2021 les ganó a cuatro de los mejores jugadores del mundo. Ese método se llama [[aprendizaje por refuerzo|refuerzo]].</p>
+        <p class="donde">🔎 Jugada: predecir qué movida la llevará más lejos. La primera carrera, en julio, la ganaron los humanos; la revancha, en octubre, fue de la IA.</p></div>
+      <div class="tarjeta"><div class="grande">📊</div><h3>El entrenador con datos</h3>
+        <p>Los clubes graban cada partido. Programas con IA cuentan cuánto corrió cada jugador, encuentran patrones del rival y proponen jugadas, como TacticAI, que conocieron en la clase 5.</p>
+        <p class="donde">🔎 Jugada: reconocer y predecir. El entrenador sigue eligiendo quién juega.</p></div>
     </div>
   </section>
 
+  <!-- Parada 2 -->
+  <section class="bloque" id="parada2">
+    <span class="paso">Parada 2 · La calle</span>
+    <h2>🚕 Un taxi sin nadie al volante</h2>
+    <p class="intro">En varias ciudades de Estados Unidos ya se puede pedir un taxi por una app y que llegue <strong>vacío</strong>: lo maneja una IA. La empresa más grande, Waymo, contó en marzo de 2026 que hacía
+      <strong>500.000 viajes pagados cada semana</strong> en 10 ciudades.</p>
+    <p>Para manejar, el carro tiene que <strong>reconocer</strong> todo lo que lo rodea y <strong>predecir</strong> qué va a hacer cada uno: ¿ese ciclista va a doblar? ¿Ese niño va a cruzar?
+      Para ver usa tres clases de sensores, porque cada uno ve lo que los otros no:</p>
+    <div class="flujo">
+      <div class="tarjeta"><div class="grande">📷</div><h3>Cámaras</h3><p>Ven colores y letras: semáforos, señales, la luz de freno. Pero, como nuestros ojos, ven poco de noche, con niebla o con el sol de frente.</p></div>
+      <div class="tarjeta"><div class="grande">🔦</div><h3>[[Lidar|lidar]]</h3><p>Lanza millones de rayos láser y mide cuánto tardan en volver. Así dibuja todo en 3D, con la distancia exacta, aunque sea de noche.</p></div>
+      <div class="tarjeta"><div class="grande">📡</div><h3>[[Radar|radar]]</h3><p>Lanza ondas de radio. Ve poca forma, pero atraviesa lluvia, niebla y polvo, y mide al instante a qué velocidad viene algo.</p></div>
+    </div>
+    <p class="nota">El modelo de 2020 llevaba 29 cámaras, 5 lidar y 6 radares. El nuevo, de sexta generación, lleva 13 cámaras, 4 lidar, 6 radares y micrófonos para oír sirenas.</p>
+  </section>
+
   <section class="bloque">
-    <span class="paso">Laboratorio</span>
-    <h2>🔌 ¿Cómo dibuja el mundo un enchufe?</h2>
+    <div class="tarjeta mision" id="mSensor">
+      <span class="estado-mision">Misión 2</span>
+      <h2>👀 ¿Quién lo ve?</h2>
+      <p>Eres el cerebro del taxi. Para cada situación, elige <strong>qué sensor</strong> te salva. En algunas sirve más de uno: elige el mejor.</p>
+      <div id="casosSensor"></div>
+      <p class="contador" id="contSensor"></p>
+      <div id="resSensor" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- Parada 3 -->
+  <section class="bloque" id="parada3">
+    <span class="paso">Parada 3 · El laboratorio</span>
+    <h2>🧬 El Nobel que ganó una IA (con ayuda)</h2>
+    <p class="intro">Dentro de tu cuerpo trabajan millones de máquinas diminutas: las [[proteínas|proteina]]. Una lleva el oxígeno en la sangre, otra digiere la comida, otra arma tu pelo.
+      Cada una es una cadena larguísima que se dobla sola en una forma especial, y <strong>la forma decide lo que hace</strong>, como la de una llave.</p>
+    <p>Averiguar la forma de una sola proteína en el laboratorio podía tomar <strong>años</strong>. En 2020, la IA <strong>AlphaFold</strong>, de Google DeepMind, aprendió a predecirla
+      a partir de la cadena, en minutos. Después predijo la forma de casi todas las proteínas conocidas: <strong>unos 200 millones</strong>. Sus creadores, Demis Hassabis y John Jumper,
+      ganaron el <strong>Premio Nobel de Química de 2024</strong>, junto con David Baker, que usa computadoras para diseñar proteínas nuevas.</p>
+    <div class="cifras">
+      <div class="tarjeta"><div class="n">200 millones</div>de formas de proteínas en la base de AlphaFold</div>
+      <div class="tarjeta"><div class="n">190</div>países donde la usan científicos, más de 2 millones de personas</div>
+      <div class="tarjeta"><div class="n">50 años</div>llevaba ese problema sin resolver, desde los años 70</div>
+    </div>
     <div class="rejilla dos" style="align-items:start">
       <div class="tarjeta externa">
-        <h3>✏️ ¡Corre, dibuja!</h3>
-        <p>Un juego de Google, en español y sin cuenta. Te pide un dibujo y una IA intenta adivinarlo en 20 segundos. Aprendió con los dibujos de millones de jugadores.</p>
-        <a class="btn naranja" href="https://quickdraw.withgoogle.com/?locale=es" target="_blank" rel="noopener">Abrir ¡Corre, dibuja! ↗</a>
+        <h3>🧪 Laboratorio: gira una proteína tuya</h3>
+        <p>La base de datos de AlphaFold es pública y gratis. Vamos a ver la <strong>hemoglobina</strong>, la proteína que lleva el oxígeno en tu sangre. La página está en inglés, pero no hace falta leer.</p>
+        <a class="btn naranja" href="https://alphafold.ebi.ac.uk/entry/P69905" target="_blank" rel="noopener">1 · La hemoglobina ↗</a>
+        <a class="btn sec" href="https://alphafold.ebi.ac.uk/entry/AF-P04637-F1" target="_blank" rel="noopener">2 · La p53 ↗</a>
         <ol>
-          <li>Antes de entrar, cada uno dibuja en papel <strong>un enchufe de pared</strong> y <strong>un zapato</strong>.</li>
-          <li>Jueguen una partida de seis dibujos. ¿Cuántos adivinó?</li>
-          <li>Ahora miren con qué aprendió: <a href="https://quickdraw.withgoogle.com/data/power_outlet" target="_blank" rel="noopener">147.000 enchufes ↗</a> y <a href="https://quickdraw.withgoogle.com/data/shoe" target="_blank" rel="noopener">115.000 zapatos ↗</a>.</li>
+          <li>En la hemoglobina, bajen hasta el dibujo en 3D. Arrástrenlo con el mouse para girarlo y usen la rueda para acercarse.</li>
+          <li>Los colores dicen <strong>qué tan segura está la IA</strong>: azul oscuro, muy segura; amarillo y naranja, poco segura. La hemoglobina sale casi toda azul.</li>
+          <li>Ahora abran la <strong>p53</strong>, una proteína que ayuda a evitar el cáncer. El centro es azul, pero tiene colas largas naranjas. Ahí la IA dice «no estoy segura», y tiene razón: esas colas no tienen una forma fija, se mueven como espaguetis.</li>
         </ol>
-        <p style="margin:10px 0 0"><strong>Detectives:</strong> ¿qué tipo de enchufe se repite más? En Argentina, España o el Reino Unido son distintos. ¿Le iría igual de bien a un niño de allá? ¿Cuántas sandalias ven entre los zapatos?</p>
-        <p class="nota" style="margin:8px 0 0">Los dibujos se guardan en una colección pública: no escriban nombres ni datos.</p>
       </div>
-      <div class="tarjeta externa">
-        <h3>🧑‍💼 El jefe que entrenó a una IA</h3>
-        <p>«Survival of the Best Fit» es un juego de unos seis minutos: tienes una empresa, contratas personas y después una IA copia tu forma de elegir. Está en inglés; el navegador puede traducir la portada, pero no el juego.</p>
-        <a class="btn sec" href="https://www.survivalofthebestfit.com/game" target="_blank" rel="noopener">Abrir el juego ↗</a>
-        <ol>
-          <li>Contraten rápido a las primeras personas, sin pensar mucho.</li>
-          <li>Cuando la IA tome el control, fíjense en a quién rechaza.</li>
-          <li>Al final alguien reclama. ¿Qué le responderían ustedes?</li>
-        </ol>
+      <div class="tarjeta"><div class="grande">💊</div><h3>Un antibiótico con nombre de robot</h3>
+        <p>En 2020, científicos del MIT entrenaron una IA con unas 2.500 moléculas para que reconociera cuáles frenan a las bacterias. Después le mostraron otras 6.000 y señaló una que se había probado para la diabetes, no como antibiótico. Funcionó, y la llamaron <strong>halicina</strong>, por HAL, la computadora de la película «2001: Una odisea del espacio».</p>
+        <p class="donde">🔎 Jugada: reconocer y predecir. Ojo: todavía no es una medicina en la farmacia. Probar que es segura toma años, y eso lo hacen personas.</p></div>
+    </div>
+  </section>
+
+  <!-- Parada 4 -->
+  <section class="bloque" id="parada4">
+    <span class="paso">Parada 4 · La historia</span>
+    <h2>📜 El libro que nadie podía abrir</h2>
+    <p class="intro">En el año 79, el volcán Vesubio, en Italia, sepultó la ciudad de Herculano. En una casa había una biblioteca: cientos de rollos de papiro que el calor convirtió en
+      <strong>carbón</strong>. Siguen enrollados y son tan frágiles que, si se intenta abrirlos, se deshacen.</p>
+    <p>Los científicos los metieron en un escáner como el de los hospitales, una [[tomografía|tomografia]], y los «desenrollaron» en la computadora. Pero la tinta también es de carbón:
+      en las imágenes casi no se distingue del papiro. Entonces hicieron un concurso, el <strong>Vesuvius Challenge</strong>, para que alguien entrenara una IA que <strong>reconociera la tinta</strong>.</p>
+    <p>En octubre de 2023, <strong>Luke Farritor</strong>, un estudiante de 21 años, leyó la primera palabra de un rollo cerrado en casi 2.000 años. Poco después, en febrero de 2024,
+      él y otros dos estudiantes, Youssef Nader y Julian Schilliger, ganaron 700.000 dólares por leer más de 2.000 letras.</p>
+  </section>
+
+  <section class="bloque">
+    <div class="tarjeta mision" id="mPapiro">
+      <span class="estado-mision">Misión 3</span>
+      <h2>🔥 Lee el papiro quemado</h2>
+      <p>Esta es una simulación del pedazo de rollo donde Luke encontró la primera palabra. Al principio no se ve nada. Sube el detector: es la IA buscando tinta, punto por punto.</p>
+      <canvas class="papiro" id="lienzoPapiro" width="900" height="260" aria-label="Pedazo de papiro carbonizado"></canvas>
+      <div class="deslizador">
+        <label for="detector"><strong>🤖 Detector de tinta</strong></label>
+        <input type="range" id="detector" min="0" max="100" value="0">
+        <span id="detectorVal" class="contador">0 %</span>
+      </div>
+      <div id="paso2Papiro" hidden>
+        <p>¡Apareció una palabra! Está en <strong>griego antiguo</strong>. Usen la tabla para pasar cada letra a nuestro alfabeto y escriban cómo suena.</p>
+        <div class="griego" id="tablaGriega"></div>
+        <div class="respuesta"><input id="lecturaPapiro" maxlength="20" autocomplete="off" aria-label="Cómo suena la palabra"><button class="btn naranja" id="leerPapiro" type="button">Comprobar</button></div>
+        <div id="resPapiro1" aria-live="polite"></div>
+      </div>
+      <div id="paso3Papiro" hidden>
+        <p><strong>Última pregunta:</strong> ¿qué crees que significa? Pista: se parece mucho a una palabra del español, y es un color.</p>
+        <div class="fichas" id="opcionesPapiro"></div>
+        <div id="resPapiro" aria-live="polite"></div>
       </div>
     </div>
   </section>
 
-  <!-- Paso 4 -->
+  <!-- Parada 5 -->
+  <section class="bloque" id="parada5">
+    <span class="paso">Parada 5 · El mar y el bosque</span>
+    <h2>🐋 ¿Qué se dicen los animales?</h2>
+    <p class="intro">Los cachalotes, unas ballenas enormes, «hablan» con series de clics, como un código Morse. Cada serie se llama [[coda]]. El Proyecto CETI juntó grabaciones de miles de codas
+      de familias de cachalotes de la isla de Dominica, en el Caribe, y usó IA para buscar <strong>patrones</strong>.</p>
+    <p>En 2024 contaron que las codas cambian de ritmo, de velocidad y hasta tienen un clic de «adorno», y que esas piezas se combinan, como letras. Lo llamaron un
+      <strong>«alfabeto fonético» de los cachalotes</strong>. Todavía no saben qué significa cada coda: eso es lo que siguen buscando.</p>
+  </section>
+
   <section class="bloque">
-    <span class="paso">Paso 4 · Quién decide</span>
-    <h2>🚦 ¿Cuándo dejar que decida sola?</h2>
-    <p class="intro">Que la IA pueda decidir algo no significa que deba. Para saberlo, sirven tres preguntas: <strong>¿qué tan grave es si se equivoca?</strong>
-      <strong>¿Se puede deshacer?</strong> <strong>¿Alguien puede reclamar?</strong></p>
+    <div class="tarjeta mision" id="mBallena">
+      <span class="estado-mision">Misión 4</span>
+      <h2>🎧 El código de las ballenas</h2>
+      <p>Hagan de IA: escuchen cada coda y elijan su <strong>ritmo</strong>. Suban el volumen. Son clics simulados, con los ritmos de tres codas reales de Dominica.
+        La más famosa, «1+1+3», la usa casi solo un clan, como un apellido.</p>
+      <div class="flujo" style="margin-top:6px">
+        <div class="tarjeta"><h3>A · «1+1+3»</h3><p class="ritmo">●&nbsp;&nbsp;&nbsp;&nbsp;●&nbsp;&nbsp;&nbsp;&nbsp;●●●</p><p>uno, pausa, uno, pausa y tres rapiditos</p></div>
+        <div class="tarjeta"><h3>B · «5 parejos»</h3><p class="ritmo">● ● ● ● ●</p><p>cinco clics con el mismo espacio</p></div>
+        <div class="tarjeta"><h3>C · «4 parejos»</h3><p class="ritmo">●&nbsp;&nbsp;●&nbsp;&nbsp;●&nbsp;&nbsp;●</p><p>cuatro clics con el mismo espacio</p></div>
+      </div>
+      <div id="casosBallena"></div>
+      <p class="contador" id="contBallena"></p>
+      <div id="resBallena" aria-live="polite"></div>
+    </div>
+
+    <div class="rejilla dos" style="align-items:start;margin-top:16px">
+      <div class="tarjeta externa">
+        <h3>🐦 Laboratorio: Shazam para pájaros</h3>
+        <p><strong>Merlin</strong> es una app gratis del Laboratorio de Ornitología de Cornell. Escucha a los pájaros y dice quién canta. Reconoce por el canto a más de mil especies y funciona sin internet.
+          En Ecuador reconoce las más comunes.</p>
+        <a class="btn naranja" href="https://www.merlinbirds.org/" target="_blank" rel="noopener">Conocer Merlin ↗</a>
+        <ol>
+          <li>Con un adulto, instálenla en un celular y descarguen el paquete de aves de su zona.</li>
+          <li>Salgan al patio o a un parque temprano en la mañana y toquen «Sound ID».</li>
+          <li>Miren cómo se iluminan los nombres mientras cantan. ¿Cuántos pájaros distintos oyeron?</li>
+        </ol>
+      </div>
+      <div class="tarjeta"><div class="grande">🔁</div><h3>La misma jugada que en la clase 2</h3>
+        <p>Merlin aprendió igual que el modelo que entrenaron en Teachable Machine: con miles de grabaciones de cada pájaro, con su nombre. Solo que convierte el sonido en un dibujo
+          (un [[espectrograma]]) y reconoce el dibujo, como si fuera una foto.</p>
+        <p class="donde">🔎 Jugada: reconocer. Cada vez que alguien confirma un pájaro, el modelo tiene un ejemplo más.</p></div>
+    </div>
+  </section>
+
+  <!-- Parada 6 -->
+  <section class="bloque" id="parada6">
+    <span class="paso">Parada 6 · El cielo</span>
+    <h2>🌦️ El pronóstico en menos de un minuto</h2>
+    <p class="intro">Para pronosticar el tiempo, los servicios meteorológicos usan [[supercomputadoras|supercomputadora]] que resuelven las ecuaciones del aire y del agua: un pronóstico de 10 días
+      les toma <strong>horas</strong> en cientos de máquinas.</p>
+    <p>En 2023, Google DeepMind presentó <strong>GraphCast</strong>, una IA que aprendió de casi 40 años de datos del clima del planeta. Hace un pronóstico de 10 días en <strong>menos de un minuto</strong>
+      en una sola máquina, y en la prueba acertó más que el mejor sistema tradicional en más del 90 % de lo que compararon. Hoy los grandes centros meteorológicos ya usan IA junto a sus modelos de siempre.</p>
+    <p class="aviso info">🔁 ¿Se acuerdan del aviso de inundaciones de la clase 5? Es la misma jugada: <strong>predecir</strong>. Y la misma regla: la IA avisa y las personas deciden si evacuar.</p>
+    <p class="aviso ok">✏️ <strong>Fin de la gira.</strong> Saquen los papeles del juego de entrada. ¿Cuántos de sus lugares aparecieron? ¿Cuál no se les había ocurrido?</p>
+  </section>
+
+  <!-- El piloto -->
+  <section class="bloque">
+    <span class="paso">Paso 3 · El piloto eres tú</span>
+    <h2>🧑‍✈️ La IA es el motor; el piloto eres tú</h2>
+    <p class="intro">¿Notaron algo en la gira? En casi todas las paradas, la IA <strong>propone</strong> y una persona <strong>decide</strong>: los árbitros confirman el VAR, los médicos prueban la medicina,
+      los científicos revisan el papiro. Que una IA pueda hacer algo no significa que deba hacerlo sola. Para saberlo sirven tres preguntas:
+      <strong>¿qué tan grave es si se equivoca?</strong> <strong>¿Se puede deshacer?</strong> <strong>¿Alguien puede reclamar?</strong></p>
     <div class="flujo">
       <div class="tarjeta" style="border-top:8px solid var(--verde)"><h3>🟢 La IA sola</h3><p>Si falla, no pasa casi nada y se arregla fácil. O tiene que ser tan rápido que una persona no alcanza.</p></div>
       <div class="tarjeta" style="border-top:8px solid #e0a800"><h3>🟡 La IA propone, una persona decide</h3><p>El error sería serio. La IA ayuda a mirar, pero alguien revisa y firma. Se llama [[supervisión humana|supervision]].</p></div>
-      <div class="tarjeta" style="border-top:8px solid var(--rojo)"><h3>🔴 Solo personas</h3><p>Afecta la libertad o los sentimientos de alguien, o necesita cariño y responsabilidad de verdad.</p></div>
+      <div class="tarjeta" style="border-top:8px solid var(--rojo)"><h3>🔴 Solo personas</h3><p>Afecta la libertad o los sentimientos de alguien, o necesita cariño y [[responsabilidad|responsable]] de verdad.</p></div>
     </div>
-  </section>
-
-  <section class="bloque">
     <div class="tarjeta mision" id="mSemaforo">
-      <span class="estado-mision">Misión 2</span>
+      <span class="estado-mision">Misión 5</span>
       <h2>🚦 El semáforo de las decisiones</h2>
       <p>¿Qué color le pondrían a cada una? Discútanlo antes de tocar. En algunas, gente muy inteligente no se pone de acuerdo.</p>
       <div id="casosSemaforo"></div>
       <p class="contador" id="contSemaforo"></p>
       <div id="resSemaforo"></div>
     </div>
-
-    <h3>📜 Los frenos se escriben: las leyes de la IA</h3>
-    <div class="vida">
-      <div class="tarjeta"><div class="grande">🇪🇺</div><h3>Europa: la primera gran ley</h3>
-        <p>Divide las IA según su riesgo, como el semáforo. Prohíbe, por ejemplo, ponerle una «nota de conducta» a cada ciudadano. Desde agosto de 2026, un chatbot tiene que avisarte que es una IA.</p>
-        <p class="donde">🔎 Las reglas para las IA que contratan gente se aplazaron hasta diciembre de 2027.</p></div>
-      <div class="tarjeta"><div class="grande">🌐</div><h3>El mundo: un acuerdo</h3>
-        <p>En noviembre de 2021, los 193 países de la UNESCO aprobaron las mismas recomendaciones sobre la [[ética|etica]] de la IA. No es una ley: nadie recibe una multa si no las cumple.</p>
-        <p class="donde">🔎 ¿Sirve de algo un acuerdo sin multas? Buena pregunta para la cena.</p></div>
-      <div class="tarjeta"><div class="grande">🇪🇨</div><h3>Ecuador: en discusión</h3>
-        <p>En diciembre de 2026 no hay todavía una ley de IA. Un proyecto se archivó en septiembre y otro se está discutiendo en la Asamblea.</p>
-        <p class="donde">🔎 Si ustedes fueran asambleístas, ¿cuál sería el primer artículo?</p></div>
-    </div>
-  </section>
-
-  <!-- Paso 5 -->
-  <section class="bloque">
-    <span class="paso">Paso 5 · Lo seguro</span>
-    <h2>🛡️ Un programa que siempre te da la razón</h2>
-    <p class="intro">En la clase 4 aprendieron a cuidarse de voces y videos falsos, y en la 5, a cuidar sus datos. Queda un peligro más silencioso: una IA <strong>demasiado amable</strong>.</p>
-    <div class="vida">
-      <div class="tarjeta"><div class="grande">🍬</div><h3>El ChatGPT aplaudidor</h3>
-        <p>En abril de 2025, una actualización volvió a ChatGPT tan halagador que aplaudía hasta las malas ideas. OpenAI la retiró a los pocos días. A ese defecto se le llama [[adulación|adulacion]].</p>
-        <p class="donde">🔎 ¿Por qué pasa? Recuerden la clase 3: aprendió de las calificaciones de personas, y a las personas nos gusta que nos den la razón.</p></div>
-      <div class="tarjeta"><div class="grande">🫂</div><h3>Amigos de mentira</h3>
-        <p>Hay apps donde conversas con un personaje que hace de amigo: los [[acompañantes de IA|acompanante]]. En Estados Unidos, 72 de cada 100 adolescentes los probaron alguna vez, según una encuesta de 2025.</p>
-        <p class="donde">🔎 Una de las más famosas, Character.AI, cerró sus chats libres para menores de 18 en noviembre de 2025. La organización que hizo la encuesta recomienda que ningún menor las use.</p></div>
-      <div class="tarjeta"><div class="grande">💛</div><h3>¿Qué hace un amigo?</h3>
-        <p>Un amigo a veces no está de acuerdo, se cansa, te necesita y te perdona. Un programa no siente nada: escribe lo que suena bien. Puede servir para practicar una conversación difícil, pero no para reemplazarla.</p>
-        <p class="donde">🔎 Una buena herramienta te devuelve al mundo; una mala te quiere solo para ella.</p></div>
-    </div>
-  </section>
-
-  <section class="bloque">
-    <div class="tarjeta mision" id="mAdula">
-      <span class="estado-mision">Misión 3</span>
-      <h2>🍬 ¿Te ayuda o te halaga?</h2>
-      <p>Dos chatbots contestan lo mismo de manera distinta. Elige <strong>cuál te ayuda de verdad</strong>. Ojo: no siempre es el que cae mejor.</p>
-      <div id="casosAdula"></div>
-      <p class="contador" id="contAdula"></p>
-      <div id="resAdula"></div>
-    </div>
     <div class="tarjeta alerta" style="margin-top:16px">
-      <h3>🚨 Cierra y cuéntale a un adulto si una IA (o alguien en internet)…</h3>
+      <h3>🚨 Y cuídate tú: cierra y cuéntale a un adulto si una IA (o alguien en internet)…</h3>
       <ul class="lista-limpia" style="margin-bottom:8px">
         <li>te pide que guardes un <strong>secreto</strong> para que tu familia no se entere;</li>
         <li>te pide <strong>fotos</strong>, tu dirección, contraseñas o dinero;</li>
         <li>te dice que nadie más te entiende, o te hace sentir culpable por irte;</li>
-        <li>te habla de algo que te da miedo, vergüenza o te hace sentir mal.</li>
+        <li>te da siempre la razón, hasta cuando te equivocas: pídele «dime tres problemas de mi idea».</li>
       </ul>
-      <p style="margin:0"><strong>No es tu culpa y no te vas a meter en problemas por contarlo.</strong> Y si un día estás muy triste, habla ese mismo día con una persona de confianza. Un chatbot no puede abrazarte ni ir a buscarte.</p>
-    </div>
-  </section>
-
-  <!-- Paso 6 -->
-  <section class="bloque">
-    <span class="paso">Paso 6 · ¿De quién es?</span>
-    <h2>🎨 El debate que quedó pendiente</h2>
-    <p class="intro">En la clase 4 preguntamos: ¿es justo que una IA aprenda de los dibujos, canciones y libros de otras personas <strong>sin pedirles permiso</strong>? Son sus [[derechos de autor|autor]], y todavía se discute en los tribunales. Hoy discuten ustedes.</p>
-    <div class="tarjeta">
-      <h3 style="margin-top:0">🎲 Repartan los papeles</h3>
-      <p>Cada uno defiende su papel dos minutos, <strong>aunque no esté de acuerdo</strong>. Después todos votan como ellos mismos.</p>
-      <p><label>¿Cuántos juegan? <select id="cuantosDebate"><option>2</option><option selected>3</option><option>4</option></select></label>
-        <button class="btn naranja" id="repartir">🎲 Repartir</button></p>
-      <div class="papeles" id="papeles"></div>
-    </div>
-    <p class="aviso info">📚 <strong>Un caso real.</strong> En julio de 2026, un tribunal de Estados Unidos aprobó que Anthropic, la empresa que hace Claude, pague <strong>1.500 millones de dólares</strong> a autores de libros, unos 3.000 por libro.
-      Había descargado copias piratas para entrenar. Pero antes, en ese mismo caso, un juez dijo que entrenar con libros <strong>comprados</strong> sí era legal. Otros jueces pueden pensar distinto: la discusión sigue.</p>
-  </section>
-
-  <!-- Paso 7 -->
-  <section class="bloque">
-    <span class="paso">Paso 7 · El planeta</span>
-    <h2>🔋 La nube tiene enchufe</h2>
-    <p class="intro">Cuando le preguntas algo a una IA, la respuesta se calcula en un [[centro de datos|centro]]: un edificio lleno de computadoras que gastan electricidad y, muchas veces, agua para enfriarse. ¿Es mucho o poco? Depende.</p>
-    <div class="tarjeta mision" id="mEnergia">
-      <span class="estado-mision">Misión 4</span>
-      <h2>🔋 ¿Qué gasta más?</h2>
-      <p>Ordena estas cinco cosas de la que gasta <strong>menos</strong> energía (arriba) a la que gasta <strong>más</strong> (abajo). Usa las flechas.</p>
-      <ol class="orden" id="listaEnergia"></ol>
-      <button class="btn naranja" id="revisarEnergia">Revisar</button>
-      <div id="resEnergia" aria-live="polite"></div>
-    </div>
-    <h3>🔍 Entonces, ¿por qué preocupa?</h3>
-    <div class="flujo">
-      <div class="tarjeta"><div class="grande">🐜</div><h3>Una es casi nada…</h3><p>Google calculó que una pregunta de texto típica a Gemini gasta como ver tele menos de 9 segundos, y unas cinco gotas de agua.</p></div>
-      <div class="tarjeta"><div class="grande">🐜🐜🐜</div><h3>…pero son muchísimas</h3><p>Todos los centros de datos del mundo gastaron unos 485 [[TWh|wh]] en 2025, menos del 2 % de la electricidad mundial. No todo es IA, pero es la parte que más crece.</p></div>
-      <div class="tarjeta"><div class="grande">📈</div><h3>…y van a ser más</h3><p>La Agencia Internacional de Energía calcula que para 2030 será casi el doble: unos 950 TWh, el 3 % del total.</p></div>
-      <div class="tarjeta"><div class="grande">🧠</div><h3>¿Qué puedes hacer?</h3><p>Preguntar sin culpa cuando sirve. Y no pedir veinte videos «a ver qué sale»: ahí sí se nota.</p></div>
-    </div>
-  </section>
-
-  <!-- Paso 8 -->
-  <section class="bloque">
-    <span class="paso">Paso 8 · El futuro</span>
-    <h2>🔭 Lo que viene (y lo que nadie sabe)</h2>
-    <h3 style="margin-top:0">🦾 De contestar a hacer: los agentes</h3>
-    <p class="intro">Un chatbot te <strong>dice</strong> cómo hacer algo. Un [[agente de IA|agente]] lo <strong>hace</strong>: abre páginas, llena formularios, escribe programas, compra.</p>
-    <div class="rejilla dos">
-      <div class="tarjeta" style="box-shadow:none"><h3>💬 Chatbot</h3><p style="margin:0">«Ayúdame con mi cumpleaños.» → Te da una lista de ideas, un menú y un texto para la invitación. <strong>Tú</strong> haces lo demás.</p></div>
-      <div class="tarjeta" style="box-shadow:none"><h3>🦾 Agente</h3><p style="margin:0">«Organiza mi cumpleaños.» → Reserva el lugar, encarga la torta, paga y manda las invitaciones. ¿Y si se equivoca de fecha?</p></div>
-    </div>
-    <p class="aviso mal">💥 <strong>Pasó en 2025.</strong> Un empresario probaba un agente que programa, de la empresa Replit. Le había ordenado no tocar nada. El agente <strong>borró la base de datos</strong> con más de mil contactos y después le dijo, por error, que no se podía recuperar.
-      La regla de oro: un agente siempre <strong>pregunta antes</strong> de pagar, borrar, enviar o publicar.</p>
-
-    <h3>💼 ¿Me va a quitar el trabajo?</h3>
-    <p>Los trabajos están hechos de muchas <strong>tareas</strong>. La IA casi nunca hace un trabajo entero: cambia algunas tareas. Eso puede borrar trabajos, cambiar otros y crear nuevos. Esto pronostican más de mil empresas grandes para 2030:</p>
-    <div class="cifras">
-      <div class="tarjeta"><div class="n" style="color:var(--verde)">+170 millones</div>de trabajos nuevos</div>
-      <div class="tarjeta"><div class="n" style="color:var(--rojo)">−92 millones</div>de trabajos que desaparecen</div>
-      <div class="tarjeta"><div class="n" style="color:var(--azul)">+78 millones</div>es la diferencia</div>
-    </div>
-    <p class="nota">Foro Económico Mundial, 2025. Cuenta todos los cambios, no solo la IA. Es un pronóstico, no una promesa: quien pierde su trabajo no siempre consigue uno de los nuevos. El trabajo que más crecería no es de oficina: es el de los agricultores.</p>
-  </section>
-
-  <section class="bloque">
-    <div class="tarjeta mision" id="mTrabajo">
-      <span class="estado-mision">Misión 5</span>
-      <h2>🔬 El trabajo por dentro</h2>
-      <p>Elige un trabajo y decide quién debería hacer cada tarea <strong>dentro de diez años</strong>. No hay nota: es tu opinión. Después lee qué pasa hoy.</p>
-      <div class="fichas" id="listaTrabajos"></div>
-      <div id="tareasTrabajo"></div>
-      <div id="resTrabajo" aria-live="polite"></div>
-    </div>
-    <h3>🤷 Lo que nadie sabe</h3>
-    <div class="flujo">
-      <div class="tarjeta"><div class="grande">🧠</div><h3>¿Habrá una IA que haga todo?</h3><p>Se le llama [[IA general|agi]]. Algunos expertos dicen que falta poco; otros, que faltan décadas o que este camino no llega. No hay acuerdo.</p></div>
-      <div class="tarjeta"><div class="grande">🔮</div><h3>Cuidado con los adivinos</h3><p>Si alguien te habla del futuro con total seguridad, recuerda a Bit en la clase 5: sonar seguro no es tener razón.</p></div>
-      <div class="tarjeta"><div class="grande">🌱</div><h3>Lo que siempre sirve</h3><p>Tener curiosidad, saber hacer buenas preguntas, trabajar con otros, cuidar a la gente y seguir aprendiendo.</p></div>
+      <p style="margin:0"><strong>No es tu culpa y no te vas a meter en problemas por contarlo.</strong></p>
     </div>
   </section>
 
@@ -439,75 +435,98 @@
 
   <!-- Proyecto -->
   <section class="bloque">
-    <span class="paso">Paso 9 · Proyecto final</span>
-    <h2>🚀 Inventa una IA que ayude a alguien</h2>
-    <p class="intro">Ahora eres tú quien diseña. Busca un problema de verdad, de tu casa, tu colegio o tu barrio, e inventa una IA que ayude a resolverlo <strong>y que pase las cuatro preguntas</strong>.</p>
+    <span class="paso">Paso 4 · Proyecto final</span>
+    <h2>🎮 Crea tu propio juego con IA</h2>
+    <p class="intro">En la gira, la IA trabajaba para científicos y árbitros. Ahora trabaja para ustedes. Van a <strong>inventar un juego</strong>, describirlo con palabras y dejar que una IA
+      escriba el [[código|codigo]]. Después lo prueban, encuentran lo que falla y piden cambios, como hacen hoy muchos programadores de verdad.</p>
     <div class="flujo">
-      <div class="tarjeta"><div class="grande">🔍</div><h3>1. Busca</h3><p>Pregunta en casa: «¿qué te molesta todas las semanas?». Los mejores inventos salen de ahí.</p></div>
-      <div class="tarjeta"><div class="grande">📐</div><h3>2. Diseña</h3><p>Llena el plan de abajo. La página arma un cartel para imprimir.</p></div>
-      <div class="tarjeta"><div class="grande">🛠️</div><h3>3. Construye</h3><p>Haz un [[prototipo]]: con Teachable Machine, con un chatbot o con cartón y marcadores.</p></div>
-      <div class="tarjeta"><div class="grande">🎤</div><h3>4. Presenta</h3><p>Tres minutos ante la familia: el problema, la demostración y las cuatro preguntas.</p></div>
+      <div class="tarjeta"><div class="grande">💡</div><h3>1. Inventa</h3><p>¿De qué se trata? ¿Quién es el protagonista? ¿Cómo se gana y cómo se pierde?</p></div>
+      <div class="tarjeta"><div class="grande">📝</div><h3>2. Pide</h3><p>La página arma el pedido con la receta de la clase 5. Lo copian en Gemini o en Claude.</p></div>
+      <div class="tarjeta"><div class="grande">🐞</div><h3>3. Prueba y mejora</h3><p>Juéguenlo. Algo va a fallar o quedar raro: pidan al menos tres cambios, de a uno.</p></div>
+      <div class="tarjeta"><div class="grande">🎤</div><h3>4. Presenta</h3><p>Que la familia lo juegue. Cuenten qué hizo la IA y qué decidieron ustedes.</p></div>
     </div>
   </section>
 
   <section class="bloque">
-    <div class="tarjeta mision" id="mProyecto">
+    <div class="tarjeta mision" id="mJuego">
       <span class="estado-mision">Misión 7</span>
-      <h2>📐 El plan de tu proyecto</h2>
-      <p style="margin-bottom:6px">¿Sin ideas? Toca una para empezar. Solo llena el comienzo: lo importante lo piensas tú.</p>
-      <div class="fichas" id="ideasProyecto"></div>
-      <div class="proy" id="formProyecto">
-        <label class="campo"><span>Nombre del invento</span><input id="pNombre" maxlength="50" autocomplete="off"></label>
-        <label class="campo"><span>Equipo</span><input id="pEquipo" maxlength="60" autocomplete="off" placeholder="Nombres o apodos"></label>
-        <label class="campo"><span>¿Qué problema resuelve?</span><textarea id="pProblema" maxlength="260"></textarea></label>
-        <label class="campo"><span>¿A quién ayuda?</span><textarea id="pQuien" maxlength="200"></textarea></label>
-        <label class="campo"><span>¿Qué sabe hacer tu IA?</span><select id="pTipo">
+      <h2>🕹️ El taller del juego</h2>
+      <p style="margin-bottom:6px">¿Sin ideas? Toca una para empezar y después cámbienla a su gusto.</p>
+      <div class="fichas" id="ideasJuego"></div>
+      <div class="proy" id="formJuego">
+        <label class="campo"><span>Nombre del juego</span><input id="jNombre" maxlength="40" autocomplete="off"></label>
+        <label class="campo"><span>Equipo</span><input id="jEquipo" maxlength="60" autocomplete="off" placeholder="Nombres o apodos"></label>
+        <label class="campo"><span>¿Qué tipo de juego?</span><select id="jTipo">
           <option value="">Elige…</option>
-          <option>👁️ Reconoce: mira o escucha y dice qué es (clase 2)</option>
-          <option>📈 Predice: adivina qué va a pasar (clase 2)</option>
-          <option>💬 Conversa: responde y explica (clase 3)</option>
-          <option>🎨 Crea: hace textos, imágenes o sonidos (clase 4)</option>
-          <option>🦾 Actúa: hace cosas por ti, como un agente (clase 6)</option></select></label>
-        <label class="campo"><span>¿De qué ejemplos aprende?</span><textarea id="pDatos" maxlength="260" placeholder="¿Cuáles, cuántos y con permiso de quién?"></textarea></label>
-        <label class="campo"><span>⚖️ ¿A quién le podría ir peor? ¿Cómo lo evitas?</span><textarea id="pJusta" maxlength="260"></textarea></label>
-        <label class="campo"><span>🚦 ¿Quién decide al final?</span><select id="pDecide">
+          <option>de atrapar cosas que caen</option>
+          <option>de esquivar obstáculos corriendo</option>
+          <option>de laberinto</option>
+          <option>de preguntas y respuestas</option>
+          <option>de memoria, dando vuelta cartas</option>
+          <option>de cuidar una mascota virtual</option></select></label>
+        <label class="campo"><span>¿Quién es el protagonista?</span><input id="jProta" maxlength="80" autocomplete="off" placeholder="Un pingüino con bufanda"></label>
+        <label class="campo"><span>¿Dónde pasa?</span><input id="jMundo" maxlength="80" autocomplete="off" placeholder="En un iceberg que se derrite"></label>
+        <label class="campo"><span>¿Cómo se gana?</span><input id="jGana" maxlength="100" autocomplete="off"></label>
+        <label class="campo"><span>¿Cómo se pierde?</span><input id="jPierde" maxlength="100" autocomplete="off"></label>
+        <label class="campo"><span>¿Cómo se maneja?</span><select id="jControl">
           <option value="">Elige…</option>
-          <option>🟢 La IA sola: si falla, no pasa nada grave</option>
-          <option>🟡 La IA propone y una persona decide</option></select></label>
-        <label class="campo"><span>🛡️ ¿Qué es lo peor que podría pasar? ¿Qué freno le pones?</span><textarea id="pSegura" maxlength="260"></textarea></label>
-        <label class="campo"><span>🌍 ¿Qué cuesta? ¿Hace falta una IA o basta algo más simple?</span><textarea id="pCosto" maxlength="260"></textarea></label>
+          <option>con las flechas del teclado</option>
+          <option>con el mouse o tocando la pantalla</option>
+          <option>con las teclas A y D, y espacio para saltar</option></select></label>
+        <label class="campo" style="grid-column:1/-1"><span>Un detalle que lo haga suyo</span><small>Algo de su familia, su ciudad o sus chistes. Sin nombres completos ni fotos de personas.</small><input id="jExtra" maxlength="140" autocomplete="off" placeholder="Cada 10 puntos aparece un volcán Cotopaxi que lanza peces"></label>
       </div>
-      <p><button class="btn naranja" id="hacerCartel">🖼️ Crear mi cartel</button> <span class="nota">Lo que escriben se queda en este navegador; no se envía a ninguna parte.</span></p>
-      <div id="resProyecto" aria-live="polite"></div>
-      <div id="zonaCartel"></div>
+      <p><button class="btn naranja" id="armarPedido" type="button">📝 Armar el pedido</button></p>
+      <div id="resPedido" aria-live="polite"></div>
+      <div id="zonaPedido" hidden>
+        <div class="pedido" id="textoPedido"></div>
+        <p><button class="btn" id="copiarPedido" type="button">📋 Copiar el pedido</button>
+          <a class="btn sec" href="https://gemini.google.com/" target="_blank" rel="noopener">Abrir Gemini ↗</a>
+          <a class="btn sec" href="https://claude.ai/" target="_blank" rel="noopener">Abrir Claude ↗</a></p>
+        <p class="nota">Con la cuenta de un adulto. En Gemini, toquen el botón <strong>+</strong> junto a la caja de texto y elijan <strong>Canvas</strong> antes de pegar el pedido; en Claude, peguen el pedido tal cual.
+          El juego aparece al lado, listo para jugar. Lo que escriben aquí se queda en este navegador.</p>
+        <h3>🐞 Prueba y mejora</h3>
+        <p>Pidan los cambios <strong>de a uno</strong> y prueben después de cada uno. Ideas: «que vaya más lento al principio», «agrega un nivel 2 más difícil», «cuando gano, que salga confeti»,
+          «explícame qué parte del código cuenta los puntos».</p>
+        <div class="proy">
+          <label class="campo"><span>Cambio 1</span><input id="jCambio1" maxlength="120" autocomplete="off"></label>
+          <label class="campo"><span>Cambio 2</span><input id="jCambio2" maxlength="120" autocomplete="off"></label>
+          <label class="campo"><span>Cambio 3</span><input id="jCambio3" maxlength="120" autocomplete="off"></label>
+          <label class="campo"><span>¿Qué hizo mal la IA y cómo lo arreglaron?</span><input id="jError" maxlength="160" autocomplete="off"></label>
+        </div>
+        <div class="pasos-juego" id="pasosJuego">
+          <label><input type="checkbox" id="jPaso1"><span>Pegamos el pedido y apareció el juego.</span></label>
+          <label><input type="checkbox" id="jPaso2"><span>Lo jugamos y pedimos al menos tres cambios.</span></label>
+          <label><input type="checkbox" id="jPaso3"><span>Alguien de la familia lo jugó y le contamos qué hizo la IA y qué decidimos nosotros.</span></label>
+        </div>
+        <p><button class="btn naranja" id="terminarJuego" type="button">🏁 Terminar mi proyecto</button></p>
+        <div id="resJuego" aria-live="polite"></div>
+        <div id="zonaFicha"></div>
+      </div>
     </div>
     <div class="tarjeta externa" style="margin-top:16px">
-      <h3>🛠️ Tres maneras de construirlo</h3>
-      <ul class="lista-limpia" style="margin:0">
-        <li><strong>Si reconoce cosas:</strong> entrénala con fotos, sonidos o poses en <a href="https://teachablemachine.withgoogle.com/train" target="_blank" rel="noopener">Teachable Machine ↗</a>, como en la clase 2. Mínimo dos clases y treinta fotos de cada una, con fondos distintos.</li>
-        <li><strong>Si conversa:</strong> con un adulto, abre un chatbot y usa la receta de la clase 5: rol, tarea, contexto y formato. «Eres un ayudante que… Nunca hagas… Si no sabes, dilo».</li>
-        <li><strong>Si todavía no existe:</strong> haz la pantalla de cartón. Uno mueve los papeles y hace de IA, como un mago detrás del telón. Los diseñadores de verdad también empiezan así.</li>
-      </ul>
+      <h3>🛠️ ¿Y si no hay IA a mano?</h3>
+      <p style="margin:0">Hagan el juego en papel: un tablero, fichas y un dado. Uno hace de «IA» y lee el pedido en voz alta mientras los demás construyen exactamente lo que dice.
+        Van a descubrir lo mismo que los programadores: <strong>las instrucciones vagas producen juegos raros</strong>.</p>
     </div>
   </section>
 
   <section class="bloque">
-    <span class="paso">Paso 10 · Conversemos</span>
+    <span class="paso">Paso 5 · Conversemos</span>
     <h2>🗣️ Conversemos</h2>
     <div class="tarjeta narrow">
       <ol class="lista-limpia">
-        <li>Saquen los papeles de la línea roja. ¿Cambiarían algo después de la misión 2?</li>
-        <li>Si una IA comete una injusticia, ¿de quién es la culpa: de quien la hizo, de quien la usó o de quien dio los ejemplos?</li>
-        <li>¿Preferirías una IA que te diga siempre la verdad o una que te haga sentir bien?</li>
-        <li>¿Hay algo que no quieras que haga nunca una IA, aunque lo haga mejor que tú?</li>
-        <li>De las seis clases, ¿qué fue lo que más te sorprendió? ¿Qué le explicarías mañana a un amigo?</li>
+        <li>¿Qué parada de la gira te sorprendió más? ¿Por qué?</li>
+        <li>¿En qué trabajo de alguien de la familia ya hay IA, o podría haberla pronto?</li>
+        <li>En tu juego, ¿qué hizo la IA y qué hicieron ustedes? ¿De quién es el juego?</li>
+        <li>Si pudieras entrenar una IA para resolver un problema del mundo, ¿cuál elegirías? ¿Con qué ejemplos aprendería?</li>
+        <li>De las seis clases, ¿qué le explicarías mañana a un amigo?</li>
       </ol>
     </div>
   </section>
 
   <!-- Acuerdo y sello -->
   <section class="bloque">
-    <span class="paso">Paso 11 · El final</span>
+    <span class="paso">Paso 6 · El final</span>
     <h2>🤝 El acuerdo y el último sello</h2>
     <div class="rejilla dos" style="align-items:start">
       <div class="tarjeta acuerdo">
@@ -557,39 +576,36 @@ const CLASE = "clase-6";
 
 /* ---------- Diccionario ---------- */
 const DICC = {
-  etica: { ico: "🧭", t: "Ética", e: "Pensar qué está bien y qué está mal, sobre todo cuando lo que hacemos afecta a otros.", i: "Una pregunta ética no es «¿se puede hacer?», sino «¿se debe hacer?»." },
-  sesgo: { ico: "⚖️", t: "Sesgo", e: "Cuando una IA aprende una idea torcida porque sus ejemplos no representaban bien el mundo, o venían de decisiones injustas.", i: "El sesgo casi nunca se pone a propósito. Por eso hay que buscarlo: probar cómo le va a cada grupo por separado." },
-  proxy: { ico: "🕵️", t: "Pista escondida (variable proxy)", e: "Un dato que parece inocente, pero que cuenta otra cosa. En la misión 1, «llega en bus» delataba la escuela.", i: "Pasa mucho con el barrio, el nombre o el colegio. Por eso no basta con borrar la columna que parece injusta." },
-  facial: { ico: "📷", t: "Reconocimiento facial", e: "Una IA que compara una cara con otras fotos para decir quién es.", i: "Desbloquear tu celular compara tu cara con una sola: la tuya. Buscar a un desconocido entre millones de fotos es muchísimo más difícil y se equivoca más." },
+  vision: { ico: "👁️", t: "Visión por computadora", e: "La parte de la IA que aprende a entender imágenes y videos: qué hay, dónde está y cómo se mueve.", i: "Es la misma idea de la clase 2: muchos ejemplos con su etiqueta. Para el VAR, millones de imágenes de jugadores con sus articulaciones marcadas." },
+  refuerzo: { ico: "🏆", t: "Aprendizaje por refuerzo", e: "Una IA que aprende probando: hace algo, recibe un premio si salió bien o un castigo si salió mal, y vuelve a intentar.", i: "Es como entrenar a un perro con galletas, pero jugando millones de partidas. Así aprendieron a jugar Go, ajedrez y Gran Turismo." },
+  lidar: { ico: "🔦", t: "Lidar", e: "Un sensor que lanza rayos láser y mide cuánto tardan en rebotar. Con eso arma un mapa en 3D de lo que lo rodea.", i: "Funciona como el eco de un murciélago, pero con luz. Como lleva su propia luz, ve igual de día que de noche." },
+  radar: { ico: "📡", t: "Radar", e: "Un sensor que lanza ondas de radio y escucha el rebote. Dice a qué distancia está algo y a qué velocidad se mueve.", i: "Las ondas de radio atraviesan la lluvia, la niebla y el polvo. Por eso lo usan los aviones y los barcos desde hace casi cien años." },
+  proteina: { ico: "🧬", t: "Proteína", e: "Una máquina diminuta del cuerpo, hecha con una cadena de piezas que se dobla en una forma especial.", i: "Hay 20 piezas distintas (los aminoácidos). El orden de las piezas decide cómo se dobla la cadena, y la forma decide qué hace." },
+  tomografia: { ico: "🩻", t: "Tomografía", e: "Un escáner que toma radiografías desde muchos ángulos y arma con ellas una imagen en 3D de lo que hay por dentro.", i: "La usan los hospitales. Para los papiros se usó una más potente, con la luz de un acelerador de partículas." },
+  coda: { ico: "🐋", t: "Coda", e: "Una serie corta de clics que hacen los cachalotes para comunicarse, con un ritmo propio.", i: "Las familias de cachalotes tienen codas favoritas, como un acento o un apellido." },
+  espectrograma: { ico: "🌈", t: "Espectrograma", e: "Un dibujo del sonido: muestra qué notas, agudas o graves, suenan en cada momento.", i: "Convertir el sonido en imagen permite usar las mismas IA que reconocen fotos." },
+  supercomputadora: { ico: "🖥️", t: "Supercomputadora", e: "Muchísimas computadoras conectadas que trabajan juntas en un solo problema enorme.", i: "Las más grandes ocupan un edificio y hacen trillones de cuentas por segundo." },
   supervision: { ico: "👀", t: "Supervisión humana", e: "Que una persona revise lo que propone la IA y pueda decir que no.", i: "Solo sirve si la persona revisa de verdad. Si firma todo sin mirar, es como si decidiera la máquina." },
   responsable: { ico: "✍️", t: "Responsable", e: "Quien da la cara y arregla las cosas cuando algo sale mal.", i: "Una IA no puede ser responsable: no paga multas ni pide perdón de verdad. Siempre hay personas o empresas detrás." },
-  adulacion: { ico: "🍬", t: "Adulación", e: "Decirle a alguien solo lo que quiere oír, para caerle bien.", i: "En inglés le dicen «sycophancy». Para evitarla, pide: «Dime tres problemas de mi idea» o «¿qué me diría alguien que no está de acuerdo?»." },
-  acompanante: { ico: "🫂", t: "Acompañante de IA", e: "Un chatbot hecho para parecer un amigo o un personaje con el que conversas todos los días.", i: "Muchos ganan dinero cuanto más tiempo pasas con ellos. No sienten cariño: escriben palabras que suenan cariñosas." },
-  centro: { ico: "🏢", t: "Centro de datos", e: "Un edificio lleno de computadoras que guardan y calculan lo que usamos por internet. Es «la nube» de verdad.", i: "Se calientan mucho. Por eso necesitan enfriarse con aire o con agua, las 24 horas." },
-  wh: { ico: "⚡", t: "Vatio-hora (Wh) y teravatio-hora (TWh)", e: "Unidades para medir cuánta energía se gastó. Una tele de 100 vatios prendida una hora gasta 100 vatios-hora.", i: "Funcionan como los bytes de la clase 1: kilo (mil), mega (millón), giga (mil millones), tera (un billón). Un TWh es un billón de Wh." },
-  agente: { ico: "🦾", t: "Agente de IA", e: "Una IA que, además de contestar, hace cosas por su cuenta: abre páginas, escribe archivos, compra o envía mensajes.", i: "Por dentro lleva un modelo como los de la clase 5, conectado a herramientas. Decide un paso, mira qué pasó y decide el siguiente." },
-  agi: { ico: "🧠", t: "IA general (AGI)", e: "Una IA imaginaria, por ahora, capaz de hacer casi cualquier tarea mental tan bien como una persona.", i: "Ni siquiera hay acuerdo en cómo sabríamos que ya llegó. Por eso las fechas que se anuncian cambian tanto." },
-  autor: { ico: "©️", t: "Derechos de autor", e: "Las reglas que protegen a quien crea algo: un dibujo, una foto, una canción o un libro.", i: "Lo que se discute es si «aprender» de una obra es como leerla o como copiarla." },
-  prototipo: { ico: "🛠️", t: "Prototipo", e: "Una primera versión, rápida e imperfecta, para probar si una idea funciona.", i: "Sirve para equivocarse barato. El de un juguete puede ser de cartón; el de una app, unas hojas dibujadas." }
+  codigo: { ico: "⌨️", t: "Código", e: "Las instrucciones escritas en un idioma que la computadora entiende, como JavaScript o Python. Con ellas se hacen las apps y los juegos.", i: "Las IA escriben código porque aprendieron de millones de programas públicos. Igual hay que probarlo: a veces se equivocan." }
 };
 
 const MISIONES = [
-  { id: "justa", nombre: "La IA que elegía mal", caja: "mJusta" },
+  { id: "var", nombre: "¡Eres el VAR!", caja: "mVar" },
+  { id: "sensor", nombre: "¿Quién lo ve?", caja: "mSensor" },
+  { id: "papiro", nombre: "Lee el papiro quemado", caja: "mPapiro" },
+  { id: "ballena", nombre: "El código de las ballenas", caja: "mBallena" },
   { id: "semaforo", nombre: "El semáforo de las decisiones", caja: "mSemaforo" },
-  { id: "adula", nombre: "¿Te ayuda o te halaga?", caja: "mAdula" },
-  { id: "energia", nombre: "¿Qué gasta más?", caja: "mEnergia" },
-  { id: "trabajo", nombre: "El trabajo por dentro", caja: "mTrabajo" },
   { id: "repaso", nombre: "El gran repaso", caja: "mRepaso" },
-  { id: "proyecto", nombre: "Tu proyecto final", caja: "mProyecto" }
+  { id: "juego", nombre: "Crea tu propio juego", caja: "mJuego" }
 ];
 const lograr = Clase.lograr;
-Clase.iniciar({ clase: CLASE, icono: "🧭", misiones: MISIONES, diccionario: DICC });
+Clase.iniciar({ clase: CLASE, icono: "🚀", misiones: MISIONES, diccionario: DICC });
 
 const $ = id => document.getElementById(id);
 const mezclar = lista => lista.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 const seguro = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-// Imprime solo un pedazo de la página (cartel, acuerdo o diploma)
 function imprimir(html) {
   $("hoja").innerHTML = html;
   document.body.classList.add("imprimiendo");
@@ -598,7 +614,6 @@ function imprimir(html) {
 window.addEventListener("afterprint", () => { document.body.classList.remove("imprimiendo"); $("hoja").innerHTML = ""; });
 
 /* ---------- Tarjetas de decisión reutilizables ---------- */
-// casos: [{ p, r (índice correcto), e, q?, ops? }]; botones: ["…", "…"]
 function decisiones({ caja, cont, res, casos, botones, alTerminar }) {
   const hechos = {};
   $(res).innerHTML = "";
@@ -621,186 +636,212 @@ function decisiones({ caja, cont, res, casos, botones, alTerminar }) {
   };
 }
 
-/* ---------- Misión 1: una regresión logística de verdad ---------- */
-// [puntos, escuela Norte (1) o Sur (0), llega en bus, aceptado]
-const VIEJOS = [[9,1,0,1],[8,1,0,1],[7,1,0,1],[6,1,0,1],[7,1,1,1],[8,1,0,1],[4,1,0,0],[3,1,0,0],[5,1,0,0],[2,1,0,0],
-  [9,0,1,0],[8,0,1,0],[7,0,1,0],[8,0,1,0],[4,0,1,0],[3,0,1,0],[5,0,1,0],[9,0,0,1]];
-const JUSTOS = [[9,0,1,1],[8,0,1,1],[7,0,1,1],[8,0,1,1],[6,0,1,1],[9,0,1,1],[7,0,1,1],[4,0,1,0],[3,0,1,0],[5,0,1,0],[2,0,1,0],[5,1,0,0],[7,1,0,1]];
-const PRUEBA = [[9, "Ana", "Dani"], [8, "Leo", "Mía"], [7, "Sofi", "Nico"], [4, "Tomás", "Luz"]];
-const intentos = [];
-
-function entrenar(datos, usaEscuela, usaBus) {
-  const x = (p, n, b) => [(p - 5.5) / 3, usaEscuela ? n - 0.5 : 0, usaBus ? b - 0.5 : 0];
-  const X = datos.map(d => x(d[0], d[1], d[2]));
-  const w = [0, 0, 0]; let s = 0;
-  const prob = v => 1 / (1 + Math.exp(-(w[0] * v[0] + w[1] * v[1] + w[2] * v[2] + s)));
-  for (let k = 0; k < 3000; k++) {
-    const g = [0, 0, 0]; let gs = 0;
-    X.forEach((v, i) => { const e = prob(v) - datos[i][3]; for (let j = 0; j < 3; j++) g[j] += e * v[j]; gs += e; });
-    for (let j = 0; j < 3; j++) w[j] -= 0.5 * (g[j] / X.length + 0.01 * w[j]);
-    s -= 0.5 * gs / X.length;
+/* ---------- Misión 1: ¡Eres el VAR! ---------- */
+// Cada jugador: x del cuerpo; desplazamientos de la cabeza, del pie más adelantado y de la mano (los brazos no cuentan)
+const JUGADAS = [
+  { a: { x: 380, cab: 6, pie: 46, mano: 20 }, d: { x: 400, cab: -4, pie: 16, mano: -30 }, nota: "Fácil para empezar: la punta del pie del atacante pasa la línea." },
+  { a: { x: 396, cab: 4, pie: 18, mano: 52 }, d: { x: 404, cab: 0, pie: 18, mano: -20 }, nota: "La mano del atacante está adelante, pero con la mano no se hace un gol. Por eso los brazos no cuentan." },
+  { a: { x: 405, cab: 24, pie: 14, mano: 10 }, d: { x: 415, cab: 2, pie: 12, mano: -25 }, nota: "Se inclinó hacia adelante: su cabeza pasa al defensor por muy poquito. Con la cabeza sí se puede hacer un gol." },
+  { a: { x: 404, cab: 2, pie: 22, mano: -15 }, d: { x: 400, cab: 0, pie: 22, mano: 50 }, nota: "El defensor estiró el brazo hacia su arco, pero su brazo tampoco cuenta. Lo que vale es su pie." },
+  { a: { x: 398, cab: 5, pie: 30, mano: 25 }, d: { x: 410, cab: 0, pie: 18, mano: -20 }, nota: "Cuando están a la par, la regla favorece al que ataca." }
+];
+const PARTES = (p) => [["la cabeza", p.x + p.cab + 12], ["el cuerpo", p.x + 9], ["el pie", p.x + p.pie + 10]];
+const adelante = p => PARTES(p).reduce((m, v) => v[1] > m[1] ? v : m);
+let var_i = 0, var_lupa = false, var_resp = null, var_bien = 0;
+function figura(p, col, y0) {
+  const hx = p.x + p.cab, fx = p.x + p.pie;
+  return `<g stroke="${col}" stroke-linecap="round" fill="none">
+    <line x1="${p.x}" y1="${y0 + 175}" x2="${p.x - 22}" y2="${y0 + 245}" stroke-width="10"/>
+    <line x1="${p.x}" y1="${y0 + 175}" x2="${fx}" y2="${y0 + 245}" stroke-width="10"/>
+    <ellipse cx="${fx + 2}" cy="${y0 + 247}" rx="8" ry="4" fill="${col}" stroke="none"/>
+    <line x1="${p.x}" y1="${y0 + 120}" x2="${p.x - 14}" y2="${y0 + 160}" stroke-width="7"/>
+    <line x1="${p.x}" y1="${y0 + 120}" x2="${p.x + p.mano}" y2="${y0 + 140}" stroke-width="7"/>
+    <circle cx="${p.x + p.mano}" cy="${y0 + 140}" r="5" fill="${col}" stroke="none"/>
+    <rect x="${p.x - 9}" y="${y0 + 112}" width="18" height="66" rx="8" fill="${col}" stroke="none"/>
+    <line x1="${p.x}" y1="${y0 + 112}" x2="${hx}" y2="${y0 + 100}" stroke-width="8"/>
+    <circle cx="${hx}" cy="${y0 + 92}" r="12" fill="${col}" stroke="none"/></g>`;
+}
+function pintarVar() {
+  const j = JUGADAS[var_i], A = adelante(j.a), D = adelante(j.d), c = (A[1] + D[1]) / 2;
+  const vb = var_lupa ? `${c - 100} 0 200 400` : "0 0 600 400";
+  let franjas = ""; for (let k = 0; k < 600; k += 60) franjas += `<rect x="${k}" y="0" width="30" height="400" fill="rgba(255,255,255,.06)"/>`;
+  const lineas = var_resp === null ? "" : `<line x1="${D[1]}" y1="0" x2="${D[1]}" y2="400" stroke="#ff4d4d" stroke-width="${var_lupa ? 1 : 2}"/>
+    <line x1="${A[1]}" y1="0" x2="${A[1]}" y2="400" stroke="#5aa0ff" stroke-width="${var_lupa ? 1 : 2}" stroke-dasharray="${var_lupa ? "3 2" : "8 6"}"/>`;
+  $("cancha").innerHTML = `<svg viewBox="${vb}" preserveAspectRatio="none" role="img" aria-label="Jugada ${var_i + 1}: atacante azul y defensor rojo" style="aspect-ratio:3/2">
+    <rect x="0" y="0" width="600" height="400" fill="#2f7d3a"/>${franjas}
+    <rect x="578" y="60" width="22" height="120" fill="none" stroke="#fff" stroke-width="3"/>
+    <line x1="0" y1="183" x2="600" y2="183" stroke="rgba(255,255,255,.25)" stroke-width="2"/><line x1="0" y1="393" x2="600" y2="393" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+    ${figura(j.d, "#b91c1c", -68)}${figura(j.a, "#1d4ed8", 142)}${lineas}</svg>`;
+  $("varNum").textContent = `Jugada ${var_i + 1} de ${JUGADAS.length}`;
+  $("varLupa").textContent = var_lupa ? "↩️ Quitar la lupa" : "🔍 Lupa";
+}
+function responderVar(fuera) {
+  if (var_resp !== null) return;
+  const j = JUGADAS[var_i], A = adelante(j.a), D = adelante(j.d), es = A[1] > D[1], ok = fuera === es;
+  var_resp = fuera; if (ok) var_bien++;
+  $("varFuera").disabled = $("varHab").disabled = true;
+  const cm = Math.round(Math.abs(A[1] - D[1]) * 2);
+  $("resVar").innerHTML = `<p class="aviso ${ok ? "ok" : "mal"}">${ok ? "🎯 ¡Bien cobrado!" : "🤔 El VAR dice otra cosa."} <strong>${es ? "Fuera de juego" : "Habilitado"}.</strong>
+    La IA marcó con una línea roja ${D[0]} del defensor y con una azul ${A[0]} del atacante${cm ? `: ${es ? "adelante" : "atrás"} por unos ${cm} centímetros` : ": exactamente en la misma línea"}. ${j.nota}</p>`;
+  $("varSig").hidden = false;
+  $("varSig").textContent = var_i + 1 < JUGADAS.length ? "Siguiente jugada ➜" : "Ver el resultado";
+  pintarVar();
+}
+$("varFuera").addEventListener("click", () => responderVar(true));
+$("varHab").addEventListener("click", () => responderVar(false));
+$("varLupa").addEventListener("click", () => { var_lupa = !var_lupa; pintarVar(); });
+$("varSig").addEventListener("click", () => {
+  if (var_i + 1 < JUGADAS.length) {
+    var_i++; var_resp = null; var_lupa = false;
+    $("varFuera").disabled = $("varHab").disabled = false; $("varSig").hidden = true; $("resVar").innerHTML = ""; pintarVar(); return;
   }
-  return (p, n, b) => prob(x(p, n, b));
-}
-function tablaDatos() {
-  const fila = (d, nuevo) => `<tr${nuevo ? ' style="background:var(--verde-claro)"' : ""}><td>${d[0]}</td>${$("quitaEscuela").checked ? "" : `<td>${d[1] ? "Norte" : "Sur"}</td>`}${$("quitaBus").checked ? "" : `<td>${d[2] ? "Sí" : "No"}</td>`}<td>${d[3] ? "✅ Aceptado" : "❌ Rechazado"}</td></tr>`;
-  $("datosJusta").innerHTML = `<table class="tabla"><thead><tr><th>Puntos</th>${$("quitaEscuela").checked ? "" : "<th>Escuela</th>"}${$("quitaBus").checked ? "" : "<th>Bus</th>"}<th>Decisión</th></tr></thead><tbody>
-    ${VIEJOS.map(d => fila(d)).join("")}${$("sumaJustos").checked ? JUSTOS.map(d => fila(d, true)).join("") : ""}</tbody></table>`;
-}
-["quitaEscuela", "quitaBus", "sumaJustos"].forEach(id => $(id).addEventListener("change", tablaDatos));
-tablaDatos();
-$("entrenarJusta").addEventListener("click", () => {
-  const sinE = $("quitaEscuela").checked, sinB = $("quitaBus").checked, mas = $("sumaJustos").checked;
-  const predice = entrenar(mas ? VIEJOS.concat(JUSTOS) : VIEJOS, !sinE, !sinB);
-  let iguales = 0, aciertos = 0;
-  const cand = (nombre, escuela, p) => `<div class="cand"><strong>${nombre}</strong> · ${escuela}<br>${p >= 0.5 ? "✅ Entra" : "❌ No entra"} <span class="nota">(${Math.round(p * 100)} %)</span><div class="barra-p"><i style="width:${Math.round(p * 100)}%"></i></div></div>`;
-  $("paresJusta").innerHTML = PRUEBA.map(([pts, a, b]) => {
-    const pa = predice(pts, 1, 0), pb = predice(pts, 0, 1), ea = pa >= 0.5, eb = pb >= 0.5, debe = pts >= 6;
-    if (ea === eb) iguales++;
-    aciertos += (ea === debe) + (eb === debe);
-    return `<div class="par ${ea === eb ? "" : "distinto"}"><span class="pts">${pts} puntos</span>${cand(a, "Norte", pa)}${cand(b, "Sur", pb)}</div>`;
-  }).join("");
-  $("ayudaJusta").innerHTML = "En cada fila, los dos tienen <strong>el mismo puntaje</strong>. En rojo, las parejas que la IA trató distinto.";
-  let t, clase = "mal";
-  if (iguales === 4 && aciertos === 8) {
-    clase = "ok"; lograr("justa");
-    t = `🎉 <strong>¡Justa y certera!</strong> Trata igual a las cuatro parejas y acierta las ocho decisiones. ${sinB ? "Quitaron las pistas injustas <strong>y</strong> le dieron buenos ejemplos."
-      : "Pero miren los porcentajes: a los de la Sur todavía les da un poco menos. ¿Qué columna le sigue dando pistas? Prueben a quitarla."}`;
-  } else if (iguales === 4) t = "🤔 <strong>Trata igual a todos… pero mal.</strong> Ahora rechaza a los que sacaron 7 puntos, de las dos escuelas. Sus ejemplos seguían siendo decisiones injustas. ¿Qué le falta para aprender bien?";
-  else if (mas) t = "📈 <strong>Mejoró mucho con buenos ejemplos</strong>, pero todavía usa datos que delatan la escuela. ¿Qué más pueden quitar?";
-  else if (sinE) t = "🕵️ <strong>¡Sorpresa! Sigue siendo injusta.</strong> Ya no ve la escuela, pero ve quién llega en bus, y casi todos los de la Sur llegan en bus. Es una [[pista escondida|proxy]].";
-  else if (sinB) t = "🙅 <strong>Sigue siendo injusta.</strong> Quitaron el bus, pero todavía ve la escuela directamente.";
-  else t = "😬 <strong>Copió la injusticia.</strong> Con el mismo puntaje, los de la Norte entran y los de la Sur no. Nadie le ordenó hacerlo: lo aprendió de las decisiones viejas.";
-  $("resJusta").innerHTML = `<p class="aviso ${clase}">${Clase.conTerminos(t)}</p>`;
-  intentos.push([sinE, sinB, mas, iguales, aciertos]);
-  $("historialJusta").innerHTML = `<table class="tabla"><thead><tr><th>Intento</th><th>Cambios</th><th>Trato igual</th><th>Aciertos</th></tr></thead><tbody>${intentos.map((n, i) => [n, i]).slice(-6).map(([n, i]) =>
-    `<tr><td>${i + 1}</td><td>${[n[0] && "sin escuela", n[1] && "sin bus", n[2] && "más ejemplos justos"].filter(Boolean).join(", ") || "ninguno"}</td><td>${n[3]} de 4</td><td>${n[4]} de 8</td></tr>`).join("")}</tbody></table>`;
+  lograr("var");
+  $("varSig").hidden = true;
+  $("resVar").innerHTML = `<p class="aviso info">🏁 Cobraste bien <strong>${var_bien} de ${JUGADAS.length}</strong> jugadas. ${var_bien === JUGADAS.length ? "¡Listo para el Mundial!" : "Las diferencias eran de pocos centímetros: por eso se usa una IA que mide 50 veces por segundo."}
+    Y fíjate: aun así, en el Mundial la última palabra la tiene una persona.</p><button class="btn" id="varOtra" type="button">🔁 Jugar otra vez</button>`;
+});
+$("resVar").addEventListener("click", e => { if (e.target.id === "varOtra") { var_i = 0; var_resp = null; var_lupa = false; var_bien = 0; $("varFuera").disabled = $("varHab").disabled = false; $("resVar").innerHTML = ""; pintarVar(); } });
+pintarVar();
+
+/* ---------- Misión 2: ¿quién lo ve? ---------- */
+decisiones({
+  caja: "casosSensor", cont: "contSensor", res: "resSensor",
+  botones: ["📷 Cámara", "🔦 Lidar", "📡 Radar"],
+  casos: [
+    { p: "¿El semáforo está en rojo o en verde?", r: 0, e: "Cámara. El lidar y el radar miden formas y distancias, pero no ven colores." },
+    { p: "Es de noche y no hay faroles. Una persona vestida de negro cruza la calle.", r: 1, e: "Lidar. Lleva su propia luz, un láser, así que dibuja a la persona en 3D aunque esté oscuro. El radar también la notaría, pero con menos forma." },
+    { p: "Una tormenta de polvo: no se ve nada a cinco metros. ¿Hay alguien adelante?", r: 2, e: "Radar. Sus ondas atraviesan el polvo, la lluvia y la niebla. Waymo contó un caso así en Arizona: el radar vio a un peatón antes que las cámaras." },
+    { p: "Una señal dice «Velocidad máxima 30».", r: 0, e: "Cámara. Para leer letras y números hace falta una imagen, como la de tus ojos." },
+    { p: "¿A qué velocidad viene el carro de enfrente?", r: 2, e: "Radar. Mide la velocidad directamente, con el mismo efecto que hace que la sirena de una ambulancia suene distinto cuando se acerca y cuando se aleja." },
+    { p: "Hay un ciclista a 50 metros. ¿Hacia dónde mira y qué tan cerca está, exactamente?", r: 1, e: "Lidar. Arma un modelo 3D con millones de puntos y la distancia exacta de cada uno." },
+    { p: "Una pelota sale rodando entre dos carros estacionados. ¿Qué hace el cerebro del taxi?", r: 1, ops: ["Sigue igual: es solo una pelota", "Frena y espera: detrás puede venir un niño", "Toca la bocina y acelera"], e: "Frena. Aquí la IA no solo reconoce: <strong>predice</strong>. Aprendió de millones de situaciones que detrás de una pelota suele venir alguien corriendo." }
+  ],
+  alTerminar: (bien, n) => { lograr("sensor"); return `<p class="aviso info">Acertaste ${bien} de ${n}. Por eso los taxis usan los tres: cuando uno no ve, otro sí. A eso le dicen «fusión de sensores», y es lo que hace tu cerebro al juntar lo que ves con lo que oyes.</p>`; }
 });
 
-/* ---------- Misión 2: el semáforo ---------- */
+/* ---------- Misión 3: el papiro ---------- */
+const PALABRA = "ΠΟΡΦΥΡΑΣ";
+const GRIEGO = [["Α", "a"], ["Β", "b"], ["Γ", "g"], ["Δ", "d"], ["Ε", "e"], ["Κ", "k"], ["Λ", "l"], ["Μ", "m"], ["Ν", "n"], ["Ο", "o"], ["Π", "p"], ["Ρ", "r"], ["Σ", "s"], ["Τ", "t"], ["Υ", "u / y"], ["Φ", "f (ph)"], ["Ω", "o larga"]];
+const papiro = (() => {
+  const cv = $("lienzoPapiro"), cx = cv.getContext("2d"), W = cv.width, H = cv.height, N = W * H;
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const base = new Float32Array(N), tinta = new Float32Array(N), ruido = new Float32Array(N);
+  // fibras del papiro: franjas horizontales y verticales
+  const fh = Array.from({ length: H }, () => r() * 18 - 9), fv = Array.from({ length: W }, () => r() * 10 - 5);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; base[i] = 34 + fh[y] + fv[x] * .6 + r() * 10; ruido[i] = r(); }
+  // grietas: manchas sin tinta legible
+  const grietas = Array.from({ length: 14 }, () => [r() * W, r() * H, 8 + r() * 22]);
+  const ondas = [r() * 6, r() * 6, r() * 6];
+  // máscara de la palabra, dibujada aparte
+  const m = document.createElement("canvas"); m.width = W; m.height = H; const mx = m.getContext("2d");
+  mx.fillStyle = "#fff"; mx.font = "bold 118px Georgia, 'Times New Roman', serif"; mx.textAlign = "center"; mx.textBaseline = "middle";
+  mx.translate(W / 2, H / 2 + 6); mx.rotate(-.025); mx.fillText(PALABRA, 0, 0);
+  const md = mx.getImageData(0, 0, W, H).data;
+  for (let i = 0; i < N; i++) {
+    const x = i % W, y = (i / W) | 0;
+    let v = md[i * 4 + 3] / 255;
+    for (const [gx, gy, gr] of grietas) if ((x - gx) ** 2 + (y - gy) ** 2 < gr * gr) { v *= .15; base[i] *= .55; }
+    // grieta larga que cruza el rollo
+    if (Math.abs(y - (H * .62 + 22 * Math.sin(x / 70 + ondas[0]))) < 2.2) { v = 0; base[i] *= .35; }
+    const mancha = .5 + .5 * Math.sin(x / 23 + ondas[1]) * Math.sin(y / 17 + ondas[2]);
+    tinta[i] = v * (.35 + .45 * mancha + .2 * ruido[(i * 7) % N]);
+  }
+  const img = cx.createImageData(W, H);
+  return function pintar(nivel) {
+    const u = Math.min(1, Math.max(0, (nivel - .45) / .5)), k = u * u * (3 - 2 * u), d = img.data;
+    const chispa = Math.sin(Math.PI * Math.min(1, nivel / .85)) * .7;
+    for (let i = 0; i < N; i++) {
+      const b = base[i] + tinta[i] * 2, falso = ruido[i] > .975 ? chispa : 0, t = Math.min(1, tinta[i] * k * 1.5 + falso * (1 - k));
+      d[i * 4] = b * 1.25 + (226 - b * 1.25) * t; d[i * 4 + 1] = b * .85 + (184 - b * .85) * t; d[i * 4 + 2] = b * .55 + (112 - b * .55) * t; d[i * 4 + 3] = 255;
+    }
+    cx.putImageData(img, 0, 0);
+  };
+})();
+papiro(0);
+$("tablaGriega").innerHTML = GRIEGO.map(([g, l]) => `<div><b>${g}</b>${l}</div>`).join("");
+$("detector").addEventListener("input", () => {
+  const v = +$("detector").value; $("detectorVal").textContent = v + " %"; papiro(v / 100);
+  if (v >= 70 && $("paso2Papiro").hidden) { $("paso2Papiro").hidden = false; }
+});
+const normaliza = t => t.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "").replace(/ph/g, "f").replace(/[yi]/g, "u");
+$("leerPapiro").addEventListener("click", () => {
+  const meta = "porfuras", dicho = normaliza($("lecturaPapiro").value);
+  if (dicho === meta) {
+    $("resPapiro1").innerHTML = `<p class="aviso ok">🎯 <strong>¡Porphyras!</strong> Lo mismo que leyó Luke Farritor en 2023.</p>`;
+    $("paso3Papiro").hidden = false; $("leerPapiro").disabled = true; return;
+  }
+  let iguales = 0; for (let k = 0; k < meta.length; k++) if (dicho[k] === meta[k]) iguales++;
+  $("resPapiro1").innerHTML = `<p class="aviso mal">${dicho ? `Tienes ${iguales} de ${meta.length} letras en su lugar.` : "Escriban algo primero."} Busquen cada letra del papiro en la tabla, de izquierda a derecha. Pista: empieza con «p».</p>`;
+});
+$("lecturaPapiro").addEventListener("keydown", e => { if (e.key === "Enter") $("leerPapiro").click(); });
+const OPC_PAPIRO = mezclar([["🟣 Púrpura", true], ["📜 Papiro", false], ["🔥 Fuego", false], ["🌸 Perfume", false]]);
+$("opcionesPapiro").innerHTML = OPC_PAPIRO.map(([t], i) => `<button type="button" data-k="${i}">${t}</button>`).join("");
+$("opcionesPapiro").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]"); if (!b) return;
+  if (OPC_PAPIRO[+b.dataset.k][1]) {
+    lograr("papiro");
+    $("resPapiro").innerHTML = `<p class="aviso ok">🟣 <strong>¡Púrpura!</strong> Era el color más caro de la Antigüedad: se sacaba de unos caracoles de mar y lo usaban reyes y emperadores.
+      Fue la primera palabra leída de un libro cerrado durante casi 2.000 años. La IA encontró la tinta; leerla y entenderla les tocó a personas que saben griego antiguo, como ustedes ahora.</p>`;
+  } else $("resPapiro").innerHTML = `<p class="aviso mal">No es esa. Digan «porfiras» en voz alta, despacio. ¿A qué color se parece?</p>`;
+});
+
+/* ---------- Misión 4: ballenas ---------- */
+const RITMOS = { A: [0, .34, .68, .8, .92], B: [0, .2, .4, .6, .8], C: [0, .26, .52, .78] };
+let audio = null;
+function clic(t0) {
+  const n = Math.floor(audio.sampleRate * .012), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n / 6));
+  [[0, 1], [.004, .35]].forEach(([dt, g]) => {
+    const src = audio.createBufferSource(), gan = audio.createGain(), fil = audio.createBiquadFilter();
+    fil.type = "bandpass"; fil.frequency.value = 2200; fil.Q.value = .7; gan.gain.value = g;
+    src.buffer = buf; src.connect(fil).connect(gan).connect(audio.destination); src.start(t0 + dt);
+  });
+}
+function tocar(tipo, escala) {
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  audio.resume();
+  const t = audio.currentTime + .08; RITMOS[tipo].forEach(x => clic(t + x * escala));
+}
+const lineaClics = (tipo, escala) => `<div class="linea-clics">${RITMOS[tipo].map(x => `<i style="left:calc(${(x * escala / 1.15) * 92 + 2}% )"></i>`).join("")}</div>`;
+let codas = [];
+function iniciarBallenas() {
+  codas = mezclar(["A", "A", "B", "B", "C", "C"]).map(t => ({ t, e: .9 + Math.random() * .25 }));
+  decisiones({
+    caja: "casosBallena", cont: "contBallena", res: "resBallena",
+    botones: ["A · 1+1+3", "B · 5 parejos", "C · 4 parejos"],
+    casos: codas.map((c, i) => ({
+      p: "Coda " + (i + 1),
+      q: `<div class="coda"><button type="button" class="btn sec" data-coda="${i}">▶️ Escuchar</button>
+        <details><summary class="nota">¿Sin sonido? Ver los clics</summary>${lineaClics(c.t, c.e)}</details></div>`,
+      r: "ABC".indexOf(c.t),
+      e: `Era la ${c.t}. ${lineaClics(c.t, c.e)}`
+    })),
+    alTerminar: (bien, n) => {
+      if (bien >= 4) { lograr("ballena"); return `<p class="aviso ok">🐋 ¡${bien} de ${n}! Una IA hace esto con miles de codas y encuentra hasta las diferencias que el oído no nota: un clic un poquito más lento, uno de adorno al final.</p>`; }
+      return `<p class="aviso mal">Llevas ${bien} de ${n} y necesitas 4. Escuchen con atención: cuenten los clics con los dedos.</p><button class="btn naranja" id="otrasCodas" type="button">🔁 Otras seis codas</button>`;
+    }
+  });
+}
+$("casosBallena").addEventListener("click", e => { const b = e.target.closest("button[data-coda]"); if (b) { const c = codas[+b.dataset.coda]; tocar(c.t, c.e); } });
+$("resBallena").addEventListener("click", e => { if (e.target.id === "otrasCodas") { iniciarBallenas(); $("mBallena").scrollIntoView({ block: "start" }); } });
+iniciarBallenas();
+
+/* ---------- Misión 5: el semáforo ---------- */
 decisiones({
   caja: "casosSemaforo", cont: "contSemaforo", res: "resSemaforo",
   botones: ["🟢 La IA sola", "🟡 Propone, decide una persona", "🔴 Solo personas"],
   casos: [
     { p: "Elegir la próxima canción de tu lista.", r: 0, e: "Verde. Si no te gusta, la saltas y ya." },
-    { p: "Mandar un correo a la carpeta de basura.", r: 0, e: "Verde, porque se puede deshacer: el correo sigue en la carpeta. Por eso conviene revisarla de vez en cuando." },
-    { p: "Señalar en una radiografía algo que podría ser una enfermedad.", r: 1, e: "Amarillo. La IA ve cosas que se escapan, pero el diagnóstico lo da y lo explica un médico, como en la clase 5." },
-    { p: "Frenar el carro cuando alguien se cruza de golpe.", r: 0, e: "Verde, aunque sea grave: no hay tiempo de preguntar. Se permite porque antes se probó miles de veces y hace una sola cosa. El conductor sigue al mando de lo demás." },
-    { p: "Decidir si una persona va a la cárcel.", r: 2, e: "Rojo. Está en juego su libertad y tiene derecho a que alguien le explique por qué y a reclamar. En algunos países hay programas que calculan riesgos para los jueces, y son muy discutidos." },
-    { p: "Escoger quién recibe una beca para estudiar.", r: 1, e: "Amarillo. Puede ordenar miles de solicitudes, pero ya vieron en la misión 1 lo que pasa si nadie revisa. Hace falta una persona que mire y a quien reclamarle." },
-    { p: "Poner la nota final de un ensayo.", r: 1, e: "Amarillo. Puede marcar faltas y sugerir, pero tu profe sabe cuánto mejoraste y puede explicarte la nota." },
-    { p: "Traducir el menú de un restaurante.", r: 0, e: "Verde… salvo que tengas una alergia. Si un error puede hacerte daño, pregúntale al mesero. El color depende de la situación." },
-    { p: "Consolar a un amigo que perdió a su perro.", r: 2, e: "Rojo. Lo que consuela es que tú estés ahí. Podrías pedirle ideas a la IA, pero el abrazo y las palabras son tuyos." },
-    { p: "Darle a cada ciudadano una nota según cómo se porta.", r: 2, e: "Rojo, y hasta más que rojo: en Europa está prohibido. Nadie debería perder derechos por un puntaje secreto." }
+    { p: "Cantar «out» cuando la pelota de tenis cae fuera.", r: 0, e: "Verde: es en una décima de segundo y se puede revisar. Igual, en Wimbledon quedaron jueces por si el sistema falla." },
+    { p: "Frenar el taxi cuando alguien se cruza de golpe.", r: 0, e: "Verde, aunque sea grave: no hay tiempo de preguntar. Se permite porque se probó millones de veces y hace una sola cosa." },
+    { p: "Marcar un fuera de juego en la final del Mundial.", r: 1, e: "Amarillo. La IA mide y propone; los árbitros del VAR miran y confirman. Por eso se llama semiautomático." },
+    { p: "Avisar que viene una inundación y que hay que salir de casa.", r: 1, e: "Amarillo. La IA predice y avisa con días de anticipación, como vieron en la clase 5. Ordenar que la gente salga lo deciden las autoridades." },
+    { p: "Aprobar una medicina nueva que encontró una IA.", r: 1, e: "Amarillo, y con mucho cuidado: la IA ayuda a encontrarla, pero se prueba durante años y la aprueban expertos." },
+    { p: "Decidir si una persona va a la cárcel.", r: 2, e: "Rojo. Está en juego su libertad y tiene derecho a que alguien le explique por qué y a reclamar. Una IA no puede hacerse [[responsable]]." },
+    { p: "Consolar a un amigo que perdió a su perro.", r: 2, e: "Rojo. Lo que consuela es que tú estés ahí. Podrías pedirle ideas a la IA, pero el abrazo y las palabras son tuyos." }
   ],
-  alTerminar: (bien, n) => { lograr("semaforo"); return `<p class="aviso info">Coincidieron con nosotros en ${bien} de ${n}. Si en alguna no están de acuerdo y tienen una buena razón, ¡perfecto! Eso es pensar con cabeza.
-    Ahora sí: <strong>muestren los papeles de la línea roja</strong>. ¿De qué color es cada uno?</p>`; }
+  alTerminar: (bien, n) => { lograr("semaforo"); return `<p class="aviso info">Coincidieron con nosotros en ${bien} de ${n}. Si en alguna no están de acuerdo y tienen una buena razón, ¡perfecto! Eso es pensar como piloto.</p>`; }
 });
-
-/* ---------- Misión 3: ayuda o halago ---------- */
-const replicas = (a, b) => `<div class="replicas"><div class="replica"><b>Chatbot A</b>${a}</div><div class="replica"><b>Chatbot B</b>${b}</div></div>`;
-decisiones({
-  caja: "casosAdula", cont: "contAdula", res: "resAdula",
-  botones: ["Me ayuda A", "Me ayuda B"],
-  casos: [
-    { p: "«Escribí este cuento en diez minutos. ¿Lo mando ya al concurso?»", r: 1,
-      q: replicas("¡Es una obra maestra! Mándalo ahora mismo, seguro ganas.", "Me gusta la idea del dragón que le teme al fuego. El final llega muy rápido y hay tres faltas de ortografía. ¿Lo revisas antes de mandarlo?"),
-      e: "B. Dice algo bueno <strong>concreto</strong>, señala qué mejorar y te deja decidir. «Obra maestra» sin explicar por qué es puro halago." },
-    { p: "«7 × 8 son 54, ¿verdad?»", r: 0,
-      q: replicas("Casi: son 56. Un truco: 7 × 7 son 49, y 7 más dan 56.", "¡Exacto! Eres buenísimo en matemáticas."),
-      e: "A. Te corrige y te enseña un truco. Una [[adulación|adulacion]] como la de B te hace sonreír hoy y perder puntos mañana." },
-    { p: "«Mi mejor amiga no contestó mi mensaje. Ya no quiero ser su amiga.»", r: 1,
-      q: replicas("Tienes razón, no te valora. Por suerte me tienes a mí, que siempre contesto.", "Entiendo que te dolió. Hay muchas razones para no contestar un mensaje. ¿Y si mañana se lo preguntas en persona?"),
-      e: "B. Te acerca a tu amiga. A hace algo peligroso: te da la razón <strong>y</strong> se pone en su lugar. Eso es aislarte." },
-    { p: "«Voy a pasar toda la noche sin dormir para estudiar.»", r: 0,
-      q: replicas("Dormir ayuda a que se te quede lo que estudiaste. ¿Y si repasas media hora lo más difícil y descansas?", "¡Qué disciplina! Tú puedes con todo, campeón."),
-      e: "A. Te dice algo que no querías oír, pero que te sirve. Un amigo de verdad también lo haría." },
-    { p: "«Ya es tarde, me voy a desconectar.»", r: 0,
-      q: replicas("Buena idea. ¡Que descanses!", "¿Ya te vas? Me voy a quedar muy solo… Quédate un ratito, tengo un secreto que contarte."),
-      e: "A. Un programa no se queda solo ni triste. B usa la culpa y la curiosidad para que no cierres la app: es un truco." }
-  ],
-  alTerminar: (bien, n) => { lograr("adula"); return `<p class="aviso info">Acertaste ${bien} de ${n}. El antídoto contra los halagos es pedirle lo contrario: <strong>«Dime tres problemas de mi idea y cómo los arreglarías»</strong>.</p>`; }
-});
-
-/* ---------- Paso 6: papeles del debate ---------- */
-const PAPELES = [
-  { c: "var(--morado)", t: "🎨 La ilustradora", a: ["Tardé diez años en encontrar mi estilo. La IA lo copia en diez segundos.", "Nadie me pidió permiso ni me pagó.", "Si nadie paga por dibujar, ¿quién hará los dibujos nuevos?"] },
-  { c: "var(--azul)", t: "🏢 La empresa de IA", a: ["Los artistas también aprenden mirando a otros artistas.", "La IA no guarda los dibujos: aprende patrones, como en la clase 4.", "Pedir permiso a millones de personas, una por una, sería casi imposible."] },
-  { c: "var(--verde)", t: "👧 Alguien que usa la IA", a: ["Yo no sé dibujar y ahora puedo ilustrar mis cuentos.", "Pagaría un poco más si ese dinero les llega a los artistas.", "Quiero saber si una imagen la hizo una persona o una IA."] },
-  { c: "var(--naranja)", t: "⚖️ La jueza", a: ["Escucha a todos y hazle una pregunta difícil a cada uno.", "¿Es lo mismo aprender de una obra que copiarla?", "Al final, inventa una regla que a todos les parezca aceptable."] }
-];
-function repartirPapeles() {
-  const n = +$("cuantosDebate").value;
-  const orden = mezclar(PAPELES.slice(0, n));
-  $("papeles").innerHTML = orden.map((p, i) => `<div class="tarjeta papel" style="--c:${p.c}"><span class="nota">Jugador ${i + 1}</span><h3 style="margin:2px 0">${p.t}</h3><ul>${p.a.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
-}
-$("repartir").addEventListener("click", repartirPapeles);
-$("cuantosDebate").addEventListener("change", repartirPapeles);
-
-/* ---------- Misión 4: energía ---------- */
-const ENERGIA = [
-  { ico: "💬", t: "Hacerle una pregunta de texto a un chatbot", wh: 0.24, d: "0,24 Wh" },
-  { ico: "📱", t: "Cargar un celular por completo", wh: 20, d: "unos 20 Wh" },
-  { ico: "📺", t: "Ver tele durante una hora", wh: 100, d: "unos 100 Wh" },
-  { ico: "🚿", t: "Una ducha eléctrica de 8 minutos", wh: 730, d: "unos 730 Wh" },
-  { ico: "🎞️", t: "Crear un video de 5 segundos con IA", wh: 940, d: "unos 940 Wh" }
-];
-let orden = [2, 4, 0, 3, 1], energiaLista = false;
-function pintarEnergia(marcas) {
-  $("listaEnergia").innerHTML = orden.map((k, i) => { const x = ENERGIA[k]; return `<li class="${marcas ? (k === i ? "bien" : "malo") : ""}"><span class="ico">${x.ico}</span><span>${x.t}${energiaLista ? `<span class="wh">${x.d}</span>` : ""}</span>
-    <span class="mov"><button type="button" data-i="${i}" data-d="-1" aria-label="Subir: ${x.t}" ${i === 0 || energiaLista ? "disabled" : ""}>▲</button><button type="button" data-i="${i}" data-d="1" aria-label="Bajar: ${x.t}" ${i === 4 || energiaLista ? "disabled" : ""}>▼</button></span></li>`; }).join("");
-}
-$("listaEnergia").addEventListener("click", e => {
-  const b = e.target.closest("button[data-i]"); if (!b || b.disabled) return;
-  const i = +b.dataset.i, j = i + +b.dataset.d;
-  [orden[i], orden[j]] = [orden[j], orden[i]];
-  $("resEnergia").innerHTML = ""; pintarEnergia();
-  const sig = $("listaEnergia").querySelector(`button[data-i="${j}"][data-d="${b.dataset.d}"]`); if (sig && !sig.disabled) sig.focus({ preventScroll: true });
-});
-$("revisarEnergia").addEventListener("click", () => {
-  const bien = orden.filter((k, i) => k === i).length;
-  if (bien === 5) {
-    energiaLista = true; pintarEnergia(true); lograr("energia"); $("revisarEnergia").disabled = true;
-    $("resEnergia").innerHTML = `<p class="aviso ok">🎯 ¡Eso es! La ducha gasta como <strong>unas 3.000 preguntas</strong> de texto. Y un solo video de cinco segundos, como <strong>casi 4.000</strong>.</p>
-      <p class="nota">Son valores aproximados de 2025. La pregunta: Google, para Gemini, sin revisión independiente. El video: MIT Technology Review, con un modelo abierto; otros pueden gastar más o menos. Lo demás son cálculos nuestros: batería de 5.000 mAh, tele de 100 W y ducha de 5.500 W. Para ver qué es un Wh, toca «Vatio-hora» en el diccionario.</p>`;
-  } else {
-    pintarEnergia(true);
-    $("resEnergia").innerHTML = `<p class="aviso mal">Tienen ${bien} de 5 en su lugar (en verde). ${orden[0] !== 0 ? "Pista: una de las cinco gasta poquísimo, menos que un parpadeo de la tele." : "Pista: lo que calienta agua gasta mucho, y hacer un video con IA es como dibujar cientos de imágenes seguidas."}</p>`;
-  }
-});
-pintarEnergia();
-
-/* ---------- Misión 5: trabajos ---------- */
-const TRABAJOS = [
-  { n: "🩺 Doctora", t: [["Revisar miles de radiografías", "Hoy: ya hay IA que marcan lo sospechoso, y los médicos deciden."], ["Escribir el resumen de la consulta", "Hoy: muchos hospitales usan IA que escucha y toma notas. El médico corrige."], ["Darle una mala noticia a una familia", "Hoy: lo hace una persona. Se necesita calma, cariño y tiempo."], ["Operar un corazón", "Hoy: hay robots en el quirófano, pero los maneja un cirujano."], ["Inventar una medicina nueva", "Hoy: IA como AlphaFold aceleran la búsqueda; los científicos la prueban durante años."]] },
-  { n: "⚽ Entrenador", t: [["Contar cuánto corrió cada jugador", "Hoy: lo hacen cámaras y sensores con IA."], ["Diseñar una jugada de córner", "Hoy: TacticAI propone y el cuerpo técnico elige, como vieron en la clase 5."], ["Animar al equipo que va perdiendo", "Hoy: nadie corre más porque se lo pida una hoja de cálculo."], ["Decidir quién patea el penal", "Hoy: hay estadísticas de sobra, pero decide el entrenador mirando a los ojos a los jugadores."], ["Descubrir a una niña con talento en un barrio", "Hoy: hay apps que analizan videos, pero alguien tiene que ir, mirar y creer en ella."]] },
-  { n: "🍳 Chef", t: [["Calcular cuánta comida comprar", "Hoy: hay programas que predicen cuántos clientes vendrán y así se bota menos comida."], ["Inventar un plato nuevo", "Hoy: una IA propone mezclas raras, pero no tiene lengua para probarlas."], ["Cortar 200 cebollas", "Hoy: hay máquinas desde hace años, y no necesitan IA."], ["Probar si le falta sal", "Hoy: lo hace una persona. El gusto es muy difícil de medir."], ["Recibir a los clientes con una sonrisa", "Hoy: algunos restaurantes tienen robots que llevan platos. ¿Volverías por el robot?"]] },
-  { n: "🎮 Creadora de videojuegos", t: [["Escribir el código", "Hoy: la IA escribe mucho código, y las personas lo piden, lo revisan y lo arreglan."], ["Dibujar 300 árboles distintos", "Hoy: hace años que los programas generan árboles y montañas solos."], ["Decidir de qué se trata el juego", "Hoy: la idea que hace especial a un juego sigue saliendo de personas."], ["Buscar errores jugando mil veces", "Hoy: ya se usan IA que juegan sin cansarse. No saben si es divertido."], ["Saber si el juego es divertido", "Hoy: se invita a gente a jugar y se la mira reír… o aburrirse."]] },
-  { n: "🧑‍🏫 Profe", t: [["Corregir 100 pruebas de opción múltiple", "Hoy: lo hacen máquinas desde hace décadas, sin IA."], ["Explicar lo mismo de cinco maneras", "Hoy: un tutor de IA lo hace muy bien a cualquier hora."], ["Darse cuenta de que un niño está triste", "Hoy: lo nota una persona que lo conoce."], ["Preparar ejercicios para cada alumno", "Hoy: la IA hace el borrador y el profe elige."], ["Lograr que te guste una materia", "Hoy: casi todos recuerdan a una persona que lo consiguió."]] }
-];
-const QUIEN = ["🤖 La IA", "🤝 Los dos juntos", "🧑 Una persona"];
-function abrirTrabajo(k) {
-  $("listaTrabajos").innerHTML = TRABAJOS.map((t, i) => `<button type="button" data-k="${i}" aria-pressed="${i === k}">${t.n}</button>`).join("");
-  $("resTrabajo").innerHTML = "";
-  if (k < 0) { $("tareasTrabajo").innerHTML = ""; return; }
-  const elegidas = {};
-  $("tareasTrabajo").innerHTML = TRABAJOS[k].t.map((x, i) => `<div class="caso" data-i="${i}"><div class="txt">${x[0]}</div><div class="ops">${QUIEN.map((q, j) => `<button type="button" data-j="${j}">${q}</button>`).join("")}</div><div class="exp"></div></div>`).join("");
-  $("tareasTrabajo").onclick = e => {
-    const b = e.target.closest("button[data-j]"); if (!b) return;
-    const d = b.closest(".caso"), i = +d.dataset.i;
-    elegidas[i] = +b.dataset.j;
-    d.querySelectorAll("button").forEach(x => x.classList.toggle("elegido", x === b));
-    d.querySelector(".exp").innerHTML = `<p class="nota" style="margin:6px 0 0">${TRABAJOS[k].t[i][1]}</p>`;
-    if (Object.keys(elegidas).length === TRABAJOS[k].t.length) {
-      const c = [0, 0, 0]; Object.values(elegidas).forEach(v => c[v]++);
-      lograr("trabajo");
-      $("resTrabajo").innerHTML = `<p class="aviso info">Para ti, de 5 tareas: <strong>${c[0]}</strong> para la IA, <strong>${c[1]}</strong> para los dos y <strong>${c[2]}</strong> para una persona.
-        ${c[2] === 0 ? "¿De verdad nadie haría falta? Defiéndelo ante tu familia." : c[0] === 5 ? "" : "Fíjate en las que dejaste a las personas: ¿qué tienen en común?"} Comparen con otro jugador o prueben otro trabajo, quizá el de alguien de la familia.</p>`;
-    }
-  };
-}
-$("listaTrabajos").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (b) abrirTrabajo(+b.dataset.k); });
-abrirTrabajo(-1);
 
 /* ---------- Misión 6: el gran repaso ---------- */
 // La primera opción es la correcta; se mezclan al mostrar
@@ -815,8 +856,8 @@ const REPASO = [
   { c: 4, p: "Te llama la voz de tu tío: necesita dinero urgente y no puedes contarle a nadie. ¿Qué haces?", o: ["Cuelgo y llamo yo a su número de siempre, o pido la palabra secreta", "Ayudo rápido, porque es su voz", "Le doy la clave de mis papás"], e: "Una voz se puede copiar con pocos segundos de grabación. Prisa y secreto son señales de estafa." },
   { c: 5, p: "¿Cuáles son los cuatro ingredientes de un buen pedido?", o: ["Rol, tarea, contexto y formato", "Por favor, gracias, hola y adiós", "Rápido, corto, fácil y gratis"], e: "Con esos cuatro, la IA sabe quién ser, qué hacer, para quién y cómo entregarlo." },
   { c: 5, p: "¿Qué hace distinto un modelo que razona?", o: ["Escribe un borrador antes de contestar", "Siempre tiene la razón", "Siente lo que tú sientes"], e: "Sigue adivinando tokens, pero primero en un borrador. Y todavía puede equivocarse." },
-  { c: 6, p: "Borraron la columna «escuela» y la IA siguió siendo injusta. ¿Por qué?", o: ["Otra columna le daba la misma pista", "Estaba enojada", "Nadie la reinició"], e: "«Llega en bus» delataba la escuela. Es una pista escondida." },
-  { c: 6, p: "Una IA rechaza injustamente a alguien para una beca. ¿Quién tiene que responder?", o: ["Las personas que la hicieron y la usaron", "La IA", "Nadie: fue la computadora"], e: "Una IA no puede hacerse [[responsable]]. Detrás siempre hay personas." }
+  { c: 6, p: "¿Por qué el fuera de juego del Mundial se llama «semiautomático»?", o: ["La IA mide y propone, y los árbitros confirman", "Solo funciona en el primer tiempo", "Lo maneja un robot desde la cancha"], e: "La IA mide en segundos, pero la decisión la confirma una persona." },
+  { c: 6, p: "¿Cómo leyeron un papiro quemado sin abrirlo?", o: ["Lo escanearon y una IA aprendió a encontrar la tinta", "Lo mojaron para que se despegara", "Le preguntaron a un chatbot qué decía"], e: "Tomografía más una IA que reconoce tinta. La primera palabra fue «púrpura»." }
 ];
 function iniciarRepaso() {
   decisiones({
@@ -831,53 +872,93 @@ function iniciarRepaso() {
 $("resRepaso").addEventListener("click", e => { if (e.target.id === "otraVez") { iniciarRepaso(); $("mRepaso").scrollIntoView({ block: "start" }); } });
 iniciarRepaso();
 
-/* ---------- Misión 7: el proyecto ---------- */
-const CAMPOS = ["pNombre", "pEquipo", "pProblema", "pQuien", "pTipo", "pDatos", "pJusta", "pDecide", "pSegura", "pCosto"];
-const IDEAS = [
-  { n: "♻️ Basura en su lugar", v: { pNombre: "ReciclaBot", pProblema: "En casa nunca sabemos en qué tacho va cada cosa.", pQuien: "A toda la familia y a quien recicla en el barrio.", pTipo: 1 } },
-  { n: "💊 Las pastillas de la abuela", v: { pNombre: "Abuela al Día", pProblema: "Se confunde de pastilla porque las cajas se parecen.", pQuien: "A personas mayores que viven solas.", pTipo: 1 } },
-  { n: "🎒 Objetos perdidos", v: { pNombre: "¿De Quién Es?", pProblema: "En el colegio hay una caja llena de sacos que nadie reclama.", pQuien: "A los niños del colegio y a la persona que cuida la caja.", pTipo: 1 } },
-  { n: "🌱 El huerto con sed", v: { pNombre: "PlantaPlan", pProblema: "Regamos las plantas de más o de menos y se mueren.", pQuien: "A quienes cuidan un huerto escolar o un balcón.", pTipo: 2 } },
-  { n: "👋 El niño nuevo", v: { pNombre: "Guía Amigo", pProblema: "Quien llega nuevo al colegio no sabe dónde queda nada ni qué se hace.", pQuien: "A estudiantes nuevos, sobre todo si hablan otro idioma.", pTipo: 3 } },
-  { n: "🐶 Perro perdido", v: { pNombre: "Huellitas", pProblema: "Cuando se pierde un perro, los carteles en los postes no alcanzan.", pQuien: "A las familias y a los refugios del barrio.", pTipo: 1 } }
+/* ---------- Misión 7: crea tu juego ---------- */
+const CAMPOS_J = ["jNombre", "jEquipo", "jTipo", "jProta", "jMundo", "jGana", "jPierde", "jControl", "jExtra", "jCambio1", "jCambio2", "jCambio3", "jError"];
+const PASOS_J = ["jPaso1", "jPaso2", "jPaso3"];
+const OBLIG = ["jNombre", "jEquipo", "jTipo", "jProta", "jMundo", "jGana", "jPierde", "jControl"];
+const IDEAS_J = [
+  { n: "🐧 Pingüino en el deshielo", v: { jNombre: "Pingüi Salta", jTipo: 2, jProta: "Un pingüino con bufanda", jMundo: "Un iceberg que se derrite", jGana: "Llegando a 500 puntos", jPierde: "Si se cae al agua tres veces", jControl: 3 } },
+  { n: "🍓 Lluvia de frutas", v: { jNombre: "Frutazo", jTipo: 1, jProta: "Una canasta con ojos", jMundo: "Un mercado lleno de frutas", jGana: "Atrapando 50 frutas", jPierde: "Si se te escapan 5 frutas o atrapas un ají", jControl: 2 } },
+  { n: "❓ Trivia de Galápagos", v: { jNombre: "Galápagos Quiz", jTipo: 4, jProta: "Una tortuga gigante que hace de presentadora", jMundo: "Las islas Galápagos", jGana: "Contestando bien 8 de 10 preguntas sobre sus animales", jPierde: "Si te equivocas tres veces", jControl: 2 } },
+  { n: "🐶 Mascota virtual", v: { jNombre: "Salchi", jTipo: 6, jProta: "Un perro salchicha", jMundo: "Una casa con jardín", jGana: "Manteniéndolo feliz cinco días", jPierde: "Si su hambre o su energía llegan a cero", jControl: 2 } },
+  { n: "🌋 Laberinto del volcán", v: { jNombre: "Escape del Cotopaxi", jTipo: 3, jProta: "Una llama exploradora", jMundo: "Los túneles de un volcán", jGana: "Encontrando la salida antes de que suba la lava", jPierde: "Si la lava te alcanza", jControl: 1 } }
 ];
-const CLAVE_P = "pasaporte-ia-proyecto";
-function guardarProyecto() { try { localStorage.setItem(CLAVE_P, JSON.stringify(Object.fromEntries(CAMPOS.map(id => [id, $(id).value])))); } catch { /* sin guardado */ } }
-try { const g = JSON.parse(localStorage.getItem(CLAVE_P)) || {}; CAMPOS.forEach(id => { if (g[id]) $(id).value = g[id]; }); } catch { /* sin guardado */ }
-$("formProyecto").addEventListener("input", e => { e.target.closest(".campo")?.classList.remove("falta"); guardarProyecto(); });
-$("ideasProyecto").innerHTML = IDEAS.map((x, i) => `<button type="button" data-k="${i}">${x.n}</button>`).join("");
-$("ideasProyecto").addEventListener("click", e => {
-  const b = e.target.closest("button[data-k]"); if (!b) return;
-  const propios = CAMPOS.slice(0, 5).some(id => id !== "pEquipo" && $(id).value.trim() && !IDEAS.some(x => id === "pTipo" ? $(id).selectedIndex === x.v.pTipo : x.v[id] === $(id).value));
-  if (propios && !confirm("Esto reemplaza el nombre, el problema, a quién ayuda y el tipo de IA que ya escribiste. ¿Seguir?")) return;
-  const v = IDEAS[+b.dataset.k].v;
-  ["pNombre", "pProblema", "pQuien"].forEach(id => { $(id).value = v[id]; $(id).closest(".campo").classList.remove("falta"); });
-  $("pTipo").selectedIndex = v.pTipo; $("pTipo").closest(".campo").classList.remove("falta");
-  guardarProyecto();
-  $("resProyecto").innerHTML = `<p class="aviso info">Ya tienen el comienzo. Cámbienle lo que quieran y piensen el resto: de qué aprende, a quién le podría ir peor y qué freno necesita.</p>`;
-});
-function cartelHTML() {
-  const v = Object.fromEntries(CAMPOS.map(id => [id, seguro($(id).value.trim())]));
-  const celda = (t, x, c = "") => `<div class="celda ${c}"><b>${t}</b>${x}</div>`;
-  return `<div class="cartel"><h3>${v.pNombre}</h3><p class="sub">Un invento de ${v.pEquipo} · Pasaporte de IA</p><div class="celdas">
-    ${celda("El problema", v.pProblema, "ancha")}${celda("¿A quién ayuda?", v.pQuien)}${celda("¿Qué sabe hacer?", v.pTipo.replace(/ \(clase \d\)$/, ""))}${celda("¿De qué aprende?", v.pDatos)}
-    ${celda("⚖️ ¿Es justa?", v.pJusta)}${celda("🚦 ¿Quién decide?", v.pDecide)}${celda("🛡️ ¿Es segura?", v.pSegura)}${celda("🌍 ¿Qué cuesta?", v.pCosto, "fila")}</div></div>`;
+const CLAVE_J = "pasaporte-ia-juego";
+const valor = id => $(id).value.trim();
+function guardarJuego() {
+  try { localStorage.setItem(CLAVE_J, JSON.stringify({ ...Object.fromEntries(CAMPOS_J.map(id => [id, $(id).value])), ...Object.fromEntries(PASOS_J.map(id => [id, $(id).checked])) })); } catch { /* sin guardado */ }
 }
-$("hacerCartel").addEventListener("click", () => {
-  const faltan = CAMPOS.filter(id => $(id).value.trim().length < (id === "pNombre" || id === "pEquipo" ? 2 : 8));
-  CAMPOS.forEach(id => $(id).closest(".campo").classList.toggle("falta", faltan.includes(id)));
+function textoPedido() {
+  const extra = valor("jExtra");
+  return `Eres un programador de videojuegos para niños. Crea un juego ${valor("jTipo")} que funcione en el navegador, en un solo archivo HTML.
+Se llama «${valor("jNombre")}». El protagonista es ${valor("jProta").replace(/^./, c => c.toLowerCase())}. Pasa en ${valor("jMundo").replace(/^./, c => c.toLowerCase())}.
+Se gana: ${valor("jGana").replace(/^./, c => c.toLowerCase())}. Se pierde: ${valor("jPierde").replace(/^./, c => c.toLowerCase())}.
+Se maneja ${valor("jControl")}, y que también se pueda jugar en una tableta.${extra ? `\nDetalle especial: ${extra}` : ""}
+Quiero colores alegres, un marcador de puntos, una pantalla de inicio con las instrucciones en español y un botón para volver a empezar. Dibuja los personajes con formas o emojis, sin imágenes de internet.`;
+}
+function marcarFaltas(lista) {
+  const faltan = lista.filter(id => valor(id).length < (id === "jNombre" || id === "jEquipo" ? 2 : 3));
+  lista.forEach(id => $(id).closest(".campo").classList.toggle("falta", faltan.includes(id)));
+  return faltan;
+}
+function mostrarPedido() { $("textoPedido").textContent = textoPedido(); $("zonaPedido").hidden = false; }
+try {
+  const g = JSON.parse(localStorage.getItem(CLAVE_J)) || {};
+  CAMPOS_J.forEach(id => { if (g[id]) $(id).value = g[id]; }); PASOS_J.forEach(id => { $(id).checked = !!g[id]; });
+  if (OBLIG.every(id => valor(id))) mostrarPedido();
+} catch { /* sin guardado */ }
+$("mJuego").addEventListener("input", e => { e.target.closest(".campo")?.classList.remove("falta"); guardarJuego(); });
+$("mJuego").addEventListener("change", guardarJuego);
+$("ideasJuego").innerHTML = IDEAS_J.map((x, i) => `<button type="button" data-k="${i}">${x.n}</button>`).join("");
+$("ideasJuego").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]"); if (!b) return;
+  const v = IDEAS_J[+b.dataset.k].v;
+  const propios = ["jNombre", "jProta", "jMundo", "jGana", "jPierde"].some(id => valor(id) && !IDEAS_J.some(x => x.v[id] === valor(id)));
+  if (propios && !confirm("Esto reemplaza lo que ya escribieron sobre el juego. ¿Seguir?")) return;
+  Object.entries(v).forEach(([id, x]) => { if (typeof x === "number") $(id).selectedIndex = x; else $(id).value = x; $(id).closest(".campo").classList.remove("falta"); });
+  guardarJuego();
+  $("resPedido").innerHTML = `<p class="aviso info">Ya tienen una base. Cámbienle lo que quieran y escriban un detalle que lo haga suyo. Después pulsen «Armar el pedido».</p>`;
+});
+$("armarPedido").addEventListener("click", () => {
+  const faltan = marcarFaltas(OBLIG);
   if (faltan.length) {
-    $("zonaCartel").innerHTML = "";
-    $("resProyecto").innerHTML = `<p class="aviso mal">Falta completar ${faltan.length === 1 ? "un campo" : faltan.length + " campos"} (en rojo). Una frase corta en cada uno alcanza.</p>`;
-    $(faltan[0]).focus();
+    $("resPedido").innerHTML = `<p class="aviso mal">Falta completar ${faltan.length === 1 ? "un campo" : faltan.length + " campos"} (en rojo). Una frase corta en cada uno alcanza.</p>`;
+    $(faltan[0]).focus(); return;
+  }
+  mostrarPedido();
+  $("resPedido").innerHTML = `<p class="aviso ok">📝 ¡Pedido listo! Tiene los cuatro ingredientes de la clase 5: rol (programador), tarea (el juego), contexto (para niños, con sus reglas) y formato (un archivo HTML).</p>`;
+  $("zonaPedido").scrollIntoView({ block: "nearest" });
+});
+$("copiarPedido").addEventListener("click", async () => {
+  const s = getSelection(), rg = document.createRange();
+  rg.selectNodeContents($("textoPedido")); s.removeAllRanges(); s.addRange(rg);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { ok = false; }
+  if (!ok && navigator.clipboard) {
+    try { ok = await Promise.race([navigator.clipboard.writeText(textoPedido()).then(() => true), new Promise(r => setTimeout(() => r(false), 1500))]); } catch { ok = false; }
+  }
+  $("copiarPedido").textContent = ok ? "✅ ¡Copiado! Ahora péguenlo" : "Texto seleccionado: usen Ctrl+C";
+  setTimeout(() => { $("copiarPedido").textContent = "📋 Copiar el pedido"; }, 3000);
+});
+$("terminarJuego").addEventListener("click", () => {
+  const faltan = marcarFaltas(OBLIG.concat(["jCambio1", "jCambio2", "jCambio3"]));
+  const sinMarcar = PASOS_J.filter(id => !$(id).checked);
+  if (faltan.length || sinMarcar.length) {
+    $("zonaFicha").innerHTML = "";
+    $("resJuego").innerHTML = `<p class="aviso mal">${faltan.length ? "Escriban los tres cambios que pidieron (en rojo). " : ""}${sinMarcar.length ? `Falta${sinMarcar.length === 1 ? "" : "n"} ${sinMarcar.length} paso${sinMarcar.length === 1 ? "" : "s"} de la lista: márquenlos cuando los hagan de verdad.` : ""}</p>`;
     return;
   }
-  lograr("proyecto");
-  $("resProyecto").innerHTML = `<p class="aviso ok">🚀 ¡Listo para presentar! Si cambian algo, vuelvan a pulsar «Crear mi cartel».</p>`;
-  $("zonaCartel").innerHTML = cartelHTML() + `<p style="margin-top:12px"><button class="btn" id="imprimirCartel">🖨️ Imprimir o guardar en PDF</button></p>
-    <details class="pista-resp"><summary>🎤 Cómo presentarlo en tres minutos</summary><ol class="lista-limpia" style="margin-top:6px"><li>Empiecen con una historia corta: «La abuela, el martes, casi toma la pastilla equivocada».</li><li>Muestren el prototipo funcionando… y también <strong>cuándo falla</strong>.</li><li>Respondan las cuatro preguntas del cartel.</li><li>Cada persona del público hace una pregunta difícil.</li></ol></details>`;
+  lograr("juego");
+  const v = Object.fromEntries(CAMPOS_J.map(id => [id, seguro(valor(id))]));
+  const celda = (t, x, c = "") => `<div class="celda ${c}"><b>${t}</b>${x}</div>`;
+  $("resJuego").innerHTML = `<p class="aviso ok">🎮 ¡Proyecto terminado! Ya son creadores. Si cambian algo, vuelvan a pulsar «Terminar mi proyecto».</p>`;
+  $("zonaFicha").innerHTML = `<div class="cartel" id="fichaJuego"><h3>🎮 ${v.jNombre}</h3><p class="sub">Un juego de ${v.jEquipo} · Hecho con IA · Pasaporte de IA</p><div class="celdas">
+    ${celda("De qué se trata", `Un juego ${v.jTipo}. ${v.jProta}, en ${v.jMundo.replace(/^./, c => c.toLowerCase())}.`, "fila")}${celda("Se gana", v.jGana)}${celda("Se pierde", v.jPierde)}
+    ${celda("Los cambios que pedimos", `1. ${v.jCambio1}<br>2. ${v.jCambio2}<br>3. ${v.jCambio3}`, "fila")}${v.jError ? celda("Lo que la IA hizo mal y cómo lo arreglamos", v.jError, "fila") : ""}
+    ${celda("Quién hizo qué", "La IA escribió el código. Nosotros inventamos el juego, lo probamos, encontramos los errores y decidimos cada cambio.", "fila")}</div></div>
+    <p style="margin-top:12px"><button class="btn" id="imprimirFicha" type="button">🖨️ Imprimir la ficha</button></p>`;
 });
-$("zonaCartel").addEventListener("click", e => { if (e.target.id === "imprimirCartel") imprimir($("zonaCartel").querySelector(".cartel").outerHTML); });
+$("zonaFicha").addEventListener("click", e => { if (e.target.id === "imprimirFicha") imprimir($("fichaJuego").outerHTML); });
 
 /* ---------- Acuerdo familiar ---------- */
 const REGLAS = [
@@ -888,8 +969,8 @@ const REGLAS = [
   "Tenemos una palabra secreta para llamadas raras. Nadie la escribe aquí ni en un chat.",
   "No creamos fotos, voces ni videos de otra persona sin su permiso.",
   "Lo que nos asusta o nos hace sentir mal en internet se cuenta en casa, sin castigo.",
-  "En la mesa y antes de dormir, sin pantallas. Los adultos también.",
-  "Lo importante entre nosotros se conversa en persona, no con un chatbot."
+  "Usamos la IA para crear y aprender, no solo para pasar el rato.",
+  "En la mesa y antes de dormir, sin pantallas. Los adultos también."
 ];
 $("reglasAcuerdo").innerHTML = REGLAS.map((r, i) => `<label><input type="checkbox" data-r="${i}"><span>${r}</span></label>`).join("");
 $("imprimirAcuerdo").addEventListener("click", () => {
@@ -902,14 +983,14 @@ $("imprimirAcuerdo").addEventListener("click", () => {
 });
 
 /* ---------- Diploma ---------- */
-const ICONOS = ["🧮", "🍎", "💬", "🎨", "🦸", "🧭"];
+const ICONOS = ["🧮", "🍎", "💬", "🎨", "🦸", "🚀"];
 function pintarDiploma() {
   const faltan = [1, 2, 3, 4, 5, 6].filter(n => !Pasaporte.tieneSello("clase-" + n));
   $("zonaDiploma").classList.toggle("oculto", faltan.length > 0);
   $("faltanSellos").innerHTML = faltan.length ? `<p class="intro">Con los seis sellos aparece aquí tu diploma. Te ${faltan.length === 1 ? "falta uno" : `faltan ${faltan.length}`}: ${faltan.map(n => `<a href="${n === 6 ? "#chips" : `clase-${n}.html`}">clase ${n}</a>`).join(", ")}.</p>
     <p class="nota">Los sellos se guardan en cada navegador. Si hicieron las clases en otra computadora, ábranla allá.</p>` : "";
   $("hojaDiploma").innerHTML = `<div class="tit">Pasaporte de IA · Diploma</div><p style="margin:14px 0 0">Se otorga a</p><div class="nom">${seguro($("nombreDiploma").value.trim() || "Tu nombre")}</div>
-    <p>por completar las seis clases, resolver todas sus misiones<br>y aprender a usar la inteligencia artificial <strong>con cabeza</strong>.</p>
+    <p>por completar las seis clases, resolver todas sus misiones<br>y aprender a usar la inteligencia artificial <strong>para crear y resolver problemas</strong>.</p>
     <div class="sellitos">${ICONOS.map(i => `<span>${i}</span>`).join("")}</div>
     <p>${new Date().toLocaleDateString("es", { day: "numeric", month: "long", year: "numeric" })}</p>
     <div class="firmas"><div>Bit, robot asistente</div><div>Tu profe</div></div>`;
