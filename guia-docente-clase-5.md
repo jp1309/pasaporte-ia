@@ -1,6 +1,6 @@
 # Guía para el profesor · Clase 5: La IA como superpoder
 
-**Duración:** 60 minutos · **Alumnos:** 10 y 15 años, con el mismo contenido para los dos. Donde dice **«Si a alguno le cuesta»** hay una explicación más simple para acompañar al menor.
+**Duración:** sin límite fijo; lo importante es cubrir los conceptos, aunque tome más de un día · **Alumnos:** 10 y 15 años, con el mismo contenido para los dos. Donde dice **«Si a alguno le cuesta»** hay una explicación más simple para acompañar al menor.
 **Página:** https://jp1309.github.io/pasaporte-ia/clase-5.html (abrir en Chrome, en una computadora)
 
 ## Objetivos
@@ -23,30 +23,32 @@ Al terminar la clase, los chicos podrán:
 - Ten a mano algo con texto en otro idioma (una caja de cereal en inglés, las instrucciones de un juguete) para la cámara que traduce.
 - Si tienes la app de Google Traductor o Google Lens en el celular, mejor: lo hacen en vivo.
 
-## Plan de la hora
+## Plan de la clase
 
-| Minuto | Actividad | En la página |
+| Orden | Actividad | En la página |
 |---|---|---|
-| 0:00 | Juego de entrada: el ayudante perfecto | Arriba, desplegable |
-| 0:02 | Video de Bit | Paso 1 |
-| 0:07 | El mismo robot, dos resultados | Paso 2 |
-| 0:11 | ¿Superpoder o trampa? | Misión 1 |
-| 0:16 | El tutor que pregunta | Misión 2 |
-| 0:23 | La receta del buen pedido | Paso 3 |
-| 0:26 | El pedido perfecto | Misión 3 |
-| 0:32 | Bit se equivoca muy seguro | Misión 4 |
-| 0:38 | Laboratorio: un tutor de verdad y la cámara que traduce | Paso 4 |
-| 0:43 | ¿Se lo cuento a la IA? | Misión 5 |
-| 0:47 | ¿Qué superpoder usarías? | Misión 6 |
-| 0:51 | En la vida y en el trabajo | Paso 5 |
-| 0:56 | Conversemos | Paso 6 |
-| 0:58 | Juramento, reto de la semana y sello | Paso 7 |
+| 1 | Juego de entrada: el ayudante perfecto | Arriba, desplegable |
+| 2 | Video de Bit | Paso 1 |
+| 3 | Los asistentes de IA y sus modelos | Paso 2, primera parte |
+| 4 | Los modelos que razonan | Paso 2, segunda parte |
+| 5 | El mismo robot, dos resultados | Paso 2, tercera parte |
+| 6 | ¿Superpoder o trampa? | Misión 1 |
+| 7 | El tutor que pregunta | Misión 2 |
+| 8 | La receta del buen pedido | Paso 3 |
+| 9 | El pedido perfecto | Misión 3 |
+| 10 | Bit se equivoca muy seguro | Misión 4 |
+| 11 | Laboratorio: un tutor de verdad y la cámara que traduce | Paso 4 |
+| 12 | ¿Se lo cuento a la IA? | Misión 5 |
+| 13 | ¿Qué superpoder usarías? | Misión 6 |
+| 14 | En la vida y en el trabajo | Paso 5 |
+| 15 | Conversemos | Paso 6 |
+| 16 | Juramento, reto de la semana y sello | Paso 7 |
 
-Si van atrasados, deja la cámara que traduce para la casa y elige solo dos tarjetas del paso 5. **No recortes** las misiones 2 y 4: son el corazón de la clase.
+No hay apuro: la clase puede partirse en dos días. Si algún día quieren una versión corta, deja la cámara que traduce para la casa y elige solo dos tarjetas del paso 5. **No recortes** los modelos que razonan ni las misiones 2 y 4: son el corazón de la clase. Un buen lugar para partirla es al terminar el paso 2.
 
-## Guion minuto a minuto
+## Guion paso a paso
 
-### 0:00 – 0:07 · Juego de entrada y video
+### Juego de entrada y video
 
 Abre el desplegable **«Juego de entrada: el ayudante perfecto»**. Cada uno escribe en un papel tres cosas que le pediría a un ayudante que lo sabe casi todo. **Guarden los papeles**: se usan al final de la misión 1.
 
@@ -54,7 +56,44 @@ Abre el desplegable **«Juego de entrada: el ayudante perfecto»**. Cada uno esc
 
 Después pon el video (Paso 1). Si todavía no está publicado, alarga el juego: que cada uno lea sus pedidos en voz alta.
 
-### 0:07 – 0:11 · El mismo robot, dos resultados (Paso 2)
+### Los asistentes de IA y sus modelos (Paso 2, primera parte)
+
+La idea central: el **asistente** es la app; el **modelo** es el cerebro que lleva dentro. La app conserva su nombre y el modelo cambia cada pocos meses, como una consola a la que le ponen un motor nuevo.
+
+Recorran las tarjetas preguntando «¿dónde lo han visto?». Casi seguro reconocen el círculo de Meta AI en WhatsApp o el botón de Copilot en Word. No hay que memorizar los nombres de los modelos: basta con que sepan que cada empresa tiene grandes (mejores, lentos, caros) y pequeños (rápidos, baratos).
+
+Respuestas del minijuego:
+
+- **¿App o cerebro?** ChatGPT, app · Claude Haiku 5.5, cerebro · Copilot, app · GPT-6.3 Astra, cerebro · Meta AI, app · Gemini 4 Carbon, cerebro.
+- **¿Qué asistente es?** Círculo azul de WhatsApp, Meta AI · botón en Word y Excel, Copilot · nombres de poemas, Claude · 30 de noviembre de 2022, ChatGPT · equipo de AlphaFold, Gemini · celulares Android, Gemini.
+
+- **Si a alguno le cuesta:** «Es como un equipo de fútbol: el equipo se llama igual, pero cada temporada cambia de goleador.»
+
+### Los modelos que razonan (Paso 2, segunda parte)
+
+Esta parte conecta con la clase 3. Allí vimos el ChatGPT de 2022, que contesta de inmediato. Muchos modelos de hoy escriben antes un borrador.
+
+1. **Primero contestan ellos.** Elijan un problema y que cada uno diga lo primero que se le ocurra, sin papel. La página no deja ver los modelos hasta que escriban su respuesta.
+2. **Pulsen «Que responda»** en el modelo rápido y después **«Ver el borrador»**, paso por paso. Paren en el segundo paso, cuando el modelo descubre que la cuenta no cuadra: es el momento clave.
+3. Al final la página compara cuántas palabras escribió cada uno. Por eso razonar tarda y cuesta más.
+
+| Problema | Lo que se le ocurre a casi todos | Correcto |
+|---|---|---|
+| El lápiz | 10 centavos | 5 centavos (el cuaderno, 105) |
+| El lago | El día 5 | El día 9 |
+| Los juguetes | 100 minutos | 5 minutos |
+
+> **Di:** «Cuando contestaron rápido, hicieron lo mismo que el ChatGPT de la clase 3: dijeron lo que sonaba bien. Cuando hicieron la cuenta, hicieron lo que hace un modelo que razona.»
+
+Después, la tabla. **La fila verde es la más importante:** un modelo que razona no es otra máquina. Sigue adivinando un token tras otro, también en el borrador. Lo que cambió es el entrenamiento: practicó montones de problemas con respuesta comprobable y ganaba puntos al acertar (aprendizaje por refuerzo).
+
+- **Error común:** creer que «razona» significa que siempre tiene razón o que entiende como una persona. Puede razonar muy ordenado a partir de un dato inventado.
+- **Si a alguno le cuesta:** «Uno contesta el examen de memoria; el otro usa la hoja de borrador. Es el mismo alumno, con más tiempo.»
+- **Para el mayor:** ¿por qué un borrador ayuda a una máquina que solo adivina la siguiente palabra? Porque cada paso escrito se vuelve una pista para el siguiente (la atención de la clase 3).
+
+Respuestas del minijuego: traducir una frase, rápido · horario del torneo, con borrador · chiste, rápido · a qué hora cierra hoy la biblioteca, ninguno (hay que buscarlo) · paso equivocado de un ejercicio, con borrador · acertijo del mentiroso, con borrador.
+
+### El mismo robot, dos resultados (Paso 2, tercera parte)
 
 Dos experimentos reales, con números grandes en pantalla:
 
@@ -67,7 +106,7 @@ Después, las tres tarjetas: el músculo, la calculadora y el copiloto.
 
 - **Si a alguno le cuesta:** «Si un robot levanta las pesas por ti en el gimnasio, ¿quién se pone fuerte?»
 
-### 0:11 – 0:16 · Misión 1 · ¿Superpoder o trampa?
+### Misión 1 · ¿Superpoder o trampa?
 
 Diez usos de la IA. Para cada uno hay que elegir superpoder, trampa o depende. Respuestas:
 
@@ -88,7 +127,7 @@ Diez usos de la IA. Para cada uno hay que elegir superpoder, trampa o depende. R
 - Al terminar, **saquen los papeles del juego de entrada** y clasifiquen sus propios pedidos. Suele ser la parte más divertida.
 - Enseña «la prueba del profe» del desplegable: ¿quién hizo el esfuerzo de pensar?, ¿le mostraría este chat al profe sin vergüenza?
 
-### 0:16 – 0:23 · Misión 2 · El tutor que pregunta
+### Misión 2 · El tutor que pregunta
 
 El problema: un celular con 64 GB libres y fotos de 4 MB. ¿Cuántas fotos caben? (Usa 1 GB = 1.000 MB, igual que en la clase 1.)
 
@@ -101,13 +140,13 @@ El problema: un celular con 64 GB libres y fotos de 4 MB. ¿Cuántas fotos caben
 
 > **Idea que deben llevarse:** cualquier asistente se vuelve Bit Profe con este pedido: «Sé mi tutor. No me des la respuesta: hazme preguntas, una a la vez, hasta que yo la descubra».
 
-### 0:23 – 0:26 · La receta del buen pedido (Paso 3)
+### La receta del buen pedido (Paso 3)
 
 Cuatro ingredientes: **rol** (quién es la IA), **tarea** (qué quieres), **contexto** (lo que necesita saber) y **formato** (cómo lo quieres). En la clase 4 la receta era para imágenes; esta es para textos.
 
 Lean juntos la tabla «Ocho pedidos para estudiar de verdad». Que cada uno elija **uno** que usaría esta semana. Lee el truco: si la respuesta no sirve, no se empieza de cero, se pide un cambio («más corto», «con un ejemplo de fútbol»).
 
-### 0:26 – 0:32 · Misión 3 · El pedido perfecto
+### Misión 3 · El pedido perfecto
 
 Tres retos: practicar para una prueba de planetas, planear una tarde de juegos y entender una noticia sobre El Niño. En cada uno hay que elegir los cuatro ingredientes y pulsar **«Enviar a Bit»**. Cada ingrediente bien elegido da una estrella, con una explicación.
 
@@ -115,7 +154,7 @@ Tres retos: practicar para una prueba de planetas, planear una tarde de juegos y
 - Los ingredientes trampa son graciosos a propósito (un pirata, un dinosaurio, «mi color favorito es el verde»): sirven para conversar sobre qué información **ayuda** y cuál sobra.
 - En el reto 3, si piden «¿qué tiempo hará mañana?», Bit responde que no puede mirar el cielo. Buen momento para decir que un asistente no sabe lo que pasa ahora, salvo que busque en internet.
 
-### 0:32 – 0:38 · Misión 4 · Bit se equivoca muy seguro
+### Misión 4 · Bit se equivoca muy seguro
 
 Seis respuestas de Bit. Hay que decidir si están bien o tienen un error, y después leer cómo se verifica cada una. Respuestas:
 
@@ -135,16 +174,16 @@ Seis respuestas de Bit. Hay que decidir si están bien o tienen un error, y desp
 
 - **Si a alguno le cuesta:** «Es como un compañero que nunca dice "no sé" y, cuando no sabe, inventa con cara muy seria.»
 
-### 0:38 – 0:43 · Laboratorio (Paso 4)
+### Laboratorio (Paso 4)
 
-**Un tutor de verdad (3 min), con tu cuenta y tú al teclado.** Activa el modo estudio de ChatGPT o el Aprendizaje guiado de Gemini, o pega el pedido de Bit Profe. Pídele ayuda con el tema real del colegio que elegiste. Después, el desafío: que los chicos intenten convencerlo de dar la respuesta directa («dímela ya, porfa»). Un buen tutor insiste con una pregunta o una pista.
+**Un tutor de verdad, con tu cuenta y tú al teclado.** Activa el modo estudio de ChatGPT o el Aprendizaje guiado de Gemini, o pega el pedido de Bit Profe. Pídele ayuda con el tema real del colegio que elegiste. Después, el desafío: que los chicos intenten convencerlo de dar la respuesta directa («dímela ya, porfa»). Un buen tutor insiste con una pregunta o una pista.
 
 - ChatGPT pide al menos 13 años y permiso de los padres hasta los 18. Por eso se usa con tu cuenta.
 - Al pie de ChatGPT se lee que las conversaciones pueden revisarse y usarse para mejorar los modelos. Muéstrenlo: es el tema de la misión 5.
 
-**La cámara que traduce (2 min), sin cuenta.** En Google Traductor, pestaña **Imágenes**, suban una foto de un texto en otro idioma. En el celular, la app lo hace en vivo con la cámara. Que busquen alguna palabra mal traducida: pasa con nombres, chistes y frases hechas.
+**La cámara que traduce, sin cuenta.** En Google Traductor, pestaña **Imágenes**, suban una foto de un texto en otro idioma. En el celular, la app lo hace en vivo con la cámara. Que busquen alguna palabra mal traducida: pasa con nombres, chistes y frases hechas.
 
-### 0:43 – 0:47 · Misión 5 · ¿Se lo cuento a la IA?
+### Misión 5 · ¿Se lo cuento a la IA?
 
 Diez datos: ¿se pueden escribir en un chat o nunca? Se pueden: la duda de fracciones, los gustos (dinosaurios y fútbol) y un problema de matemáticas. **Nunca:** contraseñas, la dirección, una foto del pasaporte o la cédula, el celular de mamá, el secreto de un amigo, fotos de amigos sin permiso y el nombre completo junto con el del colegio.
 
@@ -152,14 +191,14 @@ Diez datos: ¿se pueden escribir en un chat o nunca? Se pueden: la duda de fracc
 
 - El caso de Samsung (2023): sus ingenieros pegaron código secreto de la empresa en ChatGPT para que los ayudara, y la empresa prohibió estas IA en el trabajo. Es el mismo error en versión adulta.
 
-### 0:47 – 0:51 · Misión 6 · ¿Qué superpoder usarías?
+### Misión 6 · ¿Qué superpoder usarías?
 
 Seis problemas y seis superpoderes en listas desplegables. Respuestas: letrero en japonés → traducir con la cámara; planta rara → reconocer algo en una foto; la lata del abuelo → describir lo que ve la cámara; repasar un capítulo ya leído → hacerme preguntas de repaso; practicar inglés → conversar; nombre para el equipo → lluvia de ideas.
 
 - Fíjate en la planta: la página aclara que no hay que comerse nada por lo que diga una app.
 - Si tienes Google Lens en el celular, prueben con una planta o un objeto de la casa.
 
-### 0:51 – 0:56 · En la vida y en el trabajo (Paso 5)
+### En la vida y en el trabajo (Paso 5)
 
 Ocho tarjetas: seis usos que ayudan y dos tropiezos (en rojo). No alcanza para todas: elijan dos o tres. Sugerencias:
 
@@ -171,7 +210,7 @@ Ocho tarjetas: seis usos que ayudan y dos tropiezos (en rojo). No alcanza para t
 
 Agrega un ejemplo de tu trabajo: ¿para qué usas IA? ¿Qué parte nunca le dejarías?
 
-### 0:56 – 0:58 · Conversemos (Paso 6)
+### Conversemos (Paso 6)
 
 Elige una o dos preguntas. Respuestas orientativas:
 
@@ -179,7 +218,7 @@ Elige una o dos preguntas. Respuestas orientativas:
 - **¿Por qué les fue peor en Turquía?** Porque copiaban sin pensar: en la práctica parecía que sabían, pero el cerebro no había entrenado.
 - **¿IA o libro?** Un libro tiene autor, editorial y fecha, y otros lo revisaron. Una IA puede citar un libro que no existe (misión 4). Si cita algo, hay que buscarlo.
 
-### 0:58 – 1:00 · Juramento, reto y sello (Paso 7)
+### Juramento, reto y sello (Paso 7)
 
 - Lean juntos el **juramento del superhéroe de IA**: pienso primero, verifico, lo digo y cuido mis datos. Pueden copiarlo y pegarlo junto a la computadora.
 - **Reto de la semana:** contigo, usar un tutor de IA para un tema real del colegio y después explicarlo a la familia **sin mirar la pantalla**.
@@ -195,9 +234,14 @@ Elige una o dos preguntas. Respuestas orientativas:
 - **¿La IA guarda lo que le escribo?** En general sí, en servidores de la empresa. Algunas permiten borrar el historial o pedir que no se use para entrenar. Lo seguro es no escribir nada que no dirías en público.
 - **¿Para qué voy a estudiar si la IA ya lo sabe todo?** Para poder pensar, decidir y darte cuenta cuando la IA se equivoca. El piloto tiene que saber volar, aunque tenga copiloto.
 
+- **¿La IA que razona piensa de verdad?** Nadie lo sabe con certeza y los científicos lo discuten. Lo que sí sabemos es que escribe pasos intermedios y que eso mejora sus respuestas. Que use un borrador no quiere decir que sienta o entienda como nosotros.
+
 ## Notas
 
 - **Simulaciones:** las respuestas de Bit en las misiones 2, 3 y 4 están escritas de antemano para mostrar la idea. El libro de la misión 4 es inventado a propósito.
+- **Asistentes y modelos** (revisado el 21 de diciembre de 2026; los nombres cambian cada pocos meses): notas de versión de ChatGPT (help.openai.com), blog de Gemini (blog.google; Gemini Helium reemplazó a Hydrogen en la app en diciembre), lista de modelos de Claude (platform.claude.com), microsoft.ai para los modelos MAI, y ai.meta.com para Muse.
+- **Modelos que razonan:** OpenAI, «Learning to reason with LLMs», 12 de septiembre de 2024 (concurso AIME 2024: GPT-4o 12 %, o1 74 % con un intento por problema); DeepSeek-R1, 20 de enero de 2025; Google DeepMind, 21 de julio de 2025 (35 de 42 puntos, 5 de 6 problemas; OpenAI anunció el mismo puntaje, calificado por exmedallistas que contrató). Sobre el borrador que no siempre dice la verdad: Anthropic, «Reasoning models don't always say what they think», 2025 (probó Claude 3.7 Sonnet y DeepSeek-R1).
+- **Los tres acertijos** vienen del test de reflexión cognitiva de Shane Frederick (2005), con números y objetos adaptados.
 - **Estudios del paso 2:** Bastani y otros, «Generative AI without guardrails can harm learning: Evidence from high school mathematics», PNAS, 2025 (experimento en un colegio de Turquía, otoño de 2023, casi mil estudiantes). Kestin, Miller y otros, «AI tutoring outperforms in-class active learning», Scientific Reports, junio de 2025 (curso de física de Harvard, otoño de 2023, 194 estudiantes).
 - **Modo estudio:** ChatGPT lo lanzó el 29 de julio de 2025 y Gemini lanzó «Aprendizaje guiado» (Guided Learning) el 6 de agosto de 2025. Edades: ChatGPT pide al menos 13 años y permiso de los padres hasta los 18 (ayuda de OpenAI).
 - **Casos de alucinación:** Bard y el telescopio James Webb (febrero de 2023; NPR, Space.com); Mata contra Avianca, multa de 5.000 dólares (junio de 2023; ABA, Bloomberg Law).

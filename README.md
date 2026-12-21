@@ -1,6 +1,6 @@
 # Pasaporte de IA
 
-Curso familiar de inteligencia artificial en seis clases de una hora, para chicos de 10 y 15 años.
+Curso familiar de inteligencia artificial en seis clases, para chicos de 10 y 15 años.
 Cada clase tiene un video introductorio, una página interactiva con misiones y una guía para quien la dicta.
 
 **Ver el curso:** https://jp1309.github.io/pasaporte-ia/
@@ -18,7 +18,7 @@ Cada clase tiene un video introductorio, una página interactiva con misiones y 
 
 - `index.html`: portada con las seis puertas y el pasaporte de sellos.
 - `clase-N.html`: página interactiva de cada clase.
-- `guia-docente-clase-N.md`: guion minuto a minuto para el profesor.
+- `guia-docente-clase-N.md`: guion paso a paso para el profesor.
 - `videos/`: videos introductorios.
 - `comun/`: estilos y lógica compartida: `pasaporte.js` (misiones y sellos, guardados en el navegador) y `clase.js` (diccionario, chips de misiones y sello).
 

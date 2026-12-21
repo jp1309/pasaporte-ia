@@ -1,6 +1,6 @@
 # Guía para el profesor · Clase 3: ¿Cómo «piensa» ChatGPT?
 
-**Duración:** 60 minutos · **Alumnos:** 10 y 15 años, con el mismo contenido para los dos. Donde dice **«Si a alguno le cuesta»** hay una explicación más simple para acompañar al menor.
+**Duración:** sin límite fijo; lo importante es cubrir los conceptos, aunque tome más de un día · **Alumnos:** 10 y 15 años, con el mismo contenido para los dos. Donde dice **«Si a alguno le cuesta»** hay una explicación más simple para acompañar al menor.
 **Página:** https://jp1309.github.io/pasaporte-ia/clase-3.html (abrir en Chrome)
 
 ## Objetivos
@@ -23,31 +23,31 @@ Al terminar la clase, los chicos podrán:
 - Abre una vez las dos herramientas externas, para que no te tomen por sorpresa: el **tokenizador de OpenAI** (Paso 3) y **Transformer Explainer** (Paso 5). Las dos son gratis y no piden cuenta. Transformer Explainer funciona mejor en una computadora y tarda unos segundos en cargar.
 - No hace falta abrir ChatGPT: toda la clase funciona dentro de la página. Si quieres mostrarlo, hazlo **con tu cuenta y tú al teclado**: sus reglas piden al menos 13 años, y permiso de un adulto hasta los 18.
 
-## Plan de la hora
+## Plan de la clase
 
-| Minuto | Actividad | En la página |
+| Orden | Actividad | En la página |
 |---|---|---|
-| 0:00 | Juego de entrada: una palabra cada uno | — |
-| 0:01 | Video de Bit | Paso 1 |
-| 0:06 | El juego de la siguiente palabra | Paso 2 |
-| 0:09 | Juega a ser ChatGPT | Misión 1 |
-| 0:14 | Entrena tu mini-ChatGPT | Misión 2 |
-| 0:24 | Los tokens: qué son y por qué se usan | Paso 3 |
-| 0:30 | La palabra que da la pista | Misión 3 |
-| 0:34 | El dial de la creatividad | Misión 4 |
-| 0:39 | Cómo se fabricó ChatGPT | Paso 4 |
-| 0:41 | Laboratorio: GPT-2 por dentro (Transformer Explainer) | Paso 5 |
-| 0:45 | Detective de inventos | Misión 5 |
-| 0:51 | ¿Para qué sirve y para qué no? | Paso 6 |
-| 0:53 | ¿Verdad o mito? | Misión 6 |
-| 0:56 | Conversemos | Paso 7 |
-| 0:58 | Reto de la semana y sello | Paso 8 |
+| 1 | Juego de entrada: una palabra cada uno | — |
+| 2 | Video de Bit | Paso 1 |
+| 3 | El juego de la siguiente palabra | Paso 2 |
+| 4 | Juega a ser ChatGPT | Misión 1 |
+| 5 | Entrena tu mini-ChatGPT | Misión 2 |
+| 6 | Los tokens: qué son y por qué se usan | Paso 3 |
+| 7 | La palabra que da la pista | Misión 3 |
+| 8 | El dial de la creatividad | Misión 4 |
+| 9 | Cómo se fabricó ChatGPT | Paso 4 |
+| 10 | Laboratorio: GPT-2 por dentro (Transformer Explainer) | Paso 5 |
+| 11 | Detective de inventos | Misión 5 |
+| 12 | ¿Para qué sirve y para qué no? | Paso 6 |
+| 13 | ¿Verdad o mito? | Misión 6 |
+| 14 | Conversemos | Paso 7 |
+| 15 | Reto de la semana y sello | Paso 8 |
 
-Si van atrasados, salta el tokenizador de OpenAI (queda para la casa) y deja una sola pregunta en Conversemos. **No recortes** las misiones 2 y 5: son el corazón de la clase.
+No hay apuro: la clase puede partirse en dos días. Si algún día quieren una versión corta, salta el tokenizador de OpenAI (queda para la casa) y deja una sola pregunta en Conversemos. **No recortes** las misiones 2 y 5: son el corazón de la clase.
 
-## Guion minuto a minuto
+## Guion paso a paso
 
-### 0:00 – 0:06 · Juego de entrada y video
+### Juego de entrada y video
 
 > **Di:** «Vamos a inventar un cuento, pero cada uno solo puede decir **una palabra** por turno. Empiezo yo: "Había"…»
 
@@ -55,13 +55,13 @@ Hagan una o dos vueltas rápidas y anota la frase. Después pregunta: «¿Cómo 
 
 Pon el video (Paso 1). Si todavía no está publicado, usa esos minutos para alargar el cuento y la misión 2.
 
-### 0:06 – 0:09 · El juego de la siguiente palabra (Paso 2)
+### El juego de la siguiente palabra (Paso 2)
 
 Lee las cuatro tarjetas (lee, calcula, elige, repite) y pulsa **«Ver cómo escribe»**. Que miren las barras: antes de cada palabra hay varias candidatas.
 
 - **Si a alguno le cuesta:** «Es como el teclado de tu celular, que te ofrece tres palabras. ChatGPT tiene muchísimas opciones y elige una cada vez.»
 
-### 0:09 – 0:14 · Misión 1 · Juega a ser ChatGPT
+### Misión 1 · Juega a ser ChatGPT
 
 Que discutan antes de elegir. Cada frase enseña algo distinto:
 
@@ -76,7 +76,7 @@ Que discutan antes de elegir. Cada frase enseña algo distinto:
 
 > **Idea que deben llevarse:** la IA no busca la verdad, busca lo más **probable**.
 
-### 0:14 – 0:24 · Misión 2 · Entrena tu mini-ChatGPT
+### Misión 2 · Entrena tu mini-ChatGPT
 
 Es un modelo de lenguaje real, muy pequeño: cuenta qué palabra sigue a cada palabra en 30 frases.
 
@@ -91,9 +91,9 @@ Es un modelo de lenguaje real, muy pequeño: cuenta qué palabra sigue a cada pa
 
 > **Idea que deben llevarse:** nunca le explicamos qué es un gato, y aun así escribe. ChatGPT hace el mismo juego con una red neuronal enorme en vez de una tabla de conteos.
 
-### 0:24 – 0:30 · Los tokens: qué son y por qué se usan (Paso 3)
+### Los tokens: qué son y por qué se usan (Paso 3)
 
-**Por qué tokens (2 min).** Lee las tres cajas de sellos y pregunta antes de mostrar la tercera: «¿Cuál elegirían ustedes?». La idea es que descubran el problema de cada extremo:
+**Por qué tokens.** Lee las tres cajas de sellos y pregunta antes de mostrar la tercera: «¿Cuál elegirían ustedes?». La idea es que descubran el problema de cada extremo:
 
 - **Letras:** sirven para todo, pero son lentas. Cada vuelta del juego de la siguiente palabra produce una sola pieza, así que escribir letra por letra tomaría varias veces más vueltas. Además, una letra sola casi no significa nada.
 - **Palabras enteras:** son rápidas, pero el diccionario sería gigantesco (todas las formas de cada verbo, en cada idioma) y nunca estaría completo: nombres nuevos, «holaaa», errores de ortografía.
@@ -104,14 +104,14 @@ Es un modelo de lenguaje real, muy pequeño: cuenta qué palabra sigue a cada pa
 - **¿Quién eligió los pedacitos?** Un programa que, antes del entrenamiento, pegó una y otra vez las letras que más aparecían juntas en muchísimo texto. Se llama *codificación por pares de bytes* (BPE); no hace falta el nombre. Como ese texto tenía más inglés que español, el inglés queda con pedacitos más grandes: por eso «The cat sleeps on the sofa.» usa menos tokens.
 - **Si a alguno le cuesta:** «Es como escribir con abreviaturas: "q" por "que", "tb" por "también". Las palabras que más usas se acortan; las raras se escriben completas.»
 
-**Míralo tú (2 min).** Antes de tocar cada texto, que apuesten en cuántos pedazos se cortará. Debajo aparece la comparación de las tres cajas: por ejemplo, «El gato duerme en el sofá.» son 26 golpes letra por letra, 6 con palabras enteras (si existiera cada sello) y 10 tokens. Respuestas: perro 2, chocolate 1, fresa 2, murciélago 4, electroencefalograma 5, «El gato duerme en el sofá.» 10, la misma frase en inglés 7.
+**Míralo tú.** Antes de tocar cada texto, que apuesten en cuántos pedazos se cortará. Debajo aparece la comparación de las tres cajas: por ejemplo, «El gato duerme en el sofá.» son 26 golpes letra por letra, 6 con palabras enteras (si existiera cada sello) y 10 tokens. Respuestas: perro 2, chocolate 1, fresa 2, murciélago 4, electroencefalograma 5, «El gato duerme en el sofá.» 10, la misma frase en inglés 7.
 
 - Conecta con la clase 2: las fotos eran números y el texto también.
 - Cada pedacito puede incluir un espacio invisible al comienzo. No hace falta explicarlo, salvo que pregunten.
-- **Con la herramienta de verdad (2 min, o en casa si van atrasados):** muestra tres o cuatro textos de la página y abre el **tokenizador de OpenAI** con el botón naranja. Deja marcada la primera pestaña. Respuestas con esa pestaña, comprobadas en diciembre de 2026: fresa 2, strawberry 3, otorrinolaringólogo 5, jajajajajaja 4. Los nombres comunes (Juan, por ejemplo) suelen ser un solo token; los poco comunes se cortan en varios.
+- **Con la herramienta de verdad (o en casa):** muestra tres o cuatro textos de la página y abre el **tokenizador de OpenAI** con el botón naranja. Deja marcada la primera pestaña. Respuestas con esa pestaña, comprobadas en diciembre de 2026: fresa 2, strawberry 3, otorrinolaringólogo 5, jajajajajaja 4. Los nombres comunes (Juan, por ejemplo) suelen ser un solo token; los poco comunes se cortan en varios.
 - Si preguntan por qué los números no coinciden con los de la página: la página usa los cortes de Whisper y la herramienta los de los modelos de ChatGPT. Cada modelo tiene su propio diccionario de pedacitos.
 
-### 0:30 – 0:34 · Misión 3 · La palabra que da la pista
+### Misión 3 · La palabra que da la pista
 
 Pistas que acepta la página: 1) senté o parque; 2) depositar o ahorros; 3) computadora o pila; 4) sopló, pastel o cumpleaños; 5) **pelota**; 6) **caja**.
 
@@ -119,7 +119,7 @@ Detente en las frases 5 y 6: solo cambia «grande» por «pequeña» y la respue
 
 > **Di:** «Tú lo supiste imaginando la escena. La IA lo calcula: a cada palabra le pone un número de cuánto importa.»
 
-### 0:34 – 0:39 · Misión 4 · El dial de la creatividad
+### Misión 4 · El dial de la creatividad
 
 1. Con temperatura **0**, «Escribir 10 veces»: siempre sale *tejado*.
 2. Con temperatura **2**: aparecen *avión* o *arcoíris*.
@@ -127,13 +127,13 @@ Detente en las frases 5 y 6: solo cambia «grande» por «pequeña» y la respue
 
 - **Si a alguno le cuesta:** «Baja es ir siempre por el mismo camino al colegio. Alta es doblar en cualquier esquina para ver qué hay.»
 
-### 0:39 – 0:41 · Cómo se fabricó ChatGPT (Paso 4)
+### Cómo se fabricó ChatGPT (Paso 4)
 
 Tres etapas: leer muchísimo, aprender a conversar con ejemplos escritos por personas, y recibir calificaciones. Lee el significado de G, P y T.
 
 > **Di:** «¿Cuántas palabras leyó tu mini-ChatGPT? Unas doscientas. GPT-3 leyó tanto que a ti te tomaría más de 1.500 años.»
 
-### 0:41 – 0:45 · Laboratorio: mira por dentro una IA de verdad (Paso 5)
+### Laboratorio: mira por dentro una IA de verdad (Paso 5)
 
 Abre **Transformer Explainer** con el botón naranja. Es un proyecto de investigadores de Georgia Tech que hace funcionar **GPT-2** (2019) dentro del navegador. La página está en inglés; el recuadro de al lado traduce las cinco palabras que hacen falta.
 
@@ -149,7 +149,7 @@ Abre **Transformer Explainer** con el botón naranja. Es un proyecto de investig
 
 - **Si a alguno le cuesta:** quédense solo con las barras de la derecha y jueguen a adivinar cuál ganará antes de pulsar Generate.
 
-### 0:45 – 0:51 · Misión 5 · Detective de inventos
+### Misión 5 · Detective de inventos
 
 Avisa que hay **tres inventos** entre ocho datos. Que decidan los ocho antes de verificar y que digan **por qué** sospechan.
 
@@ -168,11 +168,11 @@ Lee la **regla de los tres pasos**: detecta, busca, compara. Cierra con el caso 
 
 > **Idea que deben llevarse:** sonar seguro no es lo mismo que tener razón.
 
-### 0:51 – 0:53 · ¿Para qué sirve y para qué no? (Paso 6)
+### ¿Para qué sirve y para qué no? (Paso 6)
 
 Recorre el semáforo y pon un ejemplo tuyo del trabajo para cada color. Es un adelanto de las clases 5 y 6.
 
-### 0:53 – 0:56 · Misión 6 · ¿Verdad o mito?
+### Misión 6 · ¿Verdad o mito?
 
 | # | Frase | Respuesta |
 |---|---|---|
@@ -185,7 +185,7 @@ Recorre el semáforo y pon un ejemplo tuyo del trabajo para cada color. Es un ad
 | 7 | Puedo darle mi dirección y mi contraseña | Mito |
 | 8 | Para la IA, el texto son números | Verdad |
 
-### 0:56 – 0:58 · Conversemos (Paso 7)
+### Conversemos (Paso 7)
 
 Elige una o dos preguntas. Respuestas orientativas:
 
@@ -193,7 +193,7 @@ Elige una o dos preguntas. Respuestas orientativas:
 - **¿Por qué inventa en vez de decir «no sé»?** Porque su trabajo es continuar el texto con algo probable. Los modelos nuevos dicen «no sé» más seguido, pero no siempre.
 - **¿Y si la IA y la profesora dicen cosas distintas?** Se verifica en una tercera fuente. Las personas también se equivocan, pero una profesora puede explicar de dónde sacó el dato.
 
-### 0:58 – 1:00 · Reto de la semana y sello (Paso 8)
+### Reto de la semana y sello (Paso 8)
 
 - **El cuento de una palabra**, en familia. Que lo traigan escrito.
 - **Atrapa un invento:** tres preguntas a un chatbot sobre un tema que dominen, siempre contigo al lado y sin datos personales.

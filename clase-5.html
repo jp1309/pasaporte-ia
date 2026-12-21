@@ -85,6 +85,53 @@
   .externa .btn { margin: 4px 0 10px; }
   .copiable { background: var(--papel); border: 1px dashed var(--linea); border-radius: 10px; padding: 8px 12px; font-size: 15px; margin: 6px 0; }
 
+  /* Modelos que razonan */
+  .dos-modelos { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; align-items: start; }
+  @media (max-width: 760px) { .dos-modelos { grid-template-columns: 1fr; } }
+  .dos-modelos .nombre { font-weight: 700; margin: 0 0 6px; }
+  .dos-modelos .chat { align-content: start; }
+  .msg.borrador { background: #fff6d6; border: 1px dashed #e0a800; justify-self: start; }
+  #elegirProblema button { font: inherit; background: var(--blanco); border: 2px solid var(--linea); border-radius: 12px; padding: 6px 12px; cursor: pointer; }
+  #elegirProblema button[aria-pressed="true"] { border-color: var(--azul); background: var(--azul-claro); font-weight: 700; }
+  #razonan > h3 { margin: 28px 0 8px; font-size: 22px; }
+  .dos-modelos .chat + p { margin-top: 10px; }
+  .tabla-ancha { overflow-x: auto; }
+  .tabla.comparar { min-width: 560px; background: var(--blanco); }
+  .tabla.comparar tbody th { width: 20%; }
+  .tabla.comparar tr.igual { background: var(--verde-claro); }
+  @media (max-width: 680px) {
+    .tabla.comparar { min-width: 0; }
+    .tabla.comparar thead { display: none; }
+    .tabla.comparar tr, .tabla.comparar tbody th, .tabla.comparar td { display: block; width: auto; }
+    .tabla.comparar tbody th { border: 0; padding-bottom: 0; font-size: 16px; }
+    .tabla.comparar td:nth-child(2) { border: 0; padding-bottom: 2px; }
+    .tabla.comparar td:nth-child(2)::before { content: "⚡ Clase 3: "; font-weight: 700; }
+    .tabla.comparar td:nth-child(3)::before { content: "🤔 Razonan: "; font-weight: 700; }
+  }
+  .hito { border-top: 6px solid var(--morado); }
+  .hito .fecha { font-size: 14px; font-weight: 800; color: var(--morado); }
+
+  /* Asistentes y modelos */
+  .app-cerebro { display: grid; grid-template-columns: 1fr auto 1fr 1.3fr; gap: 12px; align-items: center; margin: 14px 0; }
+  @media (max-width: 760px) { .app-cerebro { grid-template-columns: 1fr; } }
+  .app-cerebro .tarjeta { box-shadow: none; padding: 16px; margin: 0; }
+  .app-cerebro .signo { font-size: 34px; font-weight: 800; text-align: center; color: var(--suave); }
+  .app-cerebro .analogia { background: var(--naranja-claro); }
+  .app-cerebro h3 { margin: 8px 0 4px; font-size: 18px; }
+  .app-cerebro p { font-size: 15px; margin: 0; }
+  .asistentes { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin: 14px 0; }
+  .asis { border-top: 8px solid var(--c); margin: 0; }
+  .asis .cab { display: flex; gap: 10px; align-items: center; }
+  .asis .logo { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--c); color: #fff; font-weight: 800; font-size: 22px; flex: none; }
+  .asis h3 { margin: 0; }
+  .asis .empresa { font-size: 14px; color: var(--suave); }
+  .asis p { margin: 8px 0 0; font-size: 15px; }
+  .asis .modelos { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .asis .modelos span:not(.et) { border: 1px solid var(--c); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 700; }
+  .asis .modelos .et { font-weight: 700; }
+  .asis .donde { color: var(--suave); }
+  .asis .dato { background: var(--papel); border-radius: 10px; padding: 6px 10px; }
+
   .juramento li { font-size: 18px; margin-bottom: 10px; }
   .letras { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
   .letras span { display: inline-grid; place-items: center; width: 30px; height: 34px; border: 1px solid var(--linea); border-radius: 6px; background: var(--blanco); font-weight: 700; }
@@ -109,22 +156,24 @@
       sin hacer trampa, sin creerle todo y sin regalar tus datos.</p>
     <div class="chips" id="chips"></div>
     <details class="plan-hora">
-      <summary>🕐 Plan de la hora (60 minutos)</summary>
+      <summary>🗺️ Plan de la clase</summary>
       <ol>
-        <li>Juego de entrada: el ayudante perfecto · 2 min</li>
-        <li>Video de Bit · 5 min</li>
-        <li>La gran idea: el mismo robot, dos resultados · 4 min</li>
-        <li>Misión 1: ¿superpoder o trampa? · 5 min</li>
-        <li>Misión 2: el tutor que pregunta · 7 min</li>
-        <li>Cómo hablarle a un chatbot · 3 min</li>
-        <li>Misión 3: el pedido perfecto · 6 min</li>
-        <li>Misión 4: Bit se equivoca muy seguro · 6 min</li>
-        <li>Laboratorio: un tutor de verdad y la cámara que traduce · 5 min</li>
-        <li>Misión 5: ¿se lo cuento a la IA? · 4 min</li>
-        <li>Misión 6: ¿qué superpoder usarías? · 4 min</li>
-        <li>En la vida y en el trabajo · 5 min</li>
-        <li>Conversemos · 2 min</li>
-        <li>Juramento, reto de la semana y sello · 2 min</li>
+        <li>Juego de entrada: el ayudante perfecto</li>
+        <li>Video de Bit</li>
+        <li>Los asistentes de IA y sus modelos</li>
+        <li>Los modelos que razonan: qué cambió desde la clase 3</li>
+        <li>La gran idea: el mismo robot, dos resultados</li>
+        <li>Misión 1: ¿superpoder o trampa?</li>
+        <li>Misión 2: el tutor que pregunta</li>
+        <li>Cómo hablarle a un chatbot</li>
+        <li>Misión 3: el pedido perfecto</li>
+        <li>Misión 4: Bit se equivoca muy seguro</li>
+        <li>Laboratorio: un tutor de verdad y la cámara que traduce</li>
+        <li>Misión 5: ¿se lo cuento a la IA?</li>
+        <li>Misión 6: ¿qué superpoder usarías?</li>
+        <li>En la vida y en el trabajo</li>
+        <li>Conversemos</li>
+        <li>Juramento, reto de la semana y sello</li>
       </ol>
       <p style="margin:6px 0 0;font-size:14px;color:var(--suave)">Las palabras con <button type="button" class="term" data-t="asistente">subrayado de puntos</button> se pueden tocar: abren su explicación en el diccionario.</p>
     </details>
@@ -146,11 +195,176 @@
     </div>
   </section>
 
-  <!-- Paso 2: la gran idea -->
+  <!-- Paso 2: los asistentes y la gran idea -->
   <section class="bloque">
-    <span class="paso">Paso 2 · La gran idea</span><span class="tiempo">4 min</span>
+    <span class="paso">Paso 2 · Primera parte: los asistentes</span>
+    <h2>🤖 Los asistentes de IA y sus modelos</h2>
+    <p class="intro">Antes de usar un superpoder, hay que conocerlo. Un [[asistente de IA|asistente]] es la <strong>app</strong> con la que conversas. Por dentro lleva un
+      [[modelo de IA|modelo]]: el «cerebro» que aprendió leyendo muchísimos textos, como viste en la clase 3.</p>
+    <div class="app-cerebro">
+      <div class="tarjeta"><div class="grande">📱</div><h3>El asistente = la app</h3>
+        <p>Es lo que ves: la caja para escribir, los botones, el historial. Se llama ChatGPT, Gemini, Claude…</p></div>
+      <div class="signo">+</div>
+      <div class="tarjeta"><div class="grande">🧠</div><h3>El modelo = el cerebro</h3>
+        <p>Es lo que piensa las respuestas. Tiene nombres como GPT-6.3, Gemini 4 o Claude Opus 5.5.</p></div>
+      <div class="tarjeta analogia"><div class="grande">🎮</div><h3>Como una consola</h3>
+        <p>La consola sigue llamándose igual, pero cada pocos meses la empresa le pone un «motor» nuevo y más listo. Con los asistentes pasa lo mismo: la app es la misma y el modelo cambia.</p></div>
+    </div>
+
+    <div class="asistentes">
+      <div class="tarjeta asis" style="--c:#10a37f">
+        <div class="cab"><span class="logo" aria-hidden="true">💬</span><div><h3>ChatGPT</h3><span class="empresa">OpenAI · Estados Unidos</span></div></div>
+        <p>El que empezó todo el <strong>30 de noviembre de 2022</strong>, como vimos en la clase 1. Es el más usado del mundo.</p>
+        <p class="modelos"><span class="et">Sus modelos:</span> <span>GPT-6.3 Astra</span><span>GPT-6.2</span></p>
+        <p class="donde">📍 En su app y en chatgpt.com.</p>
+        <p class="dato">💡 GPT quiere decir «transformador generativo preentrenado»: el [[transformer]] de la clase 3.</p>
+      </div>
+      <div class="tarjeta asis" style="--c:#4285f4">
+        <div class="cab"><span class="logo" aria-hidden="true">♊</span><div><h3>Gemini</h3><span class="empresa">Google · Estados Unidos</span></div></div>
+        <p>El asistente de Google. Viene dentro de los celulares Android y responde en el Modo IA del buscador.</p>
+        <p class="modelos"><span class="et">Sus modelos:</span> <span>Gemini 4 Carbon</span><span>Gemini 4 Neon</span><span>Gemini Helium</span></p>
+        <p class="donde">📍 En la app Gemini, en Android, en Gmail y en el buscador.</p>
+        <p class="dato">💡 Lo hace Google DeepMind, el mismo equipo de AlphaFold, la IA del Premio Nobel que verán en el paso 5.</p>
+      </div>
+      <div class="tarjeta asis" style="--c:#d97757">
+        <div class="cab"><span class="logo" aria-hidden="true">✍️</span><div><h3>Claude</h3><span class="empresa">Anthropic · Estados Unidos</span></div></div>
+        <p>Muy usado para escribir, estudiar y programar. Sus modelos tienen nombres de obras: fábula, opus, soneto y haiku.</p>
+        <p class="modelos"><span class="et">Sus modelos:</span> <span>Fable 5.2</span><span>Opus 5.5</span><span>Sonnet 5.5</span><span>Haiku 5.5</span></p>
+        <p class="donde">📍 En su app y en claude.ai.</p>
+        <p class="dato">💡 «Opus» es «obra» en latín, como las grandes obras de música; un soneto es un poema de 14 versos, y un haiku, un poema japonés de solo 3. Por eso Haiku es el más chico y el más rápido.</p>
+      </div>
+      <div class="tarjeta asis" style="--c:#0078d4">
+        <div class="cab"><span class="logo" aria-hidden="true">✈️</span><div><h3>Copilot</h3><span class="empresa">Microsoft · Estados Unidos</span></div></div>
+        <p>El [[copiloto]] de Microsoft. Aparece como un botón dentro de Word, Excel, PowerPoint y Windows: los programas de la clase 1, ahora con IA.</p>
+        <p class="modelos"><span class="et">Sus modelos:</span> <span>GPT (de OpenAI)</span><span>Claude (de Anthropic)</span><span>MAI (propios)</span></p>
+        <p class="donde">📍 En Windows, en Word y Excel, en el navegador Edge y en su app.</p>
+        <p class="dato">💡 Microsoft no usa un solo cerebro: elige modelos de otras empresas y también entrena los suyos.</p>
+      </div>
+      <div class="tarjeta asis" style="--c:#0866ff">
+        <div class="cab"><span class="logo" aria-hidden="true">👥</span><div><h3>Meta AI</h3><span class="empresa">Meta · Estados Unidos</span></div></div>
+        <p>Es el <strong>círculo azul</strong> que aparece en WhatsApp, Instagram y Facebook. Seguramente ya lo vieron sin saber qué era.</p>
+        <p class="modelos"><span class="et">Sus modelos:</span> <span>Muse</span><span>antes: Llama</span></p>
+        <p class="donde">📍 En WhatsApp, Instagram, Facebook y Messenger.</p>
+        <p class="dato">💡 Que esté en WhatsApp no lo hace un amigo: todo lo de la misión 5 sobre tus datos también vale aquí.</p>
+      </div>
+      <div class="tarjeta asis" style="--c:#6b6b7b">
+        <div class="cab"><span class="logo" aria-hidden="true">🌍</span><div><h3>Y otros más</h3><span class="empresa">De varios países</span></div></div>
+        <p><strong>Grok</strong>, de la empresa xAI de Elon Musk, vive en la red social X. <strong>DeepSeek</strong>, de China, sorprendió en enero de 2025 con un modelo que cualquiera podía descargar gratis.
+          <strong>Le Chat</strong> es de Mistral, una empresa de Francia.</p>
+        <p class="dato">💡 No todos son para niños. Usen los que su familia apruebe, siempre con un adulto.</p>
+      </div>
+    </div>
+
+    <div class="flujo">
+      <div class="tarjeta"><div class="grande">🐘</div><h3>Grandes y pequeños</h3>
+        <p>Cada empresa tiene modelos grandes, que piensan mejor pero son más lentos y caros (Fable, Opus, Gemini Carbon), y pequeños, rápidos y baratos (Haiku, Gemini Helium).</p></div>
+      <div class="tarjeta"><div class="grande">🤔</div><h3>Rápidos o que razonan</h3>
+        <p>Unos contestan de inmediato y otros hacen antes un borrador. Es el cambio más importante desde el ChatGPT de la clase 3: lo vemos en la segunda parte.</p></div>
+      <div class="tarjeta"><div class="grande">💳</div><h3>Gratis o de pago</h3>
+        <p>En la versión gratis casi siempre te toca un modelo más chico o un número limitado de preguntas. Los modelos más grandes suelen ser para quien paga.</p></div>
+    </div>
+    <p class="aviso info">📅 Los nombres de esta página son de diciembre de 2026. Cambian cada pocos meses: para saber cuál estás usando, busquen el <strong>selector de modelo</strong>, normalmente arriba o junto a la caja de texto.</p>
+
+    <div class="tarjeta" style="margin-top:14px">
+      <h3 style="margin-top:0">🎯 Minijuego: ¿quién es quién?</h3>
+      <p style="margin-top:0">Primero, ¿cada nombre es una <strong>app</strong> o un <strong>cerebro</strong>?</p>
+      <div id="casosAppModelo"></div>
+      <p class="contador" id="contAppModelo"></p>
+      <div id="resAppModelo"></div>
+      <p style="margin-bottom:0">Ahora, ¿qué asistente es?</p>
+      <div id="casosQuien"></div>
+      <p class="contador" id="contQuien"></p>
+      <div id="resQuien"></div>
+    </div>
+
+  </section>
+
+  <!-- Paso 2, segunda parte: los modelos que razonan -->
+  <section class="bloque" id="razonan">
+    <span class="paso">Paso 2 · Segunda parte: los que razonan</span>
+    <h2>🤔 ¿Qué cambió desde la clase 3?</h2>
+    <p class="intro">En la clase 3 conocimos al ChatGPT de 2022: lee tu pregunta y <strong>empieza a contestar de inmediato</strong>, adivinando un [[token]] tras otro.
+      Muchos modelos de hoy hacen algo más: antes de contestar, <strong>escriben un borrador</strong>. A eso se le llama [[razonar|razonamiento]].</p>
+
+    <div class="tarjeta" id="demoRazona">
+      <h3 style="margin-top:0">🧪 Siéntelo en tu propio cerebro</h3>
+      <p style="margin-top:0">Elijan un problema y contesten <strong>lo primero que se les ocurra</strong>, sin papel. Después comparen con los dos modelos.</p>
+      <div class="respuestas" id="elegirProblema"></div>
+      <div class="problema" id="textoProblema"></div>
+      <div class="respuestas">
+        <input id="miIntuicion" inputmode="numeric" aria-label="Tu respuesta rápida" placeholder="Tu respuesta">
+        <button class="btn naranja" id="guardarIntuicion">Esta es mi respuesta</button>
+      </div>
+      <p id="avisoIntuicion" class="contador" style="margin:8px 0" aria-live="polite"></p>
+      <div class="dos-modelos">
+        <div>
+          <p class="nombre">⚡ Modelo como los de la clase 3</p>
+          <div class="chat" id="chatRapido"></div>
+          <p><button class="btn sec" id="botonRapido">Que responda</button></p>
+        </div>
+        <div>
+          <p class="nombre">🤔 Modelo que razona</p>
+          <div class="chat" id="chatRazona"></div>
+          <p><button class="btn sec" id="botonRazona">Ver el borrador</button></p>
+        </div>
+      </div>
+      <div id="resRazona" aria-live="polite"></div>
+      <p style="font-size:14px;color:var(--suave);margin:8px 0 0">Demostración preparada para la clase. Estos acertijos son tan famosos que muchos modelos de hoy ya los aciertan sin borrador; aquí sirven para sentir la diferencia.</p>
+    </div>
+
+    <h3>🔁 Es el mismo truco, usado de otra manera</h3>
+    <p>Un modelo que razona <strong>no es una máquina distinta</strong>. También es un [[transformer]] y también adivina el siguiente token. Lo nuevo es que aprendió a gastar muchos tokens en un borrador antes de darte la respuesta.</p>
+    <div class="tabla-ancha"><table class="tabla comparar">
+      <thead><tr><th></th><th>⚡ Los que vimos en la clase 3</th><th>🤔 Los que razonan</th></tr></thead>
+      <tbody>
+        <tr><th>Al recibir tu pregunta</th><td>Empieza a contestar de inmediato.</td><td>Escribe un borrador, lo revisa y después contesta.</td></tr>
+        <tr class="igual"><th>Cómo escribe</th><td>Adivina el siguiente token.</td><td><strong>Igual:</strong> adivina el siguiente token, también en el borrador.</td></tr>
+        <tr><th>Cómo aprendió</th><td>Leyó muchísimo, practicó conversar y recibió calificaciones de personas.</td><td>Todo eso y <strong>una etapa más</strong>: resolvió montones de problemas con respuesta comprobable y ganaba puntos si acertaba. Es el [[aprendizaje por refuerzo|refuerzo]].</td></tr>
+        <tr><th>Si se equivoca a la mitad</th><td>Casi siempre sigue de largo: lo escrito, escrito está.</td><td>Puede notarlo en el borrador y probar otro camino.</td></tr>
+        <tr><th>Cuánto tarda y gasta</th><td>Segundos y pocos tokens.</td><td>De segundos a varios minutos, y muchos más tokens: el borrador también se paga.</td></tr>
+        <tr><th>Para qué conviene</th><td>Conversar, resumir, traducir, dar ideas.</td><td>Matemáticas, lógica, programar, planes con muchas condiciones.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>📝 ¿Por qué ayuda un borrador?</h3>
+    <div class="flujo">
+      <div class="tarjeta"><div class="grande">🪜</div><h3>Pasos chicos</h3>
+        <p>Adivinar de golpe cuánto es 48 × 25 es difícil. Adivinar 48 × 100 = 4.800, después la mitad y otra vez la mitad, es fácil: 1.200.</p></div>
+      <div class="tarjeta"><div class="grande">🔦</div><h3>Cada paso es una pista</h3>
+        <p>¿Recuerdas la atención de la clase 3? El modelo mira todo lo ya escrito. Si escribió bien el primer paso, ese paso le ayuda a adivinar el segundo.</p></div>
+      <div class="tarjeta"><div class="grande">↩️</div><h3>Puede volver atrás</h3>
+        <p>En el borrador puede escribir «esto no cuadra, pruebo de otra forma». Es lo que haces tú cuando compruebas una cuenta.</p></div>
+    </div>
+
+    <h3>🗓️ Cómo llegamos hasta aquí</h3>
+    <div class="flujo">
+      <div class="tarjeta hito"><p class="fecha">Septiembre de 2024</p><h3>El primero: o1, de OpenAI</h3>
+        <p>En un concurso de matemáticas para colegios de Estados Unidos, el modelo anterior (GPT-4o) resolvía el <strong>12 %</strong> de los problemas. El o1, con borrador, el <strong>74 %</strong>.</p></div>
+      <div class="tarjeta hito"><p class="fecha">Enero de 2025</p><h3>DeepSeek-R1, de China</h3>
+        <p>Otro modelo que razona, publicado para que cualquiera lo descargara. Además dejaba ver su borrador, y mucha gente leyó por primera vez cómo «piensa» una IA.</p></div>
+      <div class="tarjeta hito"><p class="fecha">Julio de 2025</p><h3>Nivel medalla de oro</h3>
+        <p>Modelos de Google y de OpenAI resolvieron <strong>5 de los 6 problemas</strong> de la Olimpiada Internacional de Matemáticas, la competencia más difícil para estudiantes de colegio.</p></div>
+      <div class="tarjeta hito"><p class="fecha">Hoy</p><h3>Las dos formas en una app</h3>
+        <p>ChatGPT, Gemini y Claude pueden contestar rápido o razonar. A veces deciden solos y a veces eliges tú: busquen «Pensar», «Thinking» o el nivel de razonamiento.</p></div>
+    </div>
+
+    <p class="aviso mal">⚠️ <strong>Razonar no es saber.</strong> Si el borrador parte de un dato inventado, llega muy ordenado… a una respuesta falsa. Y el borrador que te muestra no siempre cuenta cómo llegó de verdad a la respuesta:
+      lo comprobó la empresa Anthropic en 2025 con un modelo suyo y otro de DeepSeek. Hay que [[verificar]] igual.</p>
+
+    <div class="tarjeta">
+      <h3 style="margin-top:0">🎯 Minijuego: ¿rápido, con borrador o ninguno?</h3>
+      <p style="margin-top:0">Para cada pedido, ¿qué conviene más?</p>
+      <div id="casosModo"></div>
+      <p class="contador" id="contModo"></p>
+      <div id="resModo"></div>
+    </div>
+  </section>
+
+  <!-- Paso 2, tercera parte: la gran idea -->
+  <section class="bloque">
+    <span class="paso">Paso 2 · Tercera parte: la gran idea</span>
     <h2>🧪 El mismo robot, dos resultados</h2>
-    <p class="intro">Un [[asistente de IA|asistente]] como ChatGPT, Gemini o Claude puede ser tu mejor profe o tu peor costumbre. No depende de la IA: depende de <strong>cómo la usas</strong>.
+    <p class="intro">Cualquiera de estos asistentes puede ser tu mejor profe o tu peor costumbre. No depende de la IA ni del modelo: depende de <strong>cómo la usas</strong>.
       Dos experimentos de verdad lo muestran.</p>
     <div class="rejilla dos">
       <div class="tarjeta exp-real" style="--c:var(--rojo)">
@@ -182,7 +396,7 @@
   <section class="bloque">
     <div class="tarjeta mision" id="mTrampa">
       <span class="estado-mision">Misión 1</span>
-      <h2>🦸 ¿Superpoder o trampa? <span class="tiempo">5 min</span></h2>
+      <h2>🦸 ¿Superpoder o trampa?</h2>
       <p>Para cada uso de la IA, decide: ¿te hace más capaz (🦸 superpoder), hace el trabajo por ti sin que aprendas (🚫 trampa), o <strong>depende</strong> de las reglas de tu profe?
         Después, revisen los tres pedidos que escribieron en el juego de entrada.</p>
       <div id="casosTrampa"></div>
@@ -197,7 +411,7 @@
   <section class="bloque">
     <div class="tarjeta mision" id="mTutor">
       <span class="estado-mision">Misión 2</span>
-      <h2>🧑‍🏫 El tutor que pregunta <span class="tiempo">7 min</span></h2>
+      <h2>🧑‍🏫 El tutor que pregunta</h2>
       <p>Bit tiene dos modos. <strong>Bit Respuestas</strong> te da la solución al tiro. <strong>Bit Profe</strong> usa el [[método socrático|socratico]]: te hace preguntas para que la descubras tú.
         Resuelve el problema con Bit Profe y después aprueba el examen sorpresa <strong>sin ayuda</strong>.</p>
       <div class="problema">📱 Tu celular tiene 64 GB libres. Cada foto ocupa 4 MB. ¿Cuántas fotos caben?</div>
@@ -226,7 +440,7 @@
 
   <!-- Paso 3: cómo pedir -->
   <section class="bloque">
-    <span class="paso">Paso 3 · Cómo hablarle a un chatbot</span><span class="tiempo">3 min</span>
+    <span class="paso">Paso 3 · Cómo hablarle a un chatbot</span>
     <h2>📝 La receta del buen pedido</h2>
     <p class="intro">En la clase 4 la receta era para dibujos. Para un asistente que escribe, la receta tiene cuatro ingredientes. Lo que no le dices, lo adivina.</p>
     <div class="rejilla tres receta">
@@ -257,7 +471,7 @@
   <section class="bloque">
     <div class="tarjeta mision" id="mPedido">
       <span class="estado-mision">Misión 3</span>
-      <h2>🧑‍🍳 El pedido perfecto <span class="tiempo">6 min</span></h2>
+      <h2>🧑‍🍳 El pedido perfecto</h2>
       <p>Arma el pedido con los cuatro ingredientes y mándaselo a Bit. Cada ingrediente bien elegido gana una estrella ⭐. Consigue las cuatro estrellas en los tres retos.</p>
       <div class="pedido-cols">
         <div>
@@ -282,7 +496,7 @@
   <section class="bloque">
     <div class="tarjeta mision" id="mAlucina">
       <span class="estado-mision">Misión 4</span>
-      <h2>🤥 Bit se equivoca muy seguro <span class="tiempo">6 min</span></h2>
+      <h2>🤥 Bit se equivoca muy seguro</h2>
       <p>Un asistente escribe la palabra que <strong>suena</strong> más probable (¿te acuerdas de la clase 3?), no la que es verdad. Por eso a veces inventa datos, libros o cifras,
         y lo dice con total seguridad. A eso se le llama [[alucinación|alucinacion]]. Lee las respuestas de Bit: ¿cuáles están bien y cuáles tienen un error?
         Después mira cómo se [[verifica|verificar]] cada una en otra [[fuente]].</p>
@@ -294,12 +508,12 @@
 
   <!-- Paso 4: laboratorio -->
   <section class="bloque">
-    <span class="paso">Paso 4 · Laboratorio</span><span class="tiempo">5 min</span>
+    <span class="paso">Paso 4 · Laboratorio</span>
     <h2>🔬 Dos superpoderes de verdad</h2>
     <p class="intro">Ahora con herramientas reales. La primera necesita la cuenta de un adulto; la segunda es gratis y no pide cuenta.</p>
     <div class="rejilla dos" style="align-items:start">
       <div class="tarjeta externa">
-        <h3>🧑‍🏫 Un tutor de verdad · 3 min</h3>
+        <h3>🧑‍🏫 Un tutor de verdad</h3>
         <p>Con la cuenta y el teclado de un adulto, abran ChatGPT o Gemini. Los dos tienen un [[modo estudio|modoestudio]] que guía en vez de dar la respuesta.</p>
         <a class="btn naranja" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir ChatGPT ↗</a>
         <a class="btn sec" href="https://gemini.google.com/" target="_blank" rel="noopener">Abrir Gemini ↗</a>
@@ -312,7 +526,7 @@
         </ol>
       </div>
       <div class="tarjeta externa">
-        <h3>📷 La cámara que traduce · 2 min</h3>
+        <h3>📷 La cámara que traduce</h3>
         <p>Google Traductor lee el texto de una foto y lo traduce, sin crear cuenta. Combina dos IA: una que reconoce letras en la imagen y otra de [[traducción automática|traduccion]].</p>
         <a class="btn naranja" href="https://translate.google.com/?op=images" target="_blank" rel="noopener">Abrir Google Traductor (imágenes) ↗</a>
         <ol style="margin:0">
@@ -329,7 +543,7 @@
   <section class="bloque">
     <div class="tarjeta mision" id="mDatos">
       <span class="estado-mision">Misión 5</span>
-      <h2>🔒 ¿Se lo cuento a la IA? <span class="tiempo">4 min</span></h2>
+      <h2>🔒 ¿Se lo cuento a la IA?</h2>
       <p>Lo que escribes en un chat viaja a computadoras de una empresa. Puede guardarse, a veces lo revisan personas y, si no se desactiva, puede usarse para entrenar a la IA.
         Cuida tu [[privacidad]]: decide qué se puede escribir y qué nunca.</p>
       <div id="casosDatos"></div>
@@ -342,7 +556,7 @@
   <section class="bloque">
     <div class="tarjeta mision" id="mPoderes">
       <span class="estado-mision">Misión 6</span>
-      <h2>🧰 ¿Qué superpoder usarías? <span class="tiempo">4 min</span></h2>
+      <h2>🧰 ¿Qué superpoder usarías?</h2>
       <p>La IA no es solo un chat. Para cada problema, elige el superpoder que lo resuelve. Todos existen hoy, muchos gratis en un celular.</p>
       <div class="emparejar" id="emparejar"></div>
       <p><button class="btn naranja" id="revisarPoderes">Revisar</button></p>
@@ -352,7 +566,7 @@
 
   <!-- Paso 5: vida y trabajo -->
   <section class="bloque">
-    <span class="paso">Paso 5 · En la vida y en el trabajo</span><span class="tiempo">5 min</span>
+    <span class="paso">Paso 5 · En la vida y en el trabajo</span>
     <h2>💼 Superpoderes de verdad (y un par de tropiezos)</h2>
     <p class="intro">Personas reales que ya usan la IA como superpoder. Elijan dos o tres tarjetas y conversen: ¿quién decide al final, la IA o la persona?</p>
     <div class="vida">
@@ -391,13 +605,14 @@
 
   <!-- Conversemos -->
   <section class="bloque">
-    <span class="paso">Paso 6 · Conversemos</span><span class="tiempo">2 min</span>
+    <span class="paso">Paso 6 · Conversemos</span>
     <h2>🗣️ Conversemos</h2>
     <div class="tarjeta narrow">
       <ol class="lista-limpia">
         <li>Si una IA te ayuda con la tarea, ¿en qué momento deja de ser tu tarea?</li>
         <li>En Turquía, el ChatGPT normal ayudaba en la práctica. ¿Por qué entonces les fue peor en el examen?</li>
         <li>¿Le creerías más a una IA o a un libro? ¿Y a una IA que cita un libro?</li>
+        <li>En la clase 3 preguntamos si una IA «piensa». Ahora que algunas escriben un borrador antes de contestar, ¿cambiarías tu respuesta?</li>
         <li>¿Qué cosa nunca le contarías a una IA?</li>
         <li>¿En qué trabajo te gustaría tener un copiloto de IA cuando seas grande? ¿Qué parte harías siempre tú?</li>
       </ol>
@@ -406,7 +621,7 @@
 
   <!-- Juramento, reto y sello -->
   <section class="bloque">
-    <span class="paso">Paso 7 · Para la semana</span><span class="tiempo">2 min</span>
+    <span class="paso">Paso 7 · Para la semana</span>
     <h2>🎯 El juramento y el reto</h2>
     <div class="rejilla dos">
       <div class="tarjeta">
@@ -450,6 +665,10 @@ const CLASE = "clase-5";
 /* ---------- Diccionario ---------- */
 const DICC = {
   asistente: { ico: "💬", t: "Asistente de IA (chatbot)", e: "Un programa con el que conversas escribiendo o hablando, y que responde con una IA como la de la clase 3.", i: "ChatGPT, Gemini, Claude y Copilot son asistentes. Todos funcionan adivinando la siguiente palabra, con muchísimo entrenamiento encima." },
+  modelo: { ico: "🧠", t: "Modelo de IA", e: "El «cerebro» que va dentro de un asistente: el programa que aprendió de muchísimos textos y calcula las respuestas.", i: "Una misma app puede cambiar de modelo. ChatGPT empezó con GPT-3.5 en 2022 y hoy usa la familia GPT-6." },
+  transformer: { ico: "🔁", t: "Transformer", e: "El tipo de red neuronal que usan casi todos los asistentes de hoy, como viste en la clase 3.", i: "Lo inventaron investigadores de Google en 2017. La «T» de GPT viene de ahí." },
+  razonamiento: { ico: "🤔", t: "Razonamiento (modelos que razonan)", e: "Cuando un modelo escribe un borrador con los pasos del problema antes de darte la respuesta.", i: "Sigue adivinando un token tras otro, como en la clase 3. En inglés, al borrador le dicen «chain of thought»: cadena de pensamiento." },
+  refuerzo: { ico: "🏆", t: "Aprendizaje por refuerzo", e: "Aprender probando: si el resultado es bueno, ganas puntos y repites lo que hiciste; si es malo, cambias.", i: "Así se entrena a un perro con galletitas. Con miles de problemas de matemáticas, los modelos descubrieron que hacer un buen borrador daba más puntos." },
   tutor: { ico: "🧑‍🏫", t: "Tutor", e: "Alguien que te acompaña mientras aprendes: te pregunta, te da pistas y te corrige, pero no hace el trabajo por ti.", i: "Un tutor de IA es un asistente con instrucciones para guiar en vez de responder. En los estudios, eso marca toda la diferencia." },
   copiloto: { ico: "✈️", t: "Copiloto", e: "Un ayudante que va a tu lado: propone, avisa y hace tareas pesadas, pero quien decide eres tú.", i: "Microsoft llamó «Copilot» a su asistente, y GitHub Copilot ayuda a programar. La idea es que la persona siga al mando." },
   socratico: { ico: "🏛️", t: "Método socrático", e: "Enseñar con preguntas para que la persona descubra la respuesta por sí misma.", i: "Lleva el nombre de Sócrates, un filósofo griego de hace unos 2.400 años que enseñaba conversando y preguntando." },
@@ -510,6 +729,117 @@ function decisiones({ caja, cont, res, casos, botones, alTerminar }) {
     }
   });
 }
+
+/* ---------- Paso 2: minijuego ¿quién es quién? ---------- */
+decisiones({
+  caja: "casosAppModelo", cont: "contAppModelo", res: "resAppModelo",
+  botones: ["📱 App (asistente)", "🧠 Cerebro (modelo)"],
+  casos: [
+    { p: "ChatGPT", r: 0, e: "Es la app. Por dentro usa modelos GPT." },
+    { p: "Claude Haiku 5.5", r: 1, e: "Es un modelo: el más chico y rápido de Claude." },
+    { p: "Copilot", r: 0, e: "Es la app de Microsoft. Usa modelos de varias empresas." },
+    { p: "GPT-6.3 Astra", r: 1, e: "Es un modelo: el más nuevo de OpenAI (diciembre de 2026)." },
+    { p: "Meta AI", r: 0, e: "Es el asistente de WhatsApp e Instagram. Sus modelos se llaman Muse." },
+    { p: "Gemini 4 Carbon", r: 1, e: "Es un modelo: el más potente de Google. La app se llama Gemini, a secas." }
+  ],
+  alTerminar: (bien, n) => `<p class="aviso info">Acertaste ${bien} de ${n}. La app es lo que ves; el modelo, lo que piensa.</p>`
+});
+decisiones({
+  caja: "casosQuien", cont: "contQuien", res: "resQuien",
+  botones: ["ChatGPT", "Gemini", "Claude", "Copilot", "Meta AI"],
+  casos: [
+    { p: "Es el círculo azul de WhatsApp.", r: 4, e: "Meta AI, de la misma empresa dueña de WhatsApp, Instagram y Facebook." },
+    { p: "Aparece como un botón dentro de Word y Excel.", r: 3, e: "Copilot, de Microsoft, la empresa de Word y Excel." },
+    { p: "Sus modelos se llaman como poemas: soneto y haiku.", r: 2, e: "Claude: Sonnet (soneto) y Haiku." },
+    { p: "Se lanzó el 30 de noviembre de 2022.", r: 0, e: "ChatGPT, el día que cerró la línea del tiempo de la clase 1." },
+    { p: "Lo hace el mismo equipo que creó AlphaFold.", r: 1, e: "Gemini, de Google DeepMind." },
+    { p: "Viene dentro de los celulares Android.", r: 1, e: "Gemini: Android también es de Google." }
+  ],
+  alTerminar: (bien, n) => `<p class="aviso info">Acertaste ${bien} de ${n}. Ahora ya saben con quién conversan cuando usan uno.</p>`
+});
+
+/* ---------- Paso 2: el modelo rápido y el que razona ---------- */
+const ACERTIJOS = [
+  { n: "✏️ El lápiz", p: "Un cuaderno y un lápiz cuestan 110 centavos en total. El cuaderno cuesta 100 centavos más que el lápiz. ¿Cuántos centavos cuesta el lápiz?",
+    mal: 10, bien: 5, u: "centavos",
+    b: ["Lo primero que se me ocurre: el lápiz cuesta 10. Voy a comprobarlo.", "Si el lápiz cuesta 10, el cuaderno cuesta 100 más: 110. Juntos suman 120. ¡No cuadra! Tenían que ser 110.",
+        "Pruebo de otra forma. Le quito al total los 100 que el cuaderno tiene de más: 110 − 100 = 10. Lo que queda son dos partes iguales: 10 ÷ 2 = 5.", "Compruebo: lápiz 5 y cuaderno 105. Suman 110 y la diferencia es 100. ¡Cuadra!"] },
+  { n: "🪷 El lago", p: "Una planta crece sobre un lago y cada día cubre el doble que el día anterior. El día 10 lo cubre entero. ¿Qué día cubría la mitad?",
+    mal: 5, bien: 9, u: "", dia: true,
+    b: ["Lo primero que se me ocurre: la mitad de 10 es 5. Voy a comprobarlo.", "Si el día 5 cubre la mitad, el día 6 cubriría el doble: el lago entero. Pero eso pasa el día 10. ¡No cuadra!",
+        "Pruebo desde el final. El día 10 está entero. El día anterior cubría la mitad de eso, porque cada día se duplica.", "El día anterior al 10 es el 9. Compruebo: mitad el día 9, el doble el día 10. ¡Cuadra!"] },
+  { n: "🧸 Los juguetes", p: "5 máquinas hacen 5 juguetes en 5 minutos. ¿Cuántos minutos tardan 100 máquinas en hacer 100 juguetes?",
+    mal: 100, bien: 5, u: "minutos",
+    b: ["Lo primero que se me ocurre: 5, 5 y 5; entonces 100, 100 y 100. Voy a comprobarlo.", "¿Cuánto hace una sola máquina? Si 5 máquinas hacen 5 juguetes en 5 minutos, cada una hace 1 juguete en 5 minutos.",
+        "Entonces 100 máquinas trabajan al mismo tiempo y cada una hace el suyo.", "En 5 minutos hay 100 juguetes. No eran 100 minutos. ¡Cuadra!"] }
+];
+let acertijo = 0, miRespuesta = null, pasoBorrador = 0, rapidoListo = false;
+const respuestaDe = (a, n) => a.dia ? `El día ${n}.` : `${n} ${a.u}.`;
+const contarPalabras = t => t.split(/\s+/).filter(x => /[\wáéíóúñ]/i.test(x)).length;
+function iniciarAcertijo(i) {
+  acertijo = i; miRespuesta = null; pasoBorrador = 0; rapidoListo = false;
+  $("elegirProblema").innerHTML = ACERTIJOS.map((a, j) => `<button type="button" data-j="${j}" aria-pressed="${j === i}">${a.n}</button>`).join("");
+  $("textoProblema").textContent = ACERTIJOS[i].p;
+  $("miIntuicion").value = ""; $("miIntuicion").disabled = $("guardarIntuicion").disabled = false;
+  $("botonRapido").disabled = $("botonRazona").disabled = true;
+  $("botonRazona").textContent = "Ver el borrador";
+  $("avisoIntuicion").textContent = "Primero contesten ustedes; después se activan los dos modelos.";
+  $("chatRapido").innerHTML = $("chatRazona").innerHTML = `<div class="msg bit">Esperando la pregunta…</div>`;
+  $("resRazona").innerHTML = "";
+}
+function cerrarAcertijo() {
+  const a = ACERTIJOS[acertijo];
+  if (!rapidoListo || pasoBorrador <= a.b.length) return;
+  const tuya = miRespuesta === a.bien ? `Tú dijiste ${miRespuesta}: ¡acertaste! Seguro que lo comprobaste en tu cabeza.`
+    : miRespuesta === a.mal ? `Tú dijiste ${miRespuesta}, igual que el modelo rápido. Le pasa a casi todo el mundo: es la respuesta que «suena bien».`
+    : `Tú dijiste ${miRespuesta}. La correcta es ${a.bien}: revisen juntos el borrador.`;
+  const pr = contarPalabras(respuestaDe(a, a.mal)), pb = contarPalabras(a.b.join(" ") + " " + respuestaDe(a, a.bien));
+  $("resRazona").innerHTML = `<p class="aviso info">${tuya}<br>El modelo rápido escribió <strong>${pr} palabras</strong>; el que razona, <strong>${pb}</strong>. Por eso razonar tarda y cuesta más. Prueben otro problema.</p>`;
+}
+$("elegirProblema").addEventListener("click", e => { const b = e.target.closest("button[data-j]"); if (b) iniciarAcertijo(+b.dataset.j); });
+function guardarIntuicion() {
+  const v = numero($("miIntuicion").value);
+  if (Number.isNaN(v)) { $("avisoIntuicion").textContent = "Escriban un número, aunque no estén seguros."; return; }
+  miRespuesta = v;
+  $("miIntuicion").disabled = $("guardarIntuicion").disabled = true;
+  $("botonRapido").disabled = $("botonRazona").disabled = false;
+  $("avisoIntuicion").textContent = "Guardada. Ahora pregúntenles a los dos modelos.";
+}
+$("guardarIntuicion").addEventListener("click", guardarIntuicion);
+$("miIntuicion").addEventListener("keydown", e => { if (e.key === "Enter") guardarIntuicion(); });
+$("botonRapido").addEventListener("click", () => {
+  const a = ACERTIJOS[acertijo];
+  rapidoListo = true; $("botonRapido").disabled = true;
+  $("chatRapido").innerHTML = `<div class="msg bit"><span class="quien">Respuesta inmediata</span>${respuestaDe(a, a.mal)} ❌</div><div class="msg pista">Sonaba bien, pero no lo comprobó.</div>`;
+  cerrarAcertijo();
+});
+$("botonRazona").addEventListener("click", () => {
+  const a = ACERTIJOS[acertijo];
+  if (pasoBorrador === 0) $("chatRazona").innerHTML = "";
+  if (pasoBorrador < a.b.length) {
+    $("chatRazona").insertAdjacentHTML("beforeend", `<div class="msg borrador"><span class="quien">Borrador · paso ${pasoBorrador + 1}</span>${a.b[pasoBorrador]}</div>`);
+  } else {
+    $("chatRazona").insertAdjacentHTML("beforeend", `<div class="msg bit"><span class="quien">Respuesta</span>${respuestaDe(a, a.bien)} ✅</div>`);
+    $("botonRazona").disabled = true;
+  }
+  pasoBorrador++;
+  $("botonRazona").textContent = pasoBorrador < a.b.length ? "Siguiente paso" : "Ver la respuesta";
+  cerrarAcertijo();
+});
+iniciarAcertijo(0);
+decisiones({
+  caja: "casosModo", cont: "contModo", res: "resModo",
+  botones: ["⚡ Rápido", "🤔 Con borrador", "🌐 Ninguno: hay que buscarlo"],
+  casos: [
+    { p: "Traducir «¿dónde está la biblioteca?» al inglés.", r: 0, e: "Rápido. Es una frase corta y común: no hace falta gastar un borrador." },
+    { p: "Armar el horario de un torneo de 8 equipos en 2 canchas, sin que nadie juegue dos partidos seguidos.", r: 1, e: "Con borrador. Hay muchas condiciones que revisar a la vez." },
+    { p: "Inventar un chiste de gatos.", r: 0, e: "Rápido. No hay una respuesta correcta que comprobar." },
+    { p: "Saber a qué hora cierra hoy la biblioteca del barrio.", r: 2, e: "Hay que buscarlo. Por mucho que razone, un modelo no puede deducir un dato que no tiene. Tiene que buscar en internet, o buscan ustedes." },
+    { p: "Encontrar en qué paso falló un ejercicio largo de matemáticas.", r: 1, e: "Con borrador. Tiene que rehacer el ejercicio paso a paso para encontrar el error." },
+    { p: "Un acertijo: uno de cuatro amigos miente. ¿Cuál?", r: 1, e: "Con borrador. Hay que suponer que miente cada uno y ver cuál caso cuadra." }
+  ],
+  alTerminar: (bien, n) => `<p class="aviso info">Acertaste ${bien} de ${n}. La regla: fácil o creativo, rápido; con muchos pasos, borrador; si falta un dato, a buscarlo.</p>`
+});
 
 /* ---------- Misión 1: ¿superpoder o trampa? ---------- */
 decisiones({
