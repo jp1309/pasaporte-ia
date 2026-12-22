@@ -25,7 +25,7 @@ Al terminar la clase, los chicos podrán:
 - Abre antes [la hemoglobina](https://alphafold.ebi.ac.uk/entry/P69905) y [la p53](https://alphafold.ebi.ac.uk/entry/AF-P04637-F1) en AlphaFold: el dibujo 3D tarda unos segundos en cargar. Abajo aparece un aviso de cookies; la página se puede usar sin aceptarlo.
 - Si van a usar **Merlin**, instálenla antes en un celular y descarguen el paquete de aves de su zona (pesa bastante). Lo ideal es salir temprano en la mañana.
 - Para el juego hace falta **Gemini o Claude con la cuenta de un adulto**. Entra antes con la sesión iniciada y comprueba que el botón **+** de Gemini, junto a la caja de texto, muestra **Canvas** (sin sesión aparece apagado).
-- **Parlantes o audífonos** para la misión de las ballenas.
+- **Un aparato con micrófono** para la misión 4 (la computadora o un celular, en Chrome). La primera vez el navegador pide permiso para usarlo: hay que tocar «Permitir». Mejor un cuarto sin ruido de fondo.
 - Papel y lápiz para el juego de entrada.
 
 ## Plan de la clase
@@ -100,13 +100,19 @@ Es la parada que más suele sorprender. Cuenta la historia antes de la misión: 
 
 La imagen es una simulación: la palabra real está escrita a mano y se ve mucho más borrosa.
 
-### 7 · El mar y el bosque · Misión 4: las ballenas
+### 7 · El mar y el bosque · Misión 4: entrena tu propio Merlin
 
-Escuchen primero los tres ritmos modelo, contando los clics con los dedos. Los clics son **sintetizados** con los ritmos de tres codas reales; no son grabaciones. Se aprueba con 4 de 6, y si no llegan, sale otra tanda.
+Los chicos entrenan una IA que reconoce sonidos, con imitaciones de animales. Tiene tres partes:
 
-Si no hay sonido, cada coda tiene un desplegable «Ver los clics» con el dibujo del ritmo.
+1. **Ver la voz.** Encienden el micrófono y ven su voz dibujada en vivo (un espectrograma: agudos arriba, graves abajo). Prueben silbar subiendo y bajando (sale una montaña), «ssss» (mancha arriba), «muuu» (rayitas abajo) y un aplauso (raya vertical). Déjalos jugar un rato: es la parte que más engancha.
+2. **Entrenar.** Graban 3 ejemplos de 2 segundos de cada animal (vaca, gato y serpiente, o los que quieran: los nombres se pueden cambiar). Funciona mejor si cada ejemplo lo hace una persona distinta: así la IA aprende el animal y no la voz de uno solo.
+3. **Adivinar.** Uno imita sin decir cuál y la IA adivina, con un porcentaje para cada animal. Si se equivoca, le dicen cuál era y ese sonido se suma a sus ejemplos. Se cumple con 3 aciertos.
 
-Insiste en algo honesto: **todavía no se sabe qué significan las codas**. La IA encontró patrones; el significado es una pregunta abierta, y quizás uno de ellos la responda algún día.
+Pregunta clave después: **¿pudieron engañarla?** Si un sonido raro o una voz muy distinta la confunde, es porque nunca vio algo parecido: igual que el modelo de Teachable Machine de la clase 2. Por eso Merlin necesita miles de grabaciones de cada pájaro.
+
+Todo se calcula en la página: el sonido no se graba en ningún lado ni sale del aparato. Si el micrófono no enciende, toquen el candado junto a la dirección de la página y permitan el micrófono. Si en la casa no hay micrófono, la misión se puede saltar.
+
+Sobre las ballenas, insiste en algo honesto: **todavía no se sabe qué significan las codas**. La IA encontró patrones; el significado es una pregunta abierta, y quizás uno de ellos la responda algún día.
 
 **Merlin** es la herramienta externa de la clase. Es el mismo aprendizaje que hicieron en Teachable Machine, pero con miles de pájaros.
 

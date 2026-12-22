@@ -67,11 +67,21 @@
   .respuesta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
   .respuesta input { font: inherit; padding: 8px 10px; border: 1px solid var(--linea); border-radius: 10px; min-width: 200px; }
 
-  /* Misión 4: ballenas */
-  .coda { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .ritmo { font-family: ui-monospace, Consolas, monospace; letter-spacing: .02em; white-space: pre; }
-  .linea-clics { position: relative; height: 34px; background: var(--papel); border-radius: 10px; margin-top: 8px; }
-  .linea-clics i { position: absolute; top: 7px; width: 6px; height: 20px; border-radius: 3px; background: var(--azul); }
+  /* Misión 4: el oído de la IA */
+  .espectro { width: 100%; height: 200px; display: block; border-radius: 14px; background: #0E1630; margin: 10px 0 4px; }
+  .ejes-espectro { display: flex; justify-content: space-between; font-size: .85em; color: var(--suave); }
+  .animal { text-align: center; }
+  .animal .grande { font-size: 56px; line-height: 1.1; }
+  .animal input { font: inherit; font-weight: 700; text-align: center; width: 100%; padding: 6px 8px; border: 1px solid var(--linea); border-radius: 10px; margin: 6px 0; }
+  .ejemplos { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; min-height: 44px; margin: 6px 0; }
+  .ejemplos canvas { width: 64px; height: 40px; border-radius: 6px; background: #0E1630; }
+  .animal.grabando { outline: 4px solid var(--rojo); }
+  .barras-ia { margin: 10px 0; }
+  .barras-ia div { display: grid; grid-template-columns: 170px 1fr 52px; gap: 8px; align-items: center; margin: 4px 0; }
+  .barras-ia span.b { height: 18px; border-radius: 9px; background: var(--azul); }
+  .barras-ia .gana span.b { background: var(--verde); }
+  @media (max-width: 520px) { .barras-ia div { grid-template-columns: 120px 1fr 44px; font-size: .9em; } }
+  .grabacion { height: 8px; border-radius: 4px; background: var(--rojo); width: 0; transition: width .1s linear; }
 
   /* Proyecto */
   .campo { display: block; margin: 10px 0; }
@@ -145,7 +155,7 @@
         <li>Parada 2 · La calle · Misión 2: ¿quién lo ve?</li>
         <li>Parada 3 · El laboratorio · Laboratorio: una proteína en 3D</li>
         <li>Parada 4 · La historia · Misión 3: lee el papiro quemado</li>
-        <li>Parada 5 · El mar y el bosque · Misión 4: el código de las ballenas</li>
+        <li>Parada 5 · El mar y el bosque · Misión 4: entrena tu propio Merlin</li>
         <li>Parada 6 · El cielo</li>
         <li>El piloto eres tú · Misión 5: el semáforo</li>
         <li>Misión 6: el gran repaso de las seis clases</li>
@@ -343,19 +353,30 @@
   </section>
 
   <section class="bloque">
-    <div class="tarjeta mision" id="mBallena">
+    <div class="tarjeta mision" id="mOido">
       <span class="estado-mision">Misión 4</span>
-      <h2>🎧 El código de las ballenas</h2>
-      <p>Hagan de IA: escuchen cada coda y elijan su <strong>ritmo</strong>. Suban el volumen. Son clics simulados, con los ritmos de tres codas reales de Dominica.
-        La más famosa, «1+1+3», la usa casi solo un clan, como un apellido.</p>
-      <div class="flujo" style="margin-top:6px">
-        <div class="tarjeta"><h3>A · «1+1+3»</h3><p class="ritmo">●&nbsp;&nbsp;&nbsp;&nbsp;●&nbsp;&nbsp;&nbsp;&nbsp;●●●</p><p>uno, pausa, uno, pausa y tres rapiditos</p></div>
-        <div class="tarjeta"><h3>B · «5 parejos»</h3><p class="ritmo">● ● ● ● ●</p><p>cinco clics con el mismo espacio</p></div>
-        <div class="tarjeta"><h3>C · «4 parejos»</h3><p class="ritmo">●&nbsp;&nbsp;●&nbsp;&nbsp;●&nbsp;&nbsp;●</p><p>cuatro clics con el mismo espacio</p></div>
-      </div>
-      <div id="casosBallena"></div>
-      <p class="contador" id="contBallena"></p>
-      <div id="resBallena" aria-live="polite"></div>
+      <h2>🎙️ Entrena tu propio Merlin</h2>
+      <p>La IA de las ballenas y la app Merlin hacen lo mismo: convierten el sonido en un dibujo, un [[espectrograma]], y aprenden a reconocer esos dibujos.
+        Ahora ustedes van a entrenar una IA así, con <strong>imitaciones de animales</strong>, y después van a intentar engañarla.</p>
+      <p class="aviso info">🎙️ Necesita el micrófono: la página lo va a pedir. El sonido <strong>no sale de este aparato</strong>, todo se calcula aquí. Mejor en un lugar sin ruido.</p>
+
+      <h3>1 · Miren el dibujo de su voz</h3>
+      <button type="button" class="btn" id="oidoOn">🎙️ Encender el micrófono</button>
+      <span class="nota" id="oidoMsg"></span>
+      <canvas class="espectro" id="espectro" width="900" height="200" aria-label="Espectrograma en vivo"></canvas>
+      <div class="ejes-espectro"><span>⬆️ agudos arriba · graves abajo ⬇️</span><span>el tiempo corre hacia la izquierda ⬅️</span></div>
+      <p class="nota">Prueben: silben subiendo y bajando (dibujan una montaña), digan «ssss» (una mancha arriba), digan «muuu» (rayitas abajo) y aplaudan (una raya de arriba abajo).</p>
+
+      <h3>2 · Enséñenle tres animales</h3>
+      <p>Toquen «Grabar» y hagan la imitación durante 2 segundos. Cada animal necesita <strong>3 ejemplos</strong>: mejor si los graban personas distintas. Pueden cambiar los animales.</p>
+      <div class="rejilla tres" id="oidoClases"></div>
+
+      <h3>3 · ¿Adivina? Intenten engañarla</h3>
+      <p>Uno imita un animal sin decir cuál y la IA adivina. Si se equivoca, le dicen cuál era y ese sonido se suma a sus ejemplos: así aprende Merlin cada vez que alguien confirma un pájaro.</p>
+      <button type="button" class="btn naranja" id="oidoProbar" disabled>🎯 ¡Adivina este sonido!</button>
+      <div class="grabacion" id="oidoBarra" style="margin-top:8px"></div>
+      <div id="oidoRes" aria-live="polite"></div>
+      <p class="contador" id="contOido"></p>
     </div>
 
     <div class="rejilla dos" style="align-items:start;margin-top:16px">
@@ -603,7 +624,7 @@ const MISIONES = [
   { id: "var", nombre: "¡Eres el VAR!", caja: "mVar" },
   { id: "sensor", nombre: "¿Quién lo ve?", caja: "mSensor" },
   { id: "papiro", nombre: "Lee el papiro quemado", caja: "mPapiro" },
-  { id: "ballena", nombre: "El código de las ballenas", caja: "mBallena" },
+  { id: "oido", nombre: "Entrena tu propio Merlin", caja: "mOido" },
   { id: "semaforo", nombre: "El semáforo de las decisiones", caja: "mSemaforo" },
   { id: "repaso", nombre: "El gran repaso", caja: "mRepaso" },
   { id: "juego", nombre: "Crea tu propio juego", caja: "mJuego" }
@@ -794,46 +815,144 @@ $("opcionesPapiro").addEventListener("click", e => {
   } else $("resPapiro").innerHTML = `<p class="aviso mal">No es esa. Digan «porfiras» en voz alta, despacio. ¿A qué color se parece?</p>`;
 });
 
-/* ---------- Misión 4: ballenas ---------- */
-const RITMOS = { A: [0, .34, .68, .8, .92], B: [0, .2, .4, .6, .8], C: [0, .26, .52, .78] };
-let audio = null;
-function clic(t0) {
-  const n = Math.floor(audio.sampleRate * .012), buf = audio.createBuffer(1, n, audio.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n / 6));
-  [[0, 1], [.004, .35]].forEach(([dt, g]) => {
-    const src = audio.createBufferSource(), gan = audio.createGain(), fil = audio.createBiquadFilter();
-    fil.type = "bandpass"; fil.frequency.value = 2200; fil.Q.value = .7; gan.gain.value = g;
-    src.buffer = buf; src.connect(fil).connect(gan).connect(audio.destination); src.start(t0 + dt);
+/* ---------- Misión 4: el oído de la IA ---------- */
+const OIDO = {
+  ctx: null, an: null, stream: null, timer: null, bandas: [], datos: null, historia: [], grab: null, aciertos: 0, pendiente: null,
+  animales: [{ e: "🐄", n: "Vaca «muuu»", ej: [] }, { e: "🐱", n: "Gato «miau»", ej: [] }, { e: "🐍", n: "Serpiente «ssss»", ej: [] }]
+};
+const NB = 48, DURA = 2000, PASO = 30, EJ_MIN = 3;   // 48 bandas, 2 s de grabación, una columna cada 30 ms
+function colorDb(v) {   // -100 dB → azul oscuro, -30 dB → amarillo casi blanco
+  const k = Math.max(0, Math.min(1, (v + 100) / 65));
+  const c = [[14, 22, 48], [40, 70, 170], [79, 163, 255], [255, 200, 61], [255, 250, 225]];
+  const x = k * 4, i = Math.min(3, Math.floor(x)), f = x - i, a = c[i], b = c[i + 1];
+  return `rgb(${a.map((v, j) => Math.round(v + (b[j] - v) * f)).join(",")})`;
+}
+function columna(g, x, w, h, fila) { const hb = h / NB; fila.forEach((v, i) => { g.fillStyle = colorDb(v); g.fillRect(x, h - (i + 1) * hb, w, hb + .6); }); }
+function miniatura(frames) {
+  const cv = document.createElement("canvas"); cv.width = frames.length; cv.height = NB; const g = cv.getContext("2d");
+  frames.forEach((f, x) => columna(g, x, 1, NB, f)); return cv;
+}
+function leerBandas() {
+  OIDO.an.getFloatFrequencyData(OIDO.datos);
+  return OIDO.bandas.map(([a, b]) => { let s = 0; for (let i = a; i < b; i++) s += Math.max(-110, OIDO.datos[i]); return s / (b - a); });
+}
+function tic() {
+  const fila = leerBandas(), cv = $("espectro"), g = cv.getContext("2d");
+  g.drawImage(cv, -4, 0); columna(g, cv.width - 4, 4, cv.height, fila);
+  OIDO.historia.push(energia(fila)); if (OIDO.historia.length > 340) OIDO.historia.shift();   // los últimos ~10 s
+  if (OIDO.grab) {
+    OIDO.grab.frames.push(fila);
+    const k = (performance.now() - OIDO.grab.t0) / DURA;
+    $("oidoBarra").style.width = Math.min(100, 100 * k) + "%";
+    if (k >= 1) { const gr = OIDO.grab; OIDO.grab = null; $("oidoBarra").style.width = "0"; gr.listo(gr.frames, gr.piso); }
+  }
+}
+async function encenderOido() {
+  if (OIDO.stream) return true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { $("oidoMsg").textContent = "Este navegador no deja usar el micrófono. Prueben en Chrome, en un celular o en una computadora."; return false; }
+  try {
+    OIDO.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  } catch (e) {
+    $("oidoMsg").textContent = "No se pudo encender el micrófono. Toquen el candado junto a la dirección de la página y permitan el micrófono.";
+    return false;
+  }
+  OIDO.ctx = OIDO.ctx || new (window.AudioContext || window.webkitAudioContext)(); await OIDO.ctx.resume();
+  OIDO.an = OIDO.ctx.createAnalyser(); OIDO.an.fftSize = 2048; OIDO.an.smoothingTimeConstant = .2;
+  OIDO.ctx.createMediaStreamSource(OIDO.stream).connect(OIDO.an);
+  OIDO.datos = new Float32Array(OIDO.an.frequencyBinCount);
+  const hz = OIDO.ctx.sampleRate / OIDO.an.fftSize, lo = 120, hi = Math.min(9000, OIDO.ctx.sampleRate / 2 - 100);
+  OIDO.bandas = Array.from({ length: NB }, (_, i) => {
+    const a = Math.round(lo * Math.pow(hi / lo, i / NB) / hz), b = Math.round(lo * Math.pow(hi / lo, (i + 1) / NB) / hz);
+    return [a, Math.max(a + 1, b)];
   });
+  OIDO.timer = setInterval(tic, PASO);
+  $("oidoOn").textContent = "🎙️ Micrófono encendido"; $("oidoOn").disabled = true; $("oidoMsg").textContent = "¡Hagan ruido!";
+  pintarAnimales(); return true;
 }
-function tocar(tipo, escala) {
-  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-  audio.resume();
-  const t = audio.currentTime + .08; RITMOS[tipo].forEach(x => clic(t + x * escala));
+const energia = f => 10 * Math.log10(f.reduce((a, v) => a + Math.pow(10, v / 10), 0) / f.length);   // volumen total (suma de potencias)
+const promedio = f => f.reduce((a, b) => a + b, 0) / f.length;
+function grabar(listo) {
+  const previas = [...OIDO.historia].sort((a, b) => a - b);
+  const piso = previas.length ? previas[Math.floor(previas.length * .05)] : -100;   // el ruido de fondo: lo más callado de los últimos 10 s
+  OIDO.grab = { frames: [], piso, listo, t0: performance.now() };
 }
-const lineaClics = (tipo, escala) => `<div class="linea-clics">${RITMOS[tipo].map(x => `<i style="left:calc(${(x * escala / 1.15) * 92 + 2}% )"></i>`).join("")}</div>`;
-let codas = [];
-function iniciarBallenas() {
-  codas = mezclar(["A", "A", "B", "B", "C", "C"]).map(t => ({ t, e: .9 + Math.random() * .25 }));
-  decisiones({
-    caja: "casosBallena", cont: "contBallena", res: "resBallena",
-    botones: ["A · 1+1+3", "B · 5 parejos", "C · 4 parejos"],
-    casos: codas.map((c, i) => ({
-      p: "Coda " + (i + 1),
-      q: `<div class="coda"><button type="button" class="btn sec" data-coda="${i}">▶️ Escuchar</button>
-        <details><summary class="nota">¿Sin sonido? Ver los clics</summary>${lineaClics(c.t, c.e)}</details></div>`,
-      r: "ABC".indexOf(c.t),
-      e: `Era la ${c.t}. ${lineaClics(c.t, c.e)}`
-    })),
-    alTerminar: (bien, n) => {
-      if (bien >= 4) { lograr("ballena"); return `<p class="aviso ok">🐋 ¡${bien} de ${n}! Una IA hace esto con miles de codas y encuentra hasta las diferencias que el oído no nota: un clic un poquito más lento, uno de adorno al final.</p>`; }
-      return `<p class="aviso mal">Llevas ${bien} de ${n} y necesitas 4. Escuchen con atención: cuenten los clics con los dedos.</p><button class="btn naranja" id="otrasCodas" type="button">🔁 Otras seis codas</button>`;
-    }
+function rasgos(frames, piso) {   // qué bandas suenan y cuánto cambian, sin importar el volumen
+  const activos = frames.filter(f => energia(f) > piso + 8);
+  if (activos.length < Math.max(3, frames.length * .12)) return null;
+  const media = Array(NB).fill(0), desv = Array(NB).fill(0);
+  activos.forEach(f => f.forEach((v, i) => media[i] += v / activos.length));
+  activos.forEach(f => f.forEach((v, i) => desv[i] += (v - media[i]) ** 2 / activos.length));
+  const m = promedio(media);
+  // contorno: dónde está la «nota» al principio, al medio y al final
+  const tercio = k => { const parte = activos.slice(Math.floor(k * activos.length / 3), Math.floor((k + 1) * activos.length / 3)); const pr = Array(NB).fill(0); parte.forEach(f => f.forEach((v, i) => pr[i] += v / parte.length)); const mm = promedio(pr); return pr.map(v => (v - mm) * .5); };
+  return [...media.map(v => v - m), ...desv.map(v => Math.sqrt(v) * .6), ...tercio(0), ...tercio(2)];
+}
+const dist = (a, b) => Math.sqrt(a.reduce((s, v, i) => s + (v - b[i]) ** 2, 0) / a.length);
+function adivinar(x) {
+  const d = OIDO.animales.map(a => { const ds = a.ej.map(e => dist(x, e.r)).sort((p, q) => p - q); return (ds[0] + (ds[1] ?? ds[0])) / 2; });
+  const dmin = Math.min(...d), T = Math.max(1.2, .5 * dmin), w = d.map(v => Math.exp(-(v - dmin) / T)), s = w.reduce((a, b) => a + b, 0);
+  return w.map(v => v / s);
+}
+function pintarAnimales() {
+  $("oidoClases").innerHTML = OIDO.animales.map((a, k) => `<div class="tarjeta animal" data-k="${k}">
+      <div class="grande">${a.e}</div><input aria-label="Nombre del animal ${k + 1}" data-nombre="${k}" value="${seguro(a.n)}">
+      <div class="ejemplos" data-ej="${k}"></div>
+      <button type="button" class="btn sec" data-grabar="${k}" ${OIDO.stream ? "" : "disabled"}>🔴 Grabar ejemplo</button>
+      <p class="nota" style="margin:6px 0 0">${a.ej.length} de ${EJ_MIN} ejemplos${a.ej.length >= EJ_MIN ? " ✅" : ""}</p></div>`).join("");
+  OIDO.animales.forEach((a, k) => { const caja = document.querySelector(`[data-ej="${k}"]`); a.ej.slice(-6).forEach(e => caja.appendChild(miniatura(e.f))); });
+  const listo = OIDO.animales.every(a => a.ej.length >= EJ_MIN);
+  $("oidoProbar").disabled = !listo || !OIDO.stream;
+  $("contOido").textContent = listo ? `Aciertos: ${OIDO.aciertos} de 3` : "Cuando los tres animales tengan 3 ejemplos, se enciende «¡Adivina!».";
+}
+$("oidoOn").addEventListener("click", encenderOido);
+$("oidoClases").addEventListener("input", e => { const k = e.target.dataset.nombre; if (k !== undefined) OIDO.animales[+k].n = e.target.value.trim() || "Animal " + (+k + 1); });
+$("oidoClases").addEventListener("click", e => {
+  const b = e.target.closest("button[data-grabar]"); if (!b || OIDO.grab) return;
+  const k = +b.dataset.grabar, tarjeta = b.closest(".animal");
+  tarjeta.classList.add("grabando"); b.textContent = "🎙️ ¡Ahora! Imiten…"; document.querySelectorAll("[data-grabar], #oidoProbar").forEach(x => x.disabled = true);
+  grabar((frames, piso) => {
+    tarjeta.classList.remove("grabando");
+    const r = rasgos(frames, piso);
+    if (r) OIDO.animales[k].ej.push({ r, f: frames });
+    pintarAnimales();
+    $("oidoMsg").textContent = r ? `Ejemplo guardado para ${OIDO.animales[k].n}.` : "No se oyó nada: acérquense al micrófono y hagan el sonido más fuerte.";
   });
-}
-$("casosBallena").addEventListener("click", e => { const b = e.target.closest("button[data-coda]"); if (b) { const c = codas[+b.dataset.coda]; tocar(c.t, c.e); } });
-$("resBallena").addEventListener("click", e => { if (e.target.id === "otrasCodas") { iniciarBallenas(); $("mBallena").scrollIntoView({ block: "start" }); } });
-iniciarBallenas();
+});
+$("oidoProbar").addEventListener("click", () => {
+  if (OIDO.grab) return;
+  $("oidoProbar").disabled = true; $("oidoProbar").textContent = "🎙️ Escuchando…"; $("oidoRes").innerHTML = "";
+  document.querySelectorAll("[data-grabar]").forEach(x => x.disabled = true);
+  grabar((frames, piso) => {
+    $("oidoProbar").textContent = "🎯 ¡Adivina este sonido!";
+    const r = rasgos(frames, piso);
+    if (!r) { pintarAnimales(); $("oidoRes").innerHTML = `<p class="aviso mal">No se oyó nada. Acérquense al micrófono y prueben otra vez.</p>`; return; }
+    const p = adivinar(r), g = p.indexOf(Math.max(...p)), a = OIDO.animales[g];
+    OIDO.pendiente = { r, f: frames };
+    $("oidoRes").innerHTML = `<p style="font-size:1.25em;margin:12px 0 4px">La IA dice: <strong>${a.e} ${seguro(a.n)}</strong></p>
+      <div class="barras-ia">${OIDO.animales.map((x, i) => `<div class="${i === g ? "gana" : ""}"><span>${x.e} ${seguro(x.n)}</span><span class="b" style="width:${Math.max(2, p[i] * 100)}%"></span><b>${Math.round(p[i] * 100)} %</b></div>`).join("")}</div>
+      <p><strong>¿Acertó?</strong></p>
+      <div class="ops" id="oidoOps"><button type="button" class="btn" data-era="${g}">✅ ¡Sí, era ${a.e}!</button>
+        ${OIDO.animales.map((x, i) => i === g ? "" : `<button type="button" class="btn sec" data-era="${i}">❌ No, era ${x.e}</button>`).join("")}</div>`;
+    pintarAnimales(); $("oidoProbar").disabled = true;
+    OIDO.adivino = g;
+  });
+});
+$("oidoRes").addEventListener("click", e => {
+  const b = e.target.closest("button[data-era]"); if (!b || !OIDO.pendiente) return;
+  const k = +b.dataset.era, acerto = k === OIDO.adivino, a = OIDO.animales[k];
+  a.ej.push(OIDO.pendiente); OIDO.pendiente = null;
+  if (acerto) OIDO.aciertos++;
+  pintarAnimales();
+  let msg = acerto ? `<p class="aviso ok">🎯 ¡Acertó! Y ese sonido se sumó a los ejemplos de ${a.e}: ahora tiene ${a.ej.length}.</p>`
+    : `<p class="aviso info">🧠 Le enseñaron: ese sonido ahora es un ejemplo más de ${a.e} ${seguro(a.n)} (ya tiene ${a.ej.length}). La próxima vez le va a costar menos.</p>`;
+  if (OIDO.aciertos >= 3) {
+    lograr("oido");
+    msg += `<p class="aviso ok">🐋 ¡Misión cumplida! Entrenaron una IA que reconoce sonidos. Merlin hace lo mismo con miles de grabaciones de cada pájaro, y los científicos de las ballenas con miles de codas.
+      ¿Se puede engañar? Prueben imitaciones raras o el mismo animal con otra voz: los errores muestran qué aprendió y qué no.</p>`;
+  }
+  $("oidoRes").innerHTML = msg;
+});
+pintarAnimales();
 
 /* ---------- Misión 5: el semáforo ---------- */
 decisiones({
