@@ -105,7 +105,7 @@ La imagen es una simulación: la palabra real está escrita a mano y se ve mucho
 Los chicos entrenan una IA que reconoce sonidos, con imitaciones de animales. Tiene tres partes:
 
 1. **Ver la voz.** Encienden el micrófono y ven su voz dibujada en vivo (un espectrograma: agudos arriba, graves abajo). Prueben silbar subiendo y bajando (sale una montaña), «ssss» (mancha arriba), «muuu» (rayitas abajo) y un aplauso (raya vertical). Déjalos jugar un rato: es la parte que más engancha.
-2. **Entrenar.** Graban 3 ejemplos de 2 segundos de cada animal (vaca, gato y serpiente, o los que quieran: los nombres se pueden cambiar). Funciona mejor si cada ejemplo lo hace una persona distinta: así la IA aprende el animal y no la voz de uno solo.
+2. **Entrenar.** Graban 3 ejemplos de cada animal. No hay apuro: después de tocar «Grabar», la página espera (hasta 6 segundos) a que empiece el sonido y graba 2 segundos desde ahí. Los animales son vaca, gato y serpiente, pero pueden poner los que quieran: los nombres se cambian tocándolos. Funciona mejor si cada ejemplo lo hace una persona distinta: así la IA aprende el animal y no la voz de uno solo.
 3. **Adivinar.** Uno imita sin decir cuál y la IA adivina, con un porcentaje para cada animal. Si se equivoca, le dicen cuál era y ese sonido se suma a sus ejemplos. Se cumple con 3 aciertos.
 
 Pregunta clave después: **¿pudieron engañarla?** Si un sonido raro o una voz muy distinta la confunde, es porque nunca vio algo parecido: igual que el modelo de Teachable Machine de la clase 2. Por eso Merlin necesita miles de grabaciones de cada pájaro.

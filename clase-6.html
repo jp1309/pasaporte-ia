@@ -368,8 +368,9 @@
       <p class="nota">Prueben: silben subiendo y bajando (dibujan una montaña), digan «ssss» (una mancha arriba), digan «muuu» (rayitas abajo) y aplaudan (una raya de arriba abajo).</p>
 
       <h3>2 · Enséñenle tres animales</h3>
-      <p>Toquen «Grabar» y hagan la imitación durante 2 segundos. Cada animal necesita <strong>3 ejemplos</strong>: mejor si los graban personas distintas. Pueden cambiar los animales.</p>
+      <p>Toquen «Grabar» y hagan la imitación: la página espera a que empiece el sonido y graba 2 segundos. Cada animal necesita <strong>3 ejemplos</strong>: mejor si los graban personas distintas. Pueden cambiar los animales.</p>
       <div class="rejilla tres" id="oidoClases"></div>
+      <p class="nota" id="oidoAviso" aria-live="polite" style="min-height:1.4em"></p>
 
       <h3>3 · ¿Adivina? Intenten engañarla</h3>
       <p>Uno imita un animal sin decir cuál y la IA adivina. Si se equivoca, le dicen cuál era y ese sonido se suma a sus ejemplos: así aprende Merlin cada vez que alguien confirma un pájaro.</p>
@@ -817,10 +818,10 @@ $("opcionesPapiro").addEventListener("click", e => {
 
 /* ---------- Misión 4: el oído de la IA ---------- */
 const OIDO = {
-  ctx: null, an: null, stream: null, timer: null, bandas: [], datos: null, historia: [], grab: null, aciertos: 0, pendiente: null,
+  ctx: null, an: null, stream: null, timer: null, bandas: [], datos: null, historia: [], recientes: [], grab: null, aciertos: 0, pendiente: null,
   animales: [{ e: "🐄", n: "Vaca «muuu»", ej: [] }, { e: "🐱", n: "Gato «miau»", ej: [] }, { e: "🐍", n: "Serpiente «ssss»", ej: [] }]
 };
-const NB = 48, DURA = 2000, PASO = 30, EJ_MIN = 3;   // 48 bandas, 2 s de grabación, una columna cada 30 ms
+const NB = 48, DURA = 2000, ESPERA = 6000, PASO = 30, EJ_MIN = 3;   // 48 bandas, 2 s desde que empieza el sonido (espera hasta 6 s), una columna cada 30 ms
 function colorDb(v) {   // -100 dB → azul oscuro, -30 dB → amarillo casi blanco
   const k = Math.max(0, Math.min(1, (v + 100) / 65));
   const c = [[14, 22, 48], [40, 70, 170], [79, 163, 255], [255, 200, 61], [255, 250, 225]];
@@ -839,13 +840,19 @@ function leerBandas() {
 function tic() {
   const fila = leerBandas(), cv = $("espectro"), g = cv.getContext("2d");
   g.drawImage(cv, -4, 0); columna(g, cv.width - 4, 4, cv.height, fila);
-  OIDO.historia.push(energia(fila)); if (OIDO.historia.length > 340) OIDO.historia.shift();   // los últimos ~10 s
-  if (OIDO.grab) {
-    OIDO.grab.frames.push(fila);
-    const k = (performance.now() - OIDO.grab.t0) / DURA;
-    $("oidoBarra").style.width = Math.min(100, 100 * k) + "%";
-    if (k >= 1) { const gr = OIDO.grab; OIDO.grab = null; $("oidoBarra").style.width = "0"; gr.listo(gr.frames, gr.piso); }
+  const e = energia(fila), ahora = performance.now(), gr = OIDO.grab;
+  if (gr && gr.fase === "espera") {   // espera a que empiece el sonido; guarda un poquito de antes
+    if (ahora - gr.t0 > 250 && e > gr.piso + 8) { gr.fase = "graba"; gr.tg = ahora; gr.frames = OIDO.recientes.slice(-4); gr.alGrabar(); }
+    else if (ahora - gr.t0 > ESPERA) { OIDO.grab = null; $("oidoBarra").style.width = "0"; gr.listo(null, gr.piso); }
   }
+  if (gr && gr.fase === "graba") {
+    gr.frames.push(fila);
+    const k = (ahora - gr.tg) / DURA;
+    $("oidoBarra").style.width = Math.min(100, 100 * k) + "%";
+    if (k >= 1) { OIDO.grab = null; $("oidoBarra").style.width = "0"; gr.listo(gr.frames, gr.piso); }
+  }
+  OIDO.historia.push(e); if (OIDO.historia.length > 2000) OIDO.historia.shift();   // el volumen del último minuto
+  OIDO.recientes.push(fila); if (OIDO.recientes.length > 8) OIDO.recientes.shift();
 }
 async function encenderOido() {
   if (OIDO.stream) return true;
@@ -871,14 +878,16 @@ async function encenderOido() {
 }
 const energia = f => 10 * Math.log10(f.reduce((a, v) => a + Math.pow(10, v / 10), 0) / f.length);   // volumen total (suma de potencias)
 const promedio = f => f.reduce((a, b) => a + b, 0) / f.length;
-function grabar(listo) {
+function grabar(alGrabar, listo) {
   const previas = [...OIDO.historia].sort((a, b) => a - b);
-  const piso = previas.length ? previas[Math.floor(previas.length * .05)] : -100;   // el ruido de fondo: lo más callado de los últimos 10 s
-  OIDO.grab = { frames: [], piso, listo, t0: performance.now() };
+  const piso = previas.length ? previas[Math.floor(previas.length * .1)] : -100;   // el ruido de fondo: lo más callado del último minuto
+  OIDO.grab = { fase: "espera", frames: [], piso, alGrabar, listo, t0: performance.now() };
 }
 function rasgos(frames, piso) {   // qué bandas suenan y cuánto cambian, sin importar el volumen
-  const activos = frames.filter(f => energia(f) > piso + 8);
-  if (activos.length < Math.max(3, frames.length * .12)) return null;
+  if (!frames) return null;
+  const tope = Math.max(...frames.map(energia)), umbral = Math.max(piso + 6, tope - 30);
+  const activos = frames.filter(f => energia(f) > umbral);
+  if (activos.length < 3) return null;
   const media = Array(NB).fill(0), desv = Array(NB).fill(0);
   activos.forEach(f => f.forEach((v, i) => media[i] += v / activos.length));
   activos.forEach(f => f.forEach((v, i) => desv[i] += (v - media[i]) ** 2 / activos.length));
@@ -909,23 +918,24 @@ $("oidoClases").addEventListener("input", e => { const k = e.target.dataset.nomb
 $("oidoClases").addEventListener("click", e => {
   const b = e.target.closest("button[data-grabar]"); if (!b || OIDO.grab) return;
   const k = +b.dataset.grabar, tarjeta = b.closest(".animal");
-  tarjeta.classList.add("grabando"); b.textContent = "🎙️ ¡Ahora! Imiten…"; document.querySelectorAll("[data-grabar], #oidoProbar").forEach(x => x.disabled = true);
-  grabar((frames, piso) => {
+  tarjeta.classList.add("grabando"); b.textContent = "👂 Esperando el sonido…"; document.querySelectorAll("[data-grabar], #oidoProbar").forEach(x => x.disabled = true);
+  $("oidoAviso").textContent = "Hagan la imitación cuando quieran: empieza a grabar sola apenas suena.";
+  grabar(() => { b.textContent = "🔴 Grabando…"; }, (frames, piso) => {
     tarjeta.classList.remove("grabando");
     const r = rasgos(frames, piso);
     if (r) OIDO.animales[k].ej.push({ r, f: frames });
     pintarAnimales();
-    $("oidoMsg").textContent = r ? `Ejemplo guardado para ${OIDO.animales[k].n}.` : "No se oyó nada: acérquense al micrófono y hagan el sonido más fuerte.";
+    $("oidoAviso").textContent = r ? `✅ Ejemplo guardado para ${OIDO.animales[k].n}.` : "🤔 Pasaron 6 segundos y no se oyó nada más fuerte que el ruido del cuarto. Acérquense al micrófono y prueben otra vez.";
   });
 });
 $("oidoProbar").addEventListener("click", () => {
   if (OIDO.grab) return;
-  $("oidoProbar").disabled = true; $("oidoProbar").textContent = "🎙️ Escuchando…"; $("oidoRes").innerHTML = "";
+  $("oidoProbar").disabled = true; $("oidoProbar").textContent = "👂 Esperando el sonido…"; $("oidoRes").innerHTML = `<p class="nota">Hagan la imitación: empieza a escuchar sola apenas suena.</p>`;
   document.querySelectorAll("[data-grabar]").forEach(x => x.disabled = true);
-  grabar((frames, piso) => {
+  grabar(() => { $("oidoProbar").textContent = "🔴 Escuchando…"; }, (frames, piso) => {
     $("oidoProbar").textContent = "🎯 ¡Adivina este sonido!";
     const r = rasgos(frames, piso);
-    if (!r) { pintarAnimales(); $("oidoRes").innerHTML = `<p class="aviso mal">No se oyó nada. Acérquense al micrófono y prueben otra vez.</p>`; return; }
+    if (!r) { pintarAnimales(); $("oidoRes").innerHTML = `<p class="aviso mal">🤔 Pasaron 6 segundos y no se oyó nada más fuerte que el ruido del cuarto. Acérquense al micrófono y prueben otra vez.</p>`; return; }
     const p = adivinar(r), g = p.indexOf(Math.max(...p)), a = OIDO.animales[g];
     OIDO.pendiente = { r, f: frames };
     $("oidoRes").innerHTML = `<p style="font-size:1.25em;margin:12px 0 4px">La IA dice: <strong>${a.e} ${seguro(a.n)}</strong></p>
