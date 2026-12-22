@@ -92,6 +92,21 @@
   .campo.falta input, .campo.falta textarea, .campo.falta select { border: 2px solid var(--rojo); }
   .proy { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 24px; }
   .pedido { background: #1f2747; color: #f7f3ea; border-radius: 14px; padding: 16px 18px; font-size: 16px; line-height: 1.5; white-space: pre-wrap; margin: 10px 0; }
+  .parte-juego { margin: 22px 0 2px; font-size: 1.15em; }
+  .parte-juego small { display: block; font-weight: 400; font-size: .78em; color: var(--suave); }
+  .pista-tipo { background: #eef2ff; border-radius: 10px; padding: 8px 12px; margin: 6px 0 0; }
+  .pista-tipo:empty { display: none; }
+  .compara-pedido .tarjeta { margin: 0; }
+  .compara-pedido .cita { font-style: italic; margin: 6px 0; }
+  .revisor { border: 2px solid var(--linea); border-radius: 14px; padding: 12px 16px; margin: 18px 0 8px; background: var(--blanco); }
+  .revisor .medidor { height: 12px; border-radius: 6px; background: var(--linea); overflow: hidden; margin: 8px 0; }
+  .revisor .medidor i { display: block; height: 100%; border-radius: 6px; transition: width .3s; }
+  .revisor ul { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px 18px; }
+  .revisor li.no { color: var(--suave); }
+  .revisor .vago { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: #fff6e8; }
+  .arreglos button { font-size: .95em; }
+  .arreglos button.elegida { border-color: var(--azul); background: #eef2ff; }
+  .pedido.chico { font-size: 15px; }
   .pasos-juego label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--linea); cursor: pointer; }
   .pasos-juego input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
   .fichas { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
@@ -482,30 +497,71 @@
     <div class="tarjeta mision" id="mJuego">
       <span class="estado-mision">Misión 7</span>
       <h2>🕹️ El taller del juego</h2>
-      <p style="margin-bottom:6px">¿Sin ideas? Toca una para empezar y después cámbienla a su gusto.</p>
-      <div class="fichas" id="ideasJuego"></div>
-      <div class="proy" id="formJuego">
-        <label class="campo"><span>Nombre del juego</span><input id="jNombre" maxlength="40" autocomplete="off"></label>
-        <label class="campo"><span>Equipo</span><input id="jEquipo" maxlength="60" autocomplete="off" placeholder="Nombres o apodos"></label>
-        <label class="campo"><span>¿Qué tipo de juego?</span><select id="jTipo">
-          <option value="">Elige…</option>
-          <option>de atrapar cosas que caen</option>
-          <option>de esquivar obstáculos corriendo</option>
-          <option>de laberinto</option>
-          <option>de preguntas y respuestas</option>
-          <option>de memoria, dando vuelta cartas</option>
-          <option>de cuidar una mascota virtual</option></select></label>
-        <label class="campo"><span>¿Quién es el protagonista?</span><input id="jProta" maxlength="80" autocomplete="off" placeholder="Un pingüino con bufanda"></label>
-        <label class="campo"><span>¿Dónde pasa?</span><input id="jMundo" maxlength="80" autocomplete="off" placeholder="En un iceberg que se derrite"></label>
-        <label class="campo"><span>¿Cómo se gana?</span><input id="jGana" maxlength="100" autocomplete="off"></label>
-        <label class="campo"><span>¿Cómo se pierde?</span><input id="jPierde" maxlength="100" autocomplete="off"></label>
-        <label class="campo"><span>¿Cómo se maneja?</span><select id="jControl">
-          <option value="">Elige…</option>
-          <option>con las flechas del teclado</option>
-          <option>con el mouse o tocando la pantalla</option>
-          <option>con las teclas A y D, y espacio para saltar</option></select></label>
-        <label class="campo" style="grid-column:1/-1"><span>Un detalle que lo haga suyo</span><small>Algo de su familia, su ciudad o sus chistes. Sin nombres completos ni fotos de personas.</small><input id="jExtra" maxlength="140" autocomplete="off" placeholder="Cada 10 puntos aparece un volcán Cotopaxi que lanza peces"></label>
+      <p>La IA programa rapidísimo, pero <strong>no les puede leer la mente</strong>: todo lo que el pedido no diga, lo inventa ella. Miren la diferencia:</p>
+      <div class="rejilla dos compara-pedido">
+        <div class="tarjeta"><b>😕 Pedido vago</b><p class="cita">«Hazme un juego divertido de un pingüino.»</p>
+          <p class="nota" style="margin:0">La IA tiene que adivinar casi todo: qué hace el pingüino, cómo se gana, con qué teclas se juega. Cada vez sale un juego distinto, y casi nunca el que imaginaron.</p></div>
+        <div class="tarjeta"><b>🤩 Pedido claro</b><p class="cita">«Un pingüino con bufanda salta entre bloques de hielo que se hunden. Se mueve con las flechas y salta con espacio. Cada pez da 10 puntos; con 500 gana; si cae al agua tres veces, pierde.»</p>
+          <p class="nota" style="margin:0">Dice quién, dónde, qué aparece, cómo se juega y cómo se gana y se pierde, <strong>con números</strong>. La IA casi no tiene que inventar.</p></div>
       </div>
+      <p>Completen las cuatro partes. Abajo, el <strong>revisor</strong> les va diciendo qué falta y qué está vago. ¿Sin ideas? Toquen una para empezar y después cámbienla a su gusto:</p>
+      <div class="fichas" id="ideasJuego"></div>
+      <div id="formJuego">
+        <h3 class="parte-juego">💡 1 · La idea</h3>
+        <div class="proy">
+          <label class="campo"><span>Nombre del juego</span><input id="jNombre" maxlength="40" autocomplete="off"></label>
+          <label class="campo"><span>Equipo</span><input id="jEquipo" maxlength="60" autocomplete="off" placeholder="Nombres o apodos"></label>
+          <label class="campo"><span>¿Qué tipo de juego?</span><select id="jTipo">
+            <option value="">Elige…</option>
+            <option>de atrapar cosas que caen</option>
+            <option>de esquivar obstáculos corriendo</option>
+            <option>de laberinto</option>
+            <option>de preguntas y respuestas</option>
+            <option>de memoria, dando vuelta cartas</option>
+            <option>de cuidar una mascota virtual</option></select></label>
+          <label class="campo"><span>¿Quién es el protagonista?</span><small>Cómo es: color, ropa, algo que lo distinga.</small><input id="jProta" maxlength="80" autocomplete="off" placeholder="Un pingüino con bufanda roja"></label>
+          <label class="campo"><span>¿Dónde pasa?</span><input id="jMundo" maxlength="80" autocomplete="off" placeholder="En un iceberg que se derrite"></label>
+        </div>
+        <h3 class="parte-juego">📏 2 · Las reglas<small>Es la parte más importante: si no dicen cómo se pierde, la IA lo inventa.</small></h3>
+        <p class="pista-tipo" id="pistaTipo"></p>
+        <div class="proy">
+          <label class="campo" style="grid-column:1/-1"><span>¿Qué aparece en la pantalla?</span><small>Lo que hay que atrapar, esquivar o encontrar, y qué hace cada cosa.</small><textarea id="jCosas" maxlength="220" placeholder="Bloques de hielo que se hunden al pisarlos, focas que vienen corriendo y peces para recoger"></textarea></label>
+          <label class="campo"><span>¿Cómo se ganan puntos?</span><small>Con números: cuántos puntos da cada cosa.</small><input id="jPuntos" maxlength="100" autocomplete="off" placeholder="Cada pez da 10 puntos"></label>
+          <label class="campo"><span>¿Cómo se gana?</span><small>Con un número: ¿cuántos puntos?, ¿cuánto tiempo?</small><input id="jGana" maxlength="100" autocomplete="off" placeholder="Llegando a 500 puntos"></label>
+          <label class="campo"><span>¿Cómo se pierde?</span><small>Con un número: ¿cuántas vidas?, ¿cuántos errores?</small><input id="jPierde" maxlength="100" autocomplete="off" placeholder="Si se cae al agua tres veces"></label>
+        </div>
+        <h3 class="parte-juego">🎮 3 · Cómo se juega</h3>
+        <div class="proy">
+          <label class="campo"><span>¿Cómo se maneja?</span><select id="jControl">
+            <option value="">Elige…</option>
+            <option>con las flechas del teclado</option>
+            <option>con el mouse o tocando la pantalla</option>
+            <option>con las teclas A y D, y espacio para saltar</option></select></label>
+          <label class="campo"><span>¿Qué tan difícil?</span><select id="jDificultad">
+            <option value="">Elige…</option>
+            <option>fácil al principio y cada vez un poco más difícil</option>
+            <option>con 3 niveles: fácil, medio y difícil</option>
+            <option>siempre igual, para practicar tranquilos</option>
+            <option>que se pueda elegir fácil o difícil al empezar</option></select></label>
+        </div>
+        <h3 class="parte-juego">🎨 4 · Cómo se ve y cómo suena</h3>
+        <div class="proy">
+          <label class="campo"><span>Estilo de dibujo</span><select id="jEstilo">
+            <option value="">Elige…</option>
+            <option>dibujo animado con colores alegres</option>
+            <option>pixel art, como los videojuegos antiguos</option>
+            <option>neón brillante sobre fondo oscuro</option>
+            <option>colores pastel, suave y tierno</option>
+            <option>como dibujado a mano con crayones</option></select></label>
+          <label class="campo"><span>Sonido</span><select id="jSonido">
+            <option value="">Elige…</option>
+            <option>efectos de sonido cortos al ganar puntos, al perder y al ganar</option>
+            <option>efectos de sonido y una musiquita alegre que se pueda apagar</option>
+            <option>sin sonido</option></select></label>
+          <label class="campo" style="grid-column:1/-1"><span>Un detalle que lo haga suyo</span><small>Algo de su familia, su ciudad o sus chistes. Sin nombres completos ni fotos de personas.</small><input id="jExtra" maxlength="140" autocomplete="off" placeholder="Cada 10 puntos aparece un volcán Cotopaxi que lanza peces"></label>
+        </div>
+      </div>
+      <div class="revisor" id="revisor" aria-live="polite"></div>
       <p><button class="btn naranja" id="armarPedido" type="button">📝 Armar el pedido</button></p>
       <div id="resPedido" aria-live="polite"></div>
       <div id="zonaPedido" hidden>
@@ -515,9 +571,28 @@
           <a class="btn sec" href="https://claude.ai/" target="_blank" rel="noopener">Abrir Claude ↗</a></p>
         <p class="nota">Con la cuenta de un adulto. En Gemini, toquen el botón <strong>+</strong> junto a la caja de texto y elijan <strong>Canvas</strong> antes de pegar el pedido; en Claude, peguen el pedido tal cual.
           El juego aparece al lado, listo para jugar. Lo que escriben aquí se queda en este navegador.</p>
+        <p class="nota">Fíjense en el final del pedido: le piden que <strong>les cuente qué decidió por su cuenta</strong>. Lean esa lista: si algo no les gusta, ese es su primer cambio.</p>
         <h3>🐞 Prueba y mejora</h3>
-        <p>Pidan los cambios <strong>de a uno</strong> y prueben después de cada uno. Ideas: «que vaya más lento al principio», «agrega un nivel 2 más difícil», «cuando gano, que salga confeti»,
-          «explícame qué parte del código cuenta los puntos».</p>
+        <p>Pidan los cambios <strong>de a uno</strong> y prueben después de cada uno. Si algo se rompe, escriban «vuelve a la versión anterior».</p>
+        <h4 style="margin:12px 0 4px">🧰 Recetas de arreglos</h4>
+        <p class="nota" style="margin:0 0 4px">Toquen una para ver el mensaje y cópienlo en el mismo chat del juego. Antes de enviarlo pueden cambiarle palabras.</p>
+        <div class="fichas arreglos" id="arreglos"></div>
+        <div id="zonaArreglo" hidden>
+          <div class="pedido chico" id="textoArreglo"></div>
+          <p><button class="btn" id="copiarArreglo" type="button">📋 Copiar este mensaje</button></p>
+        </div>
+        <h4 style="margin:12px 0 4px">🐞 Reporte de error</h4>
+        <p class="nota" style="margin:0">Un buen reporte dice tres cosas. Así la IA sabe exactamente qué arreglar.</p>
+        <div class="proy">
+          <label class="campo"><span>Cuando…</span><input id="eCuando" maxlength="100" autocomplete="off" placeholder="toco la flecha izquierda"></label>
+          <label class="campo"><span>pasa esto:</span><input id="ePasa" maxlength="100" autocomplete="off" placeholder="el pingüino se va a la derecha"></label>
+          <label class="campo"><span>pero queríamos que…</span><input id="eQueria" maxlength="100" autocomplete="off" placeholder="se vaya a la izquierda"></label>
+        </div>
+        <p><button class="btn sec" id="armarReporte" type="button">📝 Armar el reporte</button></p>
+        <div id="zonaReporte" hidden>
+          <div class="pedido chico" id="textoReporte"></div>
+          <p><button class="btn" id="copiarReporte" type="button">📋 Copiar el reporte</button></p>
+        </div>
         <div class="proy">
           <label class="campo"><span>Cambio 1</span><input id="jCambio1" maxlength="120" autocomplete="off"></label>
           <label class="campo"><span>Cambio 2</span><input id="jCambio2" maxlength="120" autocomplete="off"></label>
@@ -533,6 +608,13 @@
         <div id="resJuego" aria-live="polite"></div>
         <div id="zonaFicha"></div>
       </div>
+    </div>
+    <div class="tarjeta externa" style="margin-top:16px">
+      <h3>🎤 ¿No se les ocurre nada? Que la IA los entreviste</h3>
+      <p>Copien este mensaje en Gemini o en Claude. La IA les hace preguntas de a una, con ideas para elegir, y al final les arma el juego.
+        Cuando terminen, anoten aquí arriba lo que decidieron: así queda en su ficha.</p>
+      <div class="pedido chico" id="textoEntrevista"></div>
+      <p style="margin-bottom:0"><button class="btn sec" id="copiarEntrevista" type="button">📋 Copiar la entrevista</button></p>
     </div>
     <div class="tarjeta externa" style="margin-top:16px">
       <h3>🛠️ ¿Y si no hay IA a mano?</h3>
@@ -1011,28 +1093,135 @@ $("resRepaso").addEventListener("click", e => { if (e.target.id === "otraVez") {
 iniciarRepaso();
 
 /* ---------- Misión 7: crea tu juego ---------- */
-const CAMPOS_J = ["jNombre", "jEquipo", "jTipo", "jProta", "jMundo", "jGana", "jPierde", "jControl", "jExtra", "jCambio1", "jCambio2", "jCambio3", "jError"];
+const CAMPOS_J = ["jNombre", "jEquipo", "jTipo", "jProta", "jMundo", "jCosas", "jPuntos", "jGana", "jPierde", "jControl", "jDificultad", "jEstilo", "jSonido", "jExtra", "jCambio1", "jCambio2", "jCambio3", "jError", "eCuando", "ePasa", "eQueria"];
 const PASOS_J = ["jPaso1", "jPaso2", "jPaso3"];
-const OBLIG = ["jNombre", "jEquipo", "jTipo", "jProta", "jMundo", "jGana", "jPierde", "jControl"];
+const OBLIG = ["jNombre", "jEquipo", "jTipo", "jProta", "jMundo", "jCosas", "jGana", "jPierde", "jControl"];
 const IDEAS_J = [
-  { n: "🐧 Pingüino en el deshielo", v: { jNombre: "Pingüi Salta", jTipo: 2, jProta: "Un pingüino con bufanda", jMundo: "Un iceberg que se derrite", jGana: "Llegando a 500 puntos", jPierde: "Si se cae al agua tres veces", jControl: 3 } },
-  { n: "🍓 Lluvia de frutas", v: { jNombre: "Frutazo", jTipo: 1, jProta: "Una canasta con ojos", jMundo: "Un mercado lleno de frutas", jGana: "Atrapando 50 frutas", jPierde: "Si se te escapan 5 frutas o atrapas un ají", jControl: 2 } },
-  { n: "❓ Trivia de Galápagos", v: { jNombre: "Galápagos Quiz", jTipo: 4, jProta: "Una tortuga gigante que hace de presentadora", jMundo: "Las islas Galápagos", jGana: "Contestando bien 8 de 10 preguntas sobre sus animales", jPierde: "Si te equivocas tres veces", jControl: 2 } },
-  { n: "🐶 Mascota virtual", v: { jNombre: "Salchi", jTipo: 6, jProta: "Un perro salchicha", jMundo: "Una casa con jardín", jGana: "Manteniéndolo feliz cinco días", jPierde: "Si su hambre o su energía llegan a cero", jControl: 2 } },
-  { n: "🌋 Laberinto del volcán", v: { jNombre: "Escape del Cotopaxi", jTipo: 3, jProta: "Una llama exploradora", jMundo: "Los túneles de un volcán", jGana: "Encontrando la salida antes de que suba la lava", jPierde: "Si la lava te alcanza", jControl: 1 } }
+  { n: "🐧 Pingüino en el deshielo", v: { jNombre: "Pingüi Salta", jTipo: 2, jProta: "Un pingüino con bufanda roja", jMundo: "Un iceberg que se derrite", jCosas: "Bloques de hielo que se hunden un poco al pisarlos, focas que vienen corriendo desde la derecha y peces para recoger", jPuntos: "Cada pez da 10 puntos", jGana: "Llegando a 500 puntos", jPierde: "Si se cae al agua tres veces", jControl: 3, jDificultad: 1, jEstilo: 1, jSonido: 1 } },
+  { n: "🍓 Lluvia de frutas", v: { jNombre: "Frutazo", jTipo: 1, jProta: "Una canasta con ojos", jMundo: "Un mercado lleno de frutas", jCosas: "Caen frutas de colores y, de vez en cuando, un ají picante que hay que esquivar", jPuntos: "Cada fruta da 10 puntos y la piña dorada, 50", jGana: "Atrapando 50 frutas", jPierde: "Si se te escapan 5 frutas o atrapas un ají", jControl: 2, jDificultad: 1, jEstilo: 4, jSonido: 2 } },
+  { n: "❓ Trivia de Galápagos", v: { jNombre: "Galápagos Quiz", jTipo: 4, jProta: "Una tortuga gigante con lentes que hace de presentadora", jMundo: "Las islas Galápagos", jCosas: "10 preguntas sobre los animales de Galápagos, con 3 opciones cada una, y un dato curioso después de cada respuesta", jPuntos: "10 puntos por respuesta correcta y 5 más si contestas en menos de 5 segundos", jGana: "Contestando bien 8 de 10 preguntas", jPierde: "Si te equivocas tres veces", jControl: 2, jDificultad: 4, jEstilo: 1, jSonido: 1 } },
+  { n: "🐶 Mascota virtual", v: { jNombre: "Salchi", jTipo: 6, jProta: "Un perro salchicha con un pañuelo azul", jMundo: "Una casa con jardín", jCosas: "Botones para darle de comer, jugar con él y hacerlo dormir, y tres barras (hambre, felicidad y energía) que bajan solas", jPuntos: "Cada día que pasa feliz gana una estrella", jGana: "Manteniéndolo feliz cinco días (cada día dura un minuto)", jPierde: "Si su hambre o su energía llegan a cero", jControl: 2, jDificultad: 3, jEstilo: 4, jSonido: 1 } },
+  { n: "🌋 Laberinto del volcán", v: { jNombre: "Escape del Cotopaxi", jTipo: 3, jProta: "Una llama exploradora con casco", jMundo: "Los túneles de un volcán", jCosas: "Paredes de roca, 3 llaves que abren la puerta de salida y lava que sube poco a poco desde abajo", jPuntos: "Cada llave da 100 puntos y salir rápido da puntos extra", jGana: "Encontrando la salida con las 3 llaves antes de que suba la lava", jPierde: "Si la lava te alcanza", jControl: 1, jDificultad: 2, jEstilo: 2, jSonido: 2 } }
 ];
+const TIPOS_J = {
+  "de atrapar cosas que caen": { p: "Piensen qué cae del cielo, qué conviene atrapar y qué hay que esquivar.", cosas: "Caen frutas (dan puntos) y ajíes (quitan una vida)", puntos: "Cada fruta da 10 puntos y la dorada, 50", gana: "Atrapando 50 frutas", pierde: "Si se te escapan 5 frutas" },
+  "de esquivar obstáculos corriendo": { p: "Piensen qué obstáculos vienen, si se saltan o se esquivan, y qué se recoge en el camino.", cosas: "Rocas y cactus que vienen desde la derecha, y monedas para recoger", puntos: "1 punto por cada segundo vivo y 10 por cada moneda", gana: "Llegando a 500 puntos", pierde: "Si chocas tres veces" },
+  "de laberinto": { p: "Piensen qué hay que encontrar para salir y qué peligro hay adentro.", cosas: "Paredes, 3 llaves para abrir la salida y murciélagos que se mueven de lado a lado", puntos: "Cada llave da 100 puntos", gana: "Saliendo con las 3 llaves", pierde: "Si un murciélago te toca tres veces" },
+  "de preguntas y respuestas": { p: "Escriban el tema y una pregunta de ejemplo: así la IA sabe qué tan difíciles hacerlas.", cosas: "10 preguntas sobre ___, con 3 opciones cada una. Por ejemplo: ¿___?", puntos: "10 puntos por respuesta correcta", gana: "Contestando bien 8 de 10", pierde: "Si te equivocas tres veces" },
+  "de memoria, dando vuelta cartas": { p: "Piensen cuántas cartas hay y qué dibujos tienen las parejas.", cosas: "16 cartas boca abajo con 8 parejas de animales", puntos: "Cada pareja encontrada da 10 puntos", gana: "Encontrando todas las parejas", pierde: "Si se acaba el tiempo de 2 minutos" },
+  "de cuidar una mascota virtual": { p: "Piensen qué necesita la mascota y qué botones hay para cuidarla.", cosas: "Botones para darle de comer, jugar y dormir, y barras de hambre, felicidad y energía", puntos: "Cada día feliz da una estrella", gana: "Manteniéndola feliz cinco días", pierde: "Si su hambre llega a cero" }
+};
+const VAGAS = ["divertido", "divertida", "bonito", "bonita", "lindo", "linda", "chévere", "bacán", "cool", "genial", "increíble", "épico", "épica", "interesante", "emocionante", "cosas", "normal", "bueno", "buena", "mejor", "raro", "rara", "algo"];
+const NUM_J = /\d|\b(un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|cincuenta|cien|mil|todas|todos)\b/i;
+const CONTROL_J = {
+  "con las flechas del teclado": "En computadora, con las flechas del teclado. En tableta o celular, con botones grandes de flechas dibujados en la pantalla.",
+  "con el mouse o tocando la pantalla": "Con el mouse en computadora y tocando la pantalla en tableta o celular.",
+  "con las teclas A y D, y espacio para saltar": "En computadora, A y D para moverse y espacio para saltar. En tableta o celular, botones grandes en la pantalla para izquierda, derecha y saltar."
+};
+const ARREGLOS_J = [
+  { n: "😶 No aparece nada", t: "El juego no aparece: la pantalla queda en blanco o no pasa nada al tocar «Jugar». Busca el error, arréglalo y explícanos en una frase qué estaba mal." },
+  { n: "🐇 Va muy rápido", t: "El juego va demasiado rápido y perdemos enseguida. Haz que empiece más lento y que acelere poco a poco. No cambies nada más." },
+  { n: "📱 No se juega en la tableta", t: "En la tableta no se puede jugar. Agrega botones grandes en la pantalla para manejar al protagonista y haz que todo quepa en la pantalla sin hacer zoom." },
+  { n: "🔊 Sonidos", t: "Agrega efectos de sonido cortos hechos con código, sin archivos: uno al ganar puntos, otro al perder una vida y una melodía corta al ganar. Pon un botón para silenciar." },
+  { n: "🆙 Nivel 2", t: "Agrega un nivel 2 que empiece al ganar el nivel 1: más rápido y con un obstáculo nuevo. Muestra «¡Nivel 2!» en grande al empezar." },
+  { n: "🏆 Récord", t: "Guarda el puntaje más alto en este navegador y muéstralo en la pantalla de inicio como «Récord»." },
+  { n: "🎉 Festejo al ganar", t: "Cuando ganamos, que salga confeti de colores y el protagonista dé un salto de alegría." },
+  { n: "🔍 Explícanos el código", t: "Explícanos, como a niños de 12 años, qué parte del código cuenta los puntos y qué parte decide cuándo se pierde. Muéstranos solo esas líneas." }
+];
+const ENTREVISTA_J = `Quiero inventar un videojuego con mi familia y después pedirte que lo programes.
+Antes de programar nada, ayúdanos a diseñarlo. Haznos preguntas de una en una (máximo 10) sobre: el protagonista, dónde pasa, qué aparece en la pantalla, cómo se ganan puntos, cómo se gana, cómo se pierde, cómo se maneja y cómo se ve.
+En cada pregunta danos 3 ideas locas como ejemplo, pero déjanos inventar la nuestra. Espera nuestra respuesta antes de seguir.
+Al final escribe un resumen del juego en una lista corta y pregúntanos si está bien. Cuando digamos que sí, prográmalo en un solo archivo HTML que funcione en el navegador, en computadora y en tableta, con todo dibujado con formas o emojis, instrucciones en español, marcador de puntos y un botón para volver a empezar.`;
 const CLAVE_J = "pasaporte-ia-juego";
 const valor = id => $(id).value.trim();
 function guardarJuego() {
   try { localStorage.setItem(CLAVE_J, JSON.stringify({ ...Object.fromEntries(CAMPOS_J.map(id => [id, $(id).value])), ...Object.fromEntries(PASOS_J.map(id => [id, $(id).checked])) })); } catch { /* sin guardado */ }
 }
+const minus = t => t.replace(/^./, c => c.toLowerCase());
+const sinPunto = t => t.replace(/[.\s]+$/, "");
 function textoPedido() {
-  const extra = valor("jExtra");
-  return `Eres un programador de videojuegos para niños. Crea un juego ${valor("jTipo")} que funcione en el navegador, en un solo archivo HTML.
-Se llama «${valor("jNombre")}». El protagonista es ${valor("jProta").replace(/^./, c => c.toLowerCase())}. Pasa en ${valor("jMundo").replace(/^./, c => c.toLowerCase())}.
-Se gana: ${valor("jGana").replace(/^./, c => c.toLowerCase())}. Se pierde: ${valor("jPierde").replace(/^./, c => c.toLowerCase())}.
-Se maneja ${valor("jControl")}, y que también se pueda jugar en una tableta.${extra ? `\nDetalle especial: ${extra}` : ""}
-Quiero colores alegres, un marcador de puntos, una pantalla de inicio con las instrucciones en español y un botón para volver a empezar. Dibuja los personajes con formas o emojis, sin imágenes de internet.`;
+  const v = id => sinPunto(valor(id)), o = (id, def) => v(id) || def;
+  const control = CONTROL_J[valor("jControl")] || `Se maneja ${valor("jControl")}.`;
+  return `Eres un programador experto en videojuegos para niños. Crea este juego completo para jugar en el navegador.
+
+EL JUEGO
+- Nombre: «${v("jNombre")}»
+- Tipo: un juego ${v("jTipo")}
+- Protagonista: ${minus(v("jProta"))}
+- Dónde pasa: ${minus(v("jMundo"))}
+
+LAS REGLAS
+- Qué aparece en la pantalla: ${minus(v("jCosas"))}
+- Puntos: ${minus(o("jPuntos", "decide tú cómo se ganan puntos"))}
+- Se gana: ${minus(v("jGana"))}
+- Se pierde: ${minus(v("jPierde"))}
+- Dificultad: ${o("jDificultad", "fácil al principio y cada vez un poco más difícil")}
+
+CÓMO SE JUEGA
+- ${control}
+
+CÓMO SE VE Y CÓMO SUENA
+- Estilo: ${o("jEstilo", "dibujo animado con colores alegres")}
+- Sonido: ${o("jSonido", "efectos de sonido cortos al ganar puntos, al perder y al ganar")}${valor("jExtra") ? `\n- Detalle especial: ${sinPunto(valor("jExtra"))}` : ""}
+
+PANTALLAS
+1. Inicio: el nombre del juego, las instrucciones en español y un botón «Jugar».
+2. Juego: el marcador de puntos (y las vidas, si hay) siempre visible arriba.
+3. Final: «¡Ganaste!» o «Fin del juego», con los puntos y un botón «Jugar otra vez».
+
+REQUISITOS
+- Todo en un solo archivo HTML, sin librerías ni imágenes de internet: dibuja todo con formas o emojis${valor("jSonido") === "sin sonido" ? "" : " y haz los sonidos con código"}.
+- Que se adapte al tamaño de la pantalla, en computadora y en tableta.
+- Todos los textos en español, para niños de 10 a 15 años.
+- Comenta el código en español con frases cortas, para que entendamos qué hace cada parte.
+- Revisa que el juego funcione de principio a fin antes de entregarlo.
+- Si algo de este pedido no está claro, decide tú lo más simple. Al final, cuéntanos en una lista corta qué decidiste por tu cuenta.`;
+}
+function revisar() {
+  const lleno = (id, n = 3) => valor(id).length >= n;
+  const items = [
+    ["La idea: nombre, equipo, tipo, protagonista y lugar", ["jNombre", "jTipo", "jProta", "jMundo"].every(id => lleno(id, 2)) && lleno("jEquipo", 2)],
+    ["Qué aparece en la pantalla", valor("jCosas").length >= 15],
+    ["Cómo se ganan puntos", lleno("jPuntos")],
+    ["Cómo se gana, con un número", lleno("jGana") && NUM_J.test(valor("jGana"))],
+    ["Cómo se pierde, con un número", lleno("jPierde") && NUM_J.test(valor("jPierde"))],
+    ["Cómo se maneja y qué tan difícil", !!valor("jControl") && !!valor("jDificultad")],
+    ["Cómo se ve y cómo suena", !!valor("jEstilo") && !!valor("jSonido")],
+    ["Un detalle que lo haga suyo", lleno("jExtra", 8)]
+  ];
+  const texto = ["jProta", "jMundo", "jCosas", "jPuntos", "jGana", "jPierde", "jExtra"].map(valor).join(" ").toLowerCase();
+  const vagas = VAGAS.filter(w => new RegExp(`(^|[^a-záéíóúñü])${w}($|[^a-záéíóúñü])`).test(texto));
+  const avisos = [];
+  if (vagas.length) avisos.push(`«${vagas[0]}» no le dice nada a la IA: cada uno se imagina algo distinto. Cámbienlo por lo que se ve o lo que pasa en la pantalla${vagas[0].startsWith("divert") ? " (¿qué lo hace divertido? ¿saltos, sorpresas, velocidad?)" : ""}.`);
+  if (lleno("jGana") && !NUM_J.test(valor("jGana"))) avisos.push("En «cómo se gana» pongan un número: ¿cuántos puntos?, ¿cuánto tiempo?");
+  if (lleno("jPierde") && !NUM_J.test(valor("jPierde"))) avisos.push("En «cómo se pierde» pongan un número: ¿cuántas vidas?, ¿cuántos errores?");
+  if (valor("jCosas").includes("___")) avisos.push("Completen los espacios con rayitas «___» en «qué aparece en la pantalla».");
+  const ok = items.filter(x => x[1]).length, pct = Math.round(100 * ok / items.length) - (avisos.length ? 10 : 0);
+  const nivel = pct >= 100 ? ["🤩 ¡Pedido muy claro! La IA casi no tiene que inventar.", "var(--verde)"]
+    : ok === items.length ? ["🙂 Casi listo: corrijan lo que marca el ⚠️.", "var(--naranja)"]
+    : pct >= 60 ? ["🙂 Se entiende. Completen lo que está en gris y va a salir mucho mejor.", "var(--naranja)"]
+    : ["😕 Todavía muy vago: la IA va a tener que inventar casi todo.", "var(--rojo)"];
+  $("revisor").innerHTML = `<b>🔎 Revisor del pedido</b> · ${nivel[0]}
+    <div class="medidor"><i style="width:${Math.max(4, pct)}%;background:${nivel[1]}"></i></div>
+    <ul>${items.map(([t, b]) => `<li class="${b ? "si" : "no"}">${b ? "✅" : "⬜"} ${t}</li>`).join("")}</ul>
+    ${avisos.slice(0, 2).map(a => `<p class="vago">⚠️ ${seguro(a)}</p>`).join("")}`;
+}
+function pistaTipo() {
+  const t = TIPOS_J[valor("jTipo")];
+  $("pistaTipo").textContent = t ? `💡 Para un juego ${valor("jTipo")}: ${t.p}` : "";
+  const ej = t || { cosas: "Bloques de hielo que se hunden al pisarlos, focas que vienen corriendo y peces para recoger", puntos: "Cada pez da 10 puntos", gana: "Llegando a 500 puntos", pierde: "Si se cae al agua tres veces" };
+  $("jCosas").placeholder = ej.cosas; $("jPuntos").placeholder = ej.puntos; $("jGana").placeholder = ej.gana; $("jPierde").placeholder = ej.pierde;
+}
+async function copiarDe(nodo, texto, boton, etiqueta) {
+  const s = getSelection(), rg = document.createRange();
+  rg.selectNodeContents(nodo); s.removeAllRanges(); s.addRange(rg);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { ok = false; }
+  if (!ok && navigator.clipboard) {
+    try { ok = await Promise.race([navigator.clipboard.writeText(texto).then(() => true), new Promise(r => setTimeout(() => r(false), 1500))]); } catch { ok = false; }
+  }
+  boton.textContent = ok ? "✅ ¡Copiado! Ahora péguenlo" : "Texto seleccionado: usen Ctrl+C";
+  setTimeout(() => { boton.textContent = etiqueta; }, 3000);
 }
 function marcarFaltas(lista) {
   const faltan = lista.filter(id => valor(id).length < (id === "jNombre" || id === "jEquipo" ? 2 : 3));
@@ -1045,39 +1234,55 @@ try {
   CAMPOS_J.forEach(id => { if (g[id]) $(id).value = g[id]; }); PASOS_J.forEach(id => { $(id).checked = !!g[id]; });
   if (OBLIG.every(id => valor(id))) mostrarPedido();
 } catch { /* sin guardado */ }
-$("mJuego").addEventListener("input", e => { e.target.closest(".campo")?.classList.remove("falta"); guardarJuego(); });
-$("mJuego").addEventListener("change", guardarJuego);
+pistaTipo(); revisar();
+$("textoEntrevista").textContent = ENTREVISTA_J;
+$("arreglos").innerHTML = ARREGLOS_J.map((x, i) => `<button type="button" data-a="${i}">${x.n}</button>`).join("");
+function cambioJuego(e) {
+  e.target.closest(".campo")?.classList.remove("falta"); guardarJuego();
+  if (e.target.id === "jTipo") pistaTipo();
+  revisar();
+  if (!$("zonaPedido").hidden && OBLIG.every(id => valor(id))) $("textoPedido").textContent = textoPedido();
+}
+$("mJuego").addEventListener("input", cambioJuego);
+$("mJuego").addEventListener("change", cambioJuego);
+function mostrarEn(zona, caja, t) { $(caja).textContent = t; $(zona).hidden = false; $(zona).scrollIntoView({ block: "nearest" }); }
+$("arreglos").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  $("arreglos").querySelectorAll("button").forEach(x => x.classList.toggle("elegida", x === b));
+  mostrarEn("zonaArreglo", "textoArreglo", ARREGLOS_J[+b.dataset.a].t);
+});
+$("armarReporte").addEventListener("click", () => {
+  const faltan = marcarFaltas(["eCuando", "ePasa", "eQueria"]);
+  if (faltan.length) { $(faltan[0]).focus(); return; }
+  mostrarEn("zonaReporte", "textoReporte", `Encontramos un error. Cuando ${minus(sinPunto(valor("eCuando")))}, pasa esto: ${minus(sinPunto(valor("ePasa")))}. Pero queríamos que ${minus(sinPunto(valor("eQueria")))}. Arréglalo sin cambiar nada más y dinos en una frase qué cambiaste.`);
+});
+$("copiarArreglo").addEventListener("click", () => copiarDe($("textoArreglo"), $("textoArreglo").textContent, $("copiarArreglo"), "📋 Copiar este mensaje"));
+$("copiarReporte").addEventListener("click", () => copiarDe($("textoReporte"), $("textoReporte").textContent, $("copiarReporte"), "📋 Copiar el reporte"));
+$("copiarEntrevista").addEventListener("click", () => copiarDe($("textoEntrevista"), ENTREVISTA_J, $("copiarEntrevista"), "📋 Copiar la entrevista"));
 $("ideasJuego").innerHTML = IDEAS_J.map((x, i) => `<button type="button" data-k="${i}">${x.n}</button>`).join("");
 $("ideasJuego").addEventListener("click", e => {
   const b = e.target.closest("button[data-k]"); if (!b) return;
   const v = IDEAS_J[+b.dataset.k].v;
-  const propios = ["jNombre", "jProta", "jMundo", "jGana", "jPierde"].some(id => valor(id) && !IDEAS_J.some(x => x.v[id] === valor(id)));
+  const propios = ["jNombre", "jProta", "jMundo", "jCosas", "jPuntos", "jGana", "jPierde"].some(id => valor(id) && !IDEAS_J.some(x => x.v[id] === valor(id)));
   if (propios && !confirm("Esto reemplaza lo que ya escribieron sobre el juego. ¿Seguir?")) return;
   Object.entries(v).forEach(([id, x]) => { if (typeof x === "number") $(id).selectedIndex = x; else $(id).value = x; $(id).closest(".campo").classList.remove("falta"); });
-  guardarJuego();
+  guardarJuego(); pistaTipo(); revisar();
+  if (!$("zonaPedido").hidden) $("textoPedido").textContent = textoPedido();
   $("resPedido").innerHTML = `<p class="aviso info">Ya tienen una base. Cámbienle lo que quieran y escriban un detalle que lo haga suyo. Después pulsen «Armar el pedido».</p>`;
 });
 $("armarPedido").addEventListener("click", () => {
   const faltan = marcarFaltas(OBLIG);
   if (faltan.length) {
     $("resPedido").innerHTML = `<p class="aviso mal">Falta completar ${faltan.length === 1 ? "un campo" : faltan.length + " campos"} (en rojo). Una frase corta en cada uno alcanza.</p>`;
+    $(faltan[0]).scrollIntoView({ block: "center" });
     $(faltan[0]).focus(); return;
   }
   mostrarPedido();
-  $("resPedido").innerHTML = `<p class="aviso ok">📝 ¡Pedido listo! Tiene los cuatro ingredientes de la clase 5: rol (programador), tarea (el juego), contexto (para niños, con sus reglas) y formato (un archivo HTML).</p>`;
+  const claro = $("revisor").querySelectorAll("li.no, .vago").length === 0;
+  $("resPedido").innerHTML = `<p class="aviso ok">📝 ¡Pedido listo! Tiene los cuatro ingredientes de la clase 5: rol (programador), tarea (el juego), contexto (sus reglas, para niños) y formato (un archivo HTML, con sus pantallas).${claro ? "" : " Todavía pueden mejorarlo con lo que marca el revisor: el pedido se actualiza solo."}</p>`;
   $("zonaPedido").scrollIntoView({ block: "nearest" });
 });
-$("copiarPedido").addEventListener("click", async () => {
-  const s = getSelection(), rg = document.createRange();
-  rg.selectNodeContents($("textoPedido")); s.removeAllRanges(); s.addRange(rg);
-  let ok = false;
-  try { ok = document.execCommand("copy"); } catch { ok = false; }
-  if (!ok && navigator.clipboard) {
-    try { ok = await Promise.race([navigator.clipboard.writeText(textoPedido()).then(() => true), new Promise(r => setTimeout(() => r(false), 1500))]); } catch { ok = false; }
-  }
-  $("copiarPedido").textContent = ok ? "✅ ¡Copiado! Ahora péguenlo" : "Texto seleccionado: usen Ctrl+C";
-  setTimeout(() => { $("copiarPedido").textContent = "📋 Copiar el pedido"; }, 3000);
-});
+$("copiarPedido").addEventListener("click", () => copiarDe($("textoPedido"), textoPedido(), $("copiarPedido"), "📋 Copiar el pedido"));
 $("terminarJuego").addEventListener("click", () => {
   const faltan = marcarFaltas(OBLIG.concat(["jCambio1", "jCambio2", "jCambio3"]));
   const sinMarcar = PASOS_J.filter(id => !$(id).checked);
@@ -1091,7 +1296,7 @@ $("terminarJuego").addEventListener("click", () => {
   const celda = (t, x, c = "") => `<div class="celda ${c}"><b>${t}</b>${x}</div>`;
   $("resJuego").innerHTML = `<p class="aviso ok">🎮 ¡Proyecto terminado! Ya son creadores. Si cambian algo, vuelvan a pulsar «Terminar mi proyecto».</p>`;
   $("zonaFicha").innerHTML = `<div class="cartel" id="fichaJuego"><h3>🎮 ${v.jNombre}</h3><p class="sub">Un juego de ${v.jEquipo} · Hecho con IA · Pasaporte de IA</p><div class="celdas">
-    ${celda("De qué se trata", `Un juego ${v.jTipo}. ${v.jProta}, en ${v.jMundo.replace(/^./, c => c.toLowerCase())}.`, "fila")}${celda("Se gana", v.jGana)}${celda("Se pierde", v.jPierde)}
+    ${celda("De qué se trata", `Un juego ${v.jTipo}. ${v.jProta}, en ${v.jMundo.replace(/^./, c => c.toLowerCase())}. ${sinPunto(v.jCosas)}.`, "fila")}${celda("Se gana", v.jGana)}${celda("Se pierde", v.jPierde)}
     ${celda("Los cambios que pedimos", `1. ${v.jCambio1}<br>2. ${v.jCambio2}<br>3. ${v.jCambio3}`, "fila")}${v.jError ? celda("Lo que la IA hizo mal y cómo lo arreglamos", v.jError, "fila") : ""}
     ${celda("Quién hizo qué", "La IA escribió el código. Nosotros inventamos el juego, lo probamos, encontramos los errores y decidimos cada cambio.", "fila")}</div></div>
     <p style="margin-top:12px"><button class="btn" id="imprimirFicha" type="button">🖨️ Imprimir la ficha</button></p>`;

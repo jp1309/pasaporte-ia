@@ -136,11 +136,20 @@ Doce preguntas, se aprueba con 9. Pueden jugar por equipos. Respuestas: ceros y 
 
 ### 11 · Crea tu juego · Misión 7
 
-1. **Inventar.** Hay cinco ideas de arranque, pero empujen a que le cambien algo y escriban un **detalle propio**: es lo que lo hace suyo.
-2. **Pedir.** La página arma el pedido con la receta de la clase 5 (rol, tarea, contexto y formato). Se copia con un botón.
+Empiecen por la comparación de arriba: un pedido vago («hazme un juego divertido de un pingüino») contra uno claro. Pregunta: **¿qué tiene que adivinar la IA en el primero?** Esa es la idea de toda la misión: lo que el pedido no dice, la IA lo inventa.
+
+1. **Inventar.** El formulario tiene cuatro partes: la idea, las reglas, cómo se juega y cómo se ve y suena. Hay cinco ideas de arranque, pero empujen a que le cambien algo y escriban un **detalle propio**: es lo que lo hace suyo.
+   - Al elegir el tipo de juego aparece una pista y ejemplos para ese tipo (en uno de preguntas, por ejemplo, piden escribir el tema y una pregunta de ejemplo).
+   - Insistan en las **reglas con números** («con 500 puntos gana», «pierde a las tres caídas»): es lo que más cambia el resultado.
+   - El **revisor del pedido** marca lo que falta y avisa las palabras vagas («divertido», «bonito», «cool»). Que lleguen a «¡Pedido muy claro!» antes de copiar.
+   - **¿Sin ideas?** Más abajo hay una «entrevista» para copiar en Gemini o Claude: la IA les hace preguntas de a una con opciones y al final arma el juego. Después anoten en el formulario lo que decidieron.
+2. **Pedir.** La página arma el pedido completo, por partes (el juego, las reglas, los controles, cómo se ve, las pantallas y los requisitos), con la receta de la clase 5 (rol, tarea, contexto y formato). Se copia con un botón y se actualiza solo si cambian algo. Termina pidiéndole a la IA que **cuente qué decidió por su cuenta**: lean esa lista juntos, porque de ahí suele salir el primer cambio.
    - **Gemini:** toquen el botón **+** junto a la caja de texto, elijan **Canvas**, peguen y envíen. El juego aparece a la derecha; con el botón de vista previa se juega.
    - **Claude:** peguen el pedido tal cual. El juego aparece al lado, listo para jugar.
-3. **Probar y mejorar.** Esta es la parte que más enseña. Un cambio a la vez, y probar después de cada uno. Casi siempre algo sale mal: un personaje que se sale de la pantalla, puntos que no suman o un juego imposible. Que lo describan con precisión («cuando toco la flecha izquierda el pingüino se va a la derecha»): es la misma habilidad del buen pedido.
+3. **Probar y mejorar.** Esta es la parte que más enseña. Un cambio a la vez, y probar después de cada uno. Casi siempre algo sale mal: un personaje que se sale de la pantalla, puntos que no suman o un juego imposible.
+   - **Recetas de arreglos:** mensajes listos para los problemas típicos (no aparece nada, va muy rápido, no se juega en la tableta, sonidos, nivel 2, récord, festejo, «explícanos el código»).
+   - **Reporte de error:** tres casillas, «cuando… pasa esto… pero queríamos que…». Que lo usen para los errores propios: describir con precisión («cuando toco la flecha izquierda el pingüino se va a la derecha») es la misma habilidad del buen pedido.
+   - Si algo se rompe del todo: «vuelve a la versión anterior».
 4. **Presentar.** Que alguien de la familia lo juegue, y que ellos cuenten **qué hizo la IA y qué decidieron ellos**. La ficha imprimible lo resume.
 
 **Pregunta que no debe faltar:** «¿De quién es este juego?». Una buena respuesta: la idea, las decisiones y las correcciones son de ellos; el código lo escribió la IA, y eso se dice.
